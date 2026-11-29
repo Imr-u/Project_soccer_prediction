@@ -5,6 +5,8 @@ on:
     - cron: "0 6 * * *"     # daily: pick up last night's results
     - cron: "30 18 * * 5"   # Friday: weekend fixtures + odds
     - cron: "0 14 * * 2"    # Tuesday: midweek fixtures + odds
+    - cron: "30 13,15,17,19,21,23 * * 0,1,5,6"   # Fri-Mon matchdays: live results every 2 hours
+    - cron: "30 19,21,23 * * 2,3,4"              # midweek rounds
   workflow_dispatch:         # manual "Run workflow" button
 
 permissions:
@@ -42,6 +44,13 @@ jobs:
         id: picks
         continue-on-error: true
         run: python pipeline/make_picks.py
+
+      - name: Fetch live results for picked games
+        id: live
+        continue-on-error: true
+        env:
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+        run: python pipeline/fetch_live_results.py
 
       - name: Validate picks and update the site data
         id: validate

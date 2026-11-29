@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from corner_model import LEGS, MODEL_NAME, UNDER_LINE, UNDER_MAX, backtest, load_corner_results
+from live_results import read_live
 from pick_model import kickoff_utc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,6 +71,16 @@ def game_row(r, res):
 
 def evaluate(log, results, now):
     res = {(m["season"], m["home"], m["away"]): m["corners"] for m in results}
+    provisional = set()
+    for key, v in read_live().items():            # fast results for picked games football-data hasn't published yet
+        if v["corners"] is None:
+            continue
+        if key not in res:
+            res[key] = v["corners"]
+            provisional.add(key)
+        elif res[key] != v["corners"]:
+            print(f"WARNING: live corners and football-data disagree for {key[1]} v {key[2]}: "
+                  f"{v['corners']} vs {res[key]} (football-data is used)")
     batches = {}
     for r in log:
         batches.setdefault((r["model"], r["batch_id"]), []).append(r)
@@ -87,7 +98,8 @@ def evaluate(log, results, now):
             else:
                 status = "pending"
             picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
-                          "p_over25": float(r["p_over25"]), "result": status, "corners": corners})
+                          "p_over25": float(r["p_over25"]), "result": status, "corners": corners,
+                          "provisional": (r["season"], r["home"], r["away"]) in provisional})
         states = {p["result"] for p in picks}
         status = ("lost" if "over" in states else "void" if "void" in states
                   else "pending" if "pending" in states else "won")
