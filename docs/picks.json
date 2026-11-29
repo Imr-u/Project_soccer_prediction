@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T06:47:36Z",
+  "generated": "2026-11-29T15:13:36Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -57,9 +57,9 @@
           "away": "Liverpool",
           "exp_goals": 2.74,
           "p_under": 0.857,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "1-1",
+          "provisional": true
         },
         {
           "date": "2026-11-29",
@@ -132,8 +132,8 @@
           "away": "Liverpool",
           "p_under": 0.857,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "1-1"
         },
         {
           "date": "2026-11-29",
