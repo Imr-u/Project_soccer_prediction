@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T15:11:11Z",
+  "generated": "2026-11-29T06:47:36Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -36,7 +36,8 @@
           "exp_goals": 2.461,
           "p_under": 0.8963,
           "result": "pending",
-          "score": null
+          "score": null,
+          "provisional": false
         },
         {
           "date": "2026-11-29",
@@ -46,7 +47,8 @@
           "exp_goals": 2.606,
           "p_under": 0.8766,
           "result": "pending",
-          "score": null
+          "score": null,
+          "provisional": false
         },
         {
           "date": "2026-11-29",
@@ -56,7 +58,8 @@
           "exp_goals": 2.74,
           "p_under": 0.857,
           "result": "pending",
-          "score": null
+          "score": null,
+          "provisional": false
         },
         {
           "date": "2026-11-29",
@@ -66,7 +69,8 @@
           "exp_goals": 2.747,
           "p_under": 0.8559,
           "result": "pending",
-          "score": null
+          "score": null,
+          "provisional": false
         },
         {
           "date": "2026-11-28",
@@ -75,8 +79,9 @@
           "away": "Coventry",
           "exp_goals": 2.795,
           "p_under": 0.8484,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "3-0",
+          "provisional": true
         }
       ],
       "games": [
@@ -87,8 +92,8 @@
           "away": "Chelsea",
           "p_under": 0.8402,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "over",
+          "score": "3-2"
         },
         {
           "date": "2026-11-28",
@@ -97,8 +102,8 @@
           "away": "Coventry",
           "p_under": 0.8484,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "3-0"
         },
         {
           "date": "2026-11-28",
@@ -197,7 +202,8 @@
           "exp_goals": 2.594,
           "p_under": 0.8783,
           "result": "under",
-          "score": "2-2"
+          "score": "2-2",
+          "provisional": false
         },
         {
           "date": "2026-11-23",
@@ -207,7 +213,8 @@
           "exp_goals": 2.664,
           "p_under": 0.8683,
           "result": "under",
-          "score": "4-0"
+          "score": "4-0",
+          "provisional": false
         },
         {
           "date": "2026-11-21",
@@ -217,7 +224,8 @@
           "exp_goals": 2.67,
           "p_under": 0.8673,
           "result": "over",
-          "score": "1-4"
+          "score": "1-4",
+          "provisional": false
         },
         {
           "date": "2026-11-22",
@@ -227,7 +235,8 @@
           "exp_goals": 2.695,
           "p_under": 0.8636,
           "result": "under",
-          "score": "2-0"
+          "score": "2-0",
+          "provisional": false
         },
         {
           "date": "2026-11-21",
@@ -237,7 +246,8 @@
           "exp_goals": 2.73,
           "p_under": 0.8585,
           "result": "under",
-          "score": "2-0"
+          "score": "2-0",
+          "provisional": false
         }
       ],
       "games": [
@@ -358,7 +368,8 @@
           "exp_goals": 2.706,
           "p_under": 0.862,
           "result": "under",
-          "score": "1-0"
+          "score": "1-0",
+          "provisional": false
         },
         {
           "date": "2026-11-08",
@@ -368,7 +379,8 @@
           "exp_goals": 2.888,
           "p_under": 0.8338,
           "result": "over",
-          "score": "4-4"
+          "score": "4-4",
+          "provisional": false
         },
         {
           "date": "2026-11-08",
@@ -378,7 +390,8 @@
           "exp_goals": 2.905,
           "p_under": 0.831,
           "result": "under",
-          "score": "1-3"
+          "score": "1-3",
+          "provisional": false
         },
         {
           "date": "2026-11-08",
@@ -388,7 +401,8 @@
           "exp_goals": 2.929,
           "p_under": 0.827,
           "result": "under",
-          "score": "2-0"
+          "score": "2-0",
+          "provisional": false
         },
         {
           "date": "2026-11-08",
@@ -398,7 +412,8 @@
           "exp_goals": 3.048,
           "p_under": 0.8071,
           "result": "under",
-          "score": "1-2"
+          "score": "1-2",
+          "provisional": false
         }
       ],
       "games": [
