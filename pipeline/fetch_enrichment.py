@@ -4,9 +4,6 @@ Free plan limits: 100 requests per day, 10 per minute. This script stays under b
 run it once a day and it carries on where it stopped. It uses about 1 request per season for the fixture
 list, then 1 per match for the statistics (380 matches per season).
 
-Output goes to enrichment/ at the repo root (NOT data/, so the workflow never commits it). Add this line to
-.gitignore so it stays on your machine:   enrichment/
-
 Setup (never put the key in a file or in the repo):
     export API_FOOTBALL_KEY="your key"
 Usage:
