@@ -1,616 +1,612 @@
 
+#!/usr/bin/env python3
+
 import argparse
 import csv
 import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
 from pathlib import Path
+from datetime import datetime, timezone
 
 import requests
+
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
 BASE_URL = "https://api.oddspapi.io/v4"
-API_KEY = os.getenv("ODDSPAPI_API_KEY", "").strip()
 
-SPORT_ID = 10
+API_KEY = os.getenv("ODDSPAPI_API_KEY")
+
 BOOKMAKER = "1xbet"
-EPL_NAME = "Premier League"
 
-HISTORICAL_START = "2026-01-01"
+TARGET_HANDICAP = 11.5
+TARGET_PERIOD = "fulltime"
+TARGET_MARKET_TYPE = "totals-corners"
 
-REQUEST_DELAY = 6
-FIXTURE_DELAY = 2
+OUTPUT_DIR = Path("enrichment/odds_api")
+
+FIXTURES_FILE = OUTPUT_DIR / "fixtures.csv"
+HISTORICAL_FILE = OUTPUT_DIR / "historical_odds.csv"
+STATUS_FILE = OUTPUT_DIR / "fixture_status.csv"
+MARKET_CATALOG_FILE = OUTPUT_DIR / "market_catalog.json"
+
+REQUEST_DELAY = 0.5
 TIMEOUT = 60
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "enrichment" / "odds_api"
 
-FIXTURES_FILE = OUT / "fixtures.csv"
-ODDS_FILE = OUT / "historical_odds.csv"
-STATUS_FILE = OUT / "fixture_status.csv"
-MARKET_FILE = OUT / "market_catalog.json"
+# ============================================================
+# HTTP
+# ============================================================
 
-FIXTURE_FIELDS = [
-    "fixture_id", "tournament_id", "tournament_name",
-    "kickoff_utc", "status", "home", "away"
-]
+session = requests.Session()
 
-ODDS_FIELDS = [
-    "fixture_id", "kickoff_utc", "home", "away",
-    "bookmaker", "market_id", "market_name",
-    "handicap", "outcome_id", "outcome_name",
-    "player_id", "created_at_utc", "price",
-    "active", "limit", "exchange_meta"
-]
 
-STATUS_FIELDS = [
-    "fixture_id", "home", "away", "kickoff_utc",
-    "status", "snapshot_count", "message",
-    "last_attempt_utc"
-]
+def api_get(endpoint, params=None):
+    if not API_KEY:
+        raise RuntimeError("Missing ODDSPAPI_API_KEY environment variable.")
+
+    request_params = dict(params or {})
+    request_params["apiKey"] = API_KEY
+
+    url = f"{BASE_URL}/{endpoint.lstrip('/')}"
+
+    response = session.get(
+        url,
+        params=request_params,
+        timeout=TIMEOUT,
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    time.sleep(REQUEST_DELAY)
+
+    return data
 
 
 # ============================================================
-# GENERAL HELPERS
+# UTILITIES
 # ============================================================
 
-def now_utc():
-    return datetime.now(timezone.utc)
+def ensure_output_directory():
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def parse_time(value):
-    if not value:
-        return None
-
-    value = str(value).replace("Z", "+00:00")
-    result = datetime.fromisoformat(value)
-
-    if result.tzinfo is None:
-        result = result.replace(tzinfo=timezone.utc)
-
-    return result.astimezone(timezone.utc)
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2, ensure_ascii=False)
 
 
-def read_csv(path):
+def load_csv(path):
     if not path.exists():
         return []
 
-    with open(path, encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+    with open(path, "r", newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
 
 
-def write_csv(path, fields, rows):
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    temp = path.with_suffix(".tmp")
-
-    with open(temp, "w", encoding="utf-8", newline="") as f:
+def save_csv(path, rows, fieldnames):
+    with open(path, "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(
-            f,
-            fieldnames=fields,
+            file,
+            fieldnames=fieldnames,
             extrasaction="ignore",
-            lineterminator="\n"
         )
         writer.writeheader()
         writer.writerows(rows)
 
-    temp.replace(path)
+
+def parse_datetime(value):
+    if not value:
+        return None
+
+    try:
+        value = str(value).replace("Z", "+00:00")
+        result = datetime.fromisoformat(value)
+
+        if result.tzinfo is None:
+            result = result.replace(tzinfo=timezone.utc)
+
+        return result.astimezone(timezone.utc)
+
+    except (ValueError, TypeError):
+        return None
 
 
-def upsert(rows, new_rows, key_fields):
-    indexed = {}
+def get_first_value(data, *keys):
+    for key in keys:
+        value = data.get(key)
+        if value is not None:
+            return value
 
-    for row in rows + new_rows:
-        key = tuple(str(row.get(k, "")) for k in key_fields)
-        indexed[key] = row
-
-    return list(indexed.values())
-
-
-# ============================================================
-# API CLIENT
-# ============================================================
-
-class OddsPapi:
-
-    def __init__(self, api_key):
-        self.session = requests.Session()
-        self.api_key = api_key
-        self.last_request = {}
-
-    def get(self, endpoint, params=None, delay=1):
-
-        url = f"{BASE_URL}/{endpoint}"
-
-        elapsed = time.monotonic() - self.last_request.get(endpoint, 0)
-
-        if elapsed < delay:
-            time.sleep(delay - elapsed)
-
-        request_params = {
-            "apiKey": self.api_key
-        }
-
-        if params:
-            request_params.update(params)
-
-        response = self.session.get(
-            url,
-            params=request_params,
-            timeout=TIMEOUT
-        )
-
-        self.last_request[endpoint] = time.monotonic()
-
-        if response.status_code == 429:
-            raise RuntimeError(
-                f"Rate limited by OddsPapi: {response.text[:300]}"
-            )
-
-        response.raise_for_status()
-
-        data = response.json()
-
-        if isinstance(data, dict) and data.get("errors"):
-            raise RuntimeError(f"API error: {data['errors']}")
-
-        return data
+    return None
 
 
 # ============================================================
-# 1. DISCOVER EPL
+# EPL TOURNAMENT
 # ============================================================
 
-def discover_epl(api):
+def find_epl_tournament():
+    data = api_get("tournaments")
 
-    tournaments = api.get(
-        "tournaments",
-        {"sportId": SPORT_ID, "language": "en"}
-    )
+    if isinstance(data, dict):
+        tournaments = data.get("tournaments", [])
+    elif isinstance(data, list):
+        tournaments = data
+    else:
+        raise RuntimeError("Unexpected tournaments response format.")
 
-    matches = [
-        t for t in tournaments
-        if t.get("tournamentName", "").lower() == EPL_NAME.lower()
-        and t.get("categoryName", "").lower() == "england"
-    ]
+    matches = []
+
+    for tournament in tournaments:
+        name = str(
+            get_first_value(
+                tournament,
+                "tournamentName",
+                "name",
+            ) or ""
+        ).lower()
+
+        category = str(
+            get_first_value(
+                tournament,
+                "categoryName",
+                "category",
+            ) or ""
+        ).lower()
+
+        if name == "premier league" and category == "england":
+            matches.append(tournament)
 
     if len(matches) != 1:
         raise RuntimeError(
-            f"Could not uniquely identify EPL. Matches: {matches}"
+            f"Could not uniquely identify EPL tournament. "
+            f"Found {len(matches)} matches."
         )
 
     tournament = matches[0]
 
-    print(
-        f"EPL identified: {tournament['tournamentName']} "
-        f"ID={tournament['tournamentId']}"
+    tournament_id = get_first_value(
+        tournament,
+        "tournamentId",
+        "id",
     )
 
-    return tournament
+    if tournament_id is None:
+        raise RuntimeError("EPL tournament ID missing.")
+
+    print(f"EPL identified: Premier League ID={tournament_id}")
+
+    return tournament_id
 
 
 # ============================================================
-# 2. DISCOVER FIXTURES
+# FIXTURE REGISTRY
 # ============================================================
 
-def discover_fixtures(api, tournament):
-
-    data = api.get(
+def get_epl_fixtures(tournament_id):
+    data = api_get(
         "fixtures",
         {
-            "tournamentId": tournament["tournamentId"],
-            "language": "en"
+            "tournamentId": tournament_id,
         },
-        delay=FIXTURE_DELAY
     )
 
-    fixtures = []
+    if isinstance(data, dict):
+        fixtures = data.get("fixtures", [])
+    elif isinstance(data, list):
+        fixtures = data
+    else:
+        raise RuntimeError("Unexpected fixtures response format.")
 
-    cutoff = parse_time(HISTORICAL_START + "T00:00:00Z")
+    rows = []
 
-    for f in data:
+    for fixture in fixtures:
+        fixture_id = get_first_value(
+            fixture,
+            "fixtureId",
+            "id",
+        )
 
-        kickoff = f.get("trueStartTime") or f.get("startTime")
-        parsed = parse_time(kickoff)
-
-        if not parsed or parsed < cutoff:
+        if fixture_id is None:
             continue
 
-        fixture_id = f.get("fixtureId")
+        start_time = get_first_value(
+            fixture,
+            "trueStartTime",
+            "startTime",
+        )
 
-        if not fixture_id:
-            continue
+        kickoff = parse_datetime(start_time)
 
-        fixtures.append({
+        rows.append({
             "fixture_id": str(fixture_id),
-            "tournament_id": str(tournament["tournamentId"]),
-            "tournament_name": f.get(
-                "tournamentName", EPL_NAME
-            ),
-            "kickoff_utc": parsed.isoformat(),
-            "status": f.get("statusName", ""),
-            "home": f.get("participant1Name", ""),
-            "away": f.get("participant2Name", "")
+            "date": kickoff.date().isoformat() if kickoff else "",
+            "kickoff_utc": kickoff.isoformat() if kickoff else "",
+            "home_team": get_first_value(
+                fixture,
+                "homeTeamName",
+                "homeTeam",
+            ) or "",
+            "away_team": get_first_value(
+                fixture,
+                "awayTeamName",
+                "awayTeam",
+            ) or "",
         })
 
-    return fixtures
+    if not rows:
+        raise RuntimeError("No EPL fixtures returned by the API.")
 
-
-# ============================================================
-# 3. DOWNLOAD MARKET CATALOGUE
-# ============================================================
-
-def get_market_catalog(api, refresh=False):
-
-    if MARKET_FILE.exists() and not refresh:
-        with open(MARKET_FILE, encoding="utf-8") as f:
-            return json.load(f)
-
-    markets = api.get(
-        "markets",
-        {"language": "en"}
+    save_csv(
+        FIXTURES_FILE,
+        rows,
+        [
+            "fixture_id",
+            "date",
+            "kickoff_utc",
+            "home_team",
+            "away_team",
+        ],
     )
 
-    MARKET_FILE.parent.mkdir(parents=True, exist_ok=True)
+    print(f"Fixture registry: {len(rows)}")
 
-    with open(MARKET_FILE, "w", encoding="utf-8") as f:
-        json.dump(markets, f, indent=2, ensure_ascii=False)
-
-    return markets
+    return rows
 
 
-def identify_corner_market(markets):
+# ============================================================
+# MARKET CATALOGUE
+# ============================================================
 
+def get_market_catalog():
+    if MARKET_CATALOG_FILE.exists():
+        with open(MARKET_CATALOG_FILE, encoding="utf-8") as file:
+            return json.load(file)
+
+    data = api_get("markets")
+
+    save_json(MARKET_CATALOG_FILE, data)
+
+    return data
+
+
+def extract_markets(data):
+    if isinstance(data, list):
+        return data
+
+    if isinstance(data, dict):
+        for key in ("markets", "data", "results"):
+            if isinstance(data.get(key), list):
+                return data[key]
+
+    raise RuntimeError("Unexpected market catalogue structure.")
+
+
+def identify_target_market(markets):
     candidates = []
 
     for market in markets:
+        market_type = str(
+            market.get("marketType", "")
+        ).lower()
 
-        name = str(market.get("marketName", "")).lower()
+        period = str(
+            market.get("period", "")
+        ).lower()
 
         try:
             handicap = float(market.get("handicap"))
         except (TypeError, ValueError):
             continue
 
-        period = str(market.get("period", "")).lower()
+        outcomes = market.get("outcomes", [])
+
+        has_under = any(
+            str(outcome.get("outcomeName", "")).lower() == "under"
+            for outcome in outcomes
+        )
 
         if (
-            int(market.get("sportId", -1)) == SPORT_ID
-            and "corner" in name
-            and handicap == 11.5
-            and period in ("fulltime", "full_time", "match")
+            market_type == TARGET_MARKET_TYPE
+            and period == TARGET_PERIOD
+            and handicap == TARGET_HANDICAP
+            and has_under
         ):
             candidates.append(market)
 
     if len(candidates) != 1:
-
-        print("\nCould not uniquely identify Under 11.5 corner market.")
-
-        for market in candidates:
-            print(json.dumps(market, ensure_ascii=False))
-
         raise RuntimeError(
-            "Inspect enrichment/odds_api/market_catalog.json. "
-            "Do not guess the market ID."
+            f"Expected exactly one full-time Under 11.5 corners market. "
+            f"Found {len(candidates)}."
         )
 
-    return candidates[0]
+    market = candidates[0]
 
-
-# ============================================================
-# 4. EXTRACT HISTORICAL SNAPSHOTS
-# ============================================================
-
-def extract_snapshots(historical, fixture, market):
-
-    bookmaker = (
-        historical
-        .get("bookmakers", {})
-        .get(BOOKMAKER, {})
+    under = next(
+        outcome
+        for outcome in market["outcomes"]
+        if str(outcome.get("outcomeName", "")).lower() == "under"
     )
 
-    markets = bookmaker.get("markets", {})
+    print(
+        f"Target market identified: {market.get('marketName')} "
+        f"| Market ID: {market.get('marketId')} "
+        f"| Under outcome ID: {under.get('outcomeId')}"
+    )
 
-    market_id = str(market["marketId"])
-
-    target = markets.get(market_id, {})
-
-    outcome_names = {
-        str(o["outcomeId"]): str(o.get("outcomeName", ""))
-        for o in market.get("outcomes", [])
-    }
-
-    kickoff = parse_time(fixture["kickoff_utc"])
-
-    rows = []
-    found_outcomes = set()
-
-    for outcome_id, outcome in target.get("outcomes", {}).items():
-
-        outcome_name = outcome_names.get(
-            str(outcome_id),
-            f"UNKNOWN:{outcome_id}"
-        )
-
-        found_outcomes.add(outcome_name.strip().lower())
-
-        players = outcome.get("players", {})
-
-        for player_id, player_data in players.items():
-
-            snapshots = (
-                player_data if isinstance(player_data, list)
-                else [player_data] if isinstance(player_data, dict)
-                else []
-            )
-
-            for snapshot in snapshots:
-
-                created = parse_time(snapshot.get("createdAt"))
-
-                if not created or created >= kickoff:
-                    continue
-
-                rows.append({
-                    "fixture_id": fixture["fixture_id"],
-                    "kickoff_utc": fixture["kickoff_utc"],
-                    "home": fixture["home"],
-                    "away": fixture["away"],
-                    "bookmaker": BOOKMAKER,
-                    "market_id": market_id,
-                    "market_name": market.get("marketName", ""),
-                    "handicap": market.get("handicap", ""),
-                    "outcome_id": str(outcome_id),
-                    "outcome_name": outcome_name,
-                    "player_id": str(player_id),
-                    "created_at_utc": created.isoformat(),
-                    "price": snapshot.get("price"),
-                    "active": snapshot.get("active"),
-                    "limit": snapshot.get("limit"),
-                    "exchange_meta": json.dumps(
-                        snapshot.get("exchangeMeta"),
-                        ensure_ascii=False
-                    )
-                })
-
-    return rows, found_outcomes
+    return market, under
 
 
 # ============================================================
-# 5. MAIN SCRAPER
+# HISTORICAL ODDS EXTRACTION
+# ============================================================
+
+def get_historical_odds(fixture_id):
+    return api_get(
+        "historical-odds",
+        {
+            "fixtureId": fixture_id,
+            "bookmakers": BOOKMAKER,
+        },
+    )
+
+
+def extract_target_snapshots(
+    historical,
+    fixture_id,
+    kickoff,
+    target_market_id,
+    under_outcome_id,
+):
+    output = []
+
+    bookmakers = historical.get("bookmakers", {})
+
+    bookmaker_data = bookmakers.get(BOOKMAKER)
+
+    if not bookmaker_data:
+        return output, "BOOKMAKER_NOT_FOUND"
+
+    markets = bookmaker_data.get("markets", {})
+
+    market_data = markets.get(str(target_market_id))
+
+    if not market_data:
+        return output, "TARGET_MARKET_NOT_FOUND"
+
+    outcomes = market_data.get("outcomes", {})
+
+    outcome_data = outcomes.get(str(under_outcome_id))
+
+    if not outcome_data:
+        return output, "UNDER_OUTCOME_NOT_FOUND"
+
+    players = outcome_data.get("players", {})
+
+    for player_id, player_data in players.items():
+        snapshots = player_data.get("snapshots", [])
+
+        for snapshot in snapshots:
+            created_at = parse_datetime(
+                snapshot.get("createdAt")
+            )
+
+            if created_at is None:
+                continue
+
+            # Retain only snapshots before kickoff.
+            if kickoff and created_at >= kickoff:
+                continue
+
+            output.append({
+                "fixture_id": str(fixture_id),
+                "bookmaker": BOOKMAKER,
+                "market_id": str(target_market_id),
+                "outcome_id": str(under_outcome_id),
+                "outcome": "Under",
+                "player_id": str(player_id),
+                "created_at": created_at.isoformat(),
+                "price": snapshot.get("price"),
+                "limit": snapshot.get("limit"),
+                "active": snapshot.get("active"),
+                "exchange_meta": json.dumps(
+                    snapshot.get("exchangeMeta"),
+                    ensure_ascii=False,
+                ),
+            })
+
+    if output:
+        return output, "COMPLETE"
+
+    return output, "NO_PREMATCH_SNAPSHOTS"
+
+
+# ============================================================
+# MAIN
 # ============================================================
 
 def main():
-
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
         "--max-requests",
         type=int,
-        default=80
-    )
-
-    parser.add_argument(
-        "--refresh-market-catalog",
-        action="store_true"
+        default=80,
     )
 
     args = parser.parse_args()
 
+    ensure_output_directory()
+
     if not API_KEY:
-        print("ODDSPAPI_API_KEY is not set.")
-        return 1
+        raise RuntimeError("ODDSPAPI_API_KEY secret is missing.")
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    tournament_id = find_epl_tournament()
 
-    api = OddsPapi(API_KEY)
+    fixtures = get_epl_fixtures(tournament_id)
 
-    try:
+    catalog_data = get_market_catalog()
 
-        # Discover EPL
-        tournament = discover_epl(api)
+    markets = extract_markets(catalog_data)
 
-        # Discover fixtures
-        discovered = discover_fixtures(api, tournament)
+    target_market, under_outcome = identify_target_market(markets)
 
-        fixtures = upsert(
-            read_csv(FIXTURES_FILE),
-            discovered,
-            ["fixture_id"]
-        )
+    target_market_id = str(target_market["marketId"])
 
-        fixtures.sort(key=lambda x: x["kickoff_utc"])
+    under_outcome_id = str(under_outcome["outcomeId"])
 
-        write_csv(FIXTURES_FILE, FIXTURE_FIELDS, fixtures)
+    existing_odds = load_csv(HISTORICAL_FILE)
+    existing_status = load_csv(STATUS_FILE)
 
-        print(f"Fixture registry: {len(fixtures)}")
+    processed_ids = {
+        row["fixture_id"]
+        for row in existing_status
+        if row.get("status") == "COMPLETE"
+    }
 
-        # Resolve target market
-        markets = get_market_catalog(
-            api,
-            refresh=args.refresh_market_catalog
-        )
+    odds_rows = existing_odds[:]
 
-        market = identify_corner_market(markets)
+    status_rows = {
+        row["fixture_id"]: row
+        for row in existing_status
+    }
+
+    requests_used = 0
+
+    for fixture in fixtures:
+        fixture_id = fixture["fixture_id"]
+
+        if fixture_id in processed_ids:
+            continue
+
+        if requests_used >= args.max_requests:
+            print("Request limit reached.")
+            break
+
+        kickoff = parse_datetime(fixture["kickoff_utc"])
 
         print(
-            f"Target market: {market['marketName']} "
-            f"ID={market['marketId']}"
+            f"Fetching historical odds: {fixture_id} "
+            f"({fixture['date']})"
         )
 
-        # Existing progress
-        statuses = {
-            r["fixture_id"]: r
-            for r in read_csv(STATUS_FILE)
-        }
+        try:
+            historical = get_historical_odds(fixture_id)
 
-        odds = read_csv(ODDS_FILE)
+            requests_used += 1
 
-        complete = {
-            fid for fid, row in statuses.items()
-            if row["status"] == "COMPLETE"
-        }
-
-        # Historical collection
-        now = now_utc()
-        used = 0
-
-        for fixture in fixtures:
-
-            fixture_id = fixture["fixture_id"]
-
-            if fixture_id in complete:
-                continue
-
-            kickoff = parse_time(fixture["kickoff_utc"])
-
-            # Do not query fixtures that haven't started yet
-            if kickoff > now:
-                continue
-
-            if used >= args.max_requests:
-                print("Request limit reached. Resume next run.")
-                break
-
-            print(
-                f"\nFetching {fixture['home']} vs {fixture['away']} "
-                f"| {fixture['kickoff_utc']}"
+            new_rows, status = extract_target_snapshots(
+                historical,
+                fixture_id,
+                kickoff,
+                target_market_id,
+                under_outcome_id,
             )
 
-            status = {
+            odds_rows.extend(new_rows)
+
+            status_rows[fixture_id] = {
                 "fixture_id": fixture_id,
-                "home": fixture["home"],
-                "away": fixture["away"],
-                "kickoff_utc": fixture["kickoff_utc"],
-                "status": "REQUEST_ERROR",
-                "snapshot_count": 0,
-                "message": "",
-                "last_attempt_utc": now_utc().isoformat()
+                "date": fixture["date"],
+                "home_team": fixture["home_team"],
+                "away_team": fixture["away_team"],
+                "status": status,
+                "snapshot_count": len(new_rows),
+                "last_checked_utc": datetime.now(
+                    timezone.utc
+                ).isoformat(),
+                "error": "",
             }
 
-            try:
-
-                historical = api.get(
-                    "historical-odds",
-                    {
-                        "fixtureId": fixture_id,
-                        "bookmakers": BOOKMAKER
-                    },
-                    delay=REQUEST_DELAY
-                )
-
-                used += 1
-
-                bookmaker_exists = (
-                    BOOKMAKER in historical.get("bookmakers", {})
-                )
-
-                if not bookmaker_exists:
-
-                    status["status"] = "BOOKMAKER_NOT_FOUND"
-                    status["message"] = "1xbet missing from response"
-
-                else:
-
-                    new_rows, found = extract_snapshots(
-                        historical,
-                        fixture,
-                        market
-                    )
-
-                    odds = upsert(
-                        odds,
-                        new_rows,
-                        [
-                            "fixture_id", "bookmaker",
-                            "market_id", "outcome_id",
-                            "player_id", "created_at_utc"
-                        ]
-                    )
-
-                    write_csv(ODDS_FILE, ODDS_FIELDS, odds)
-
-                    # Required outcome labels must be confirmed
-                    missing = {"1", "2"} - found
-
-                    status["snapshot_count"] = len(new_rows)
-
-                    if missing:
-
-                        status["status"] = "OUTCOME_INCOMPLETE"
-                        status["message"] = (
-                            f"Missing outcomes: {missing}. "
-                            f"Found: {found}"
-                        )
-
-                    elif not new_rows:
-
-                        status["status"] = "NO_PREMATCH_SNAPSHOTS"
-                        status["message"] = "No pre-kickoff snapshots"
-
-                    else:
-
-                        status["status"] = "COMPLETE"
-                        status["message"] = "Required outcomes collected"
-
-            except requests.HTTPError as error:
-
-                code = (
-                    error.response.status_code
-                    if error.response is not None else None
-                )
-
-                status["status"] = (
-                    "NO_HISTORICAL_DATA"
-                    if code == 404 else "REQUEST_ERROR"
-                )
-
-                status["message"] = str(error)
-
-            except Exception as error:
-
-                status["status"] = "REQUEST_ERROR"
-                status["message"] = str(error)
-
-            statuses[fixture_id] = status
-
-            write_csv(
-                STATUS_FILE,
-                STATUS_FIELDS,
-                list(statuses.values())
-            )
-
             print(
-                f"Status: {status['status']} | "
-                f"Snapshots: {status['snapshot_count']}"
+                f"  Status: {status} | "
+                f"Snapshots: {len(new_rows)}"
             )
 
-        print("\n========== SUMMARY ==========")
-        print("Requests used:", used)
-        print("Fixtures:", len(fixtures))
-        print("Odds records:", len(odds))
+        except requests.RequestException as error:
+            requests_used += 1
 
-        summary = {}
+            status_rows[fixture_id] = {
+                "fixture_id": fixture_id,
+                "date": fixture["date"],
+                "home_team": fixture["home_team"],
+                "away_team": fixture["away_team"],
+                "status": "REQUEST_ERROR",
+                "snapshot_count": 0,
+                "last_checked_utc": datetime.now(
+                    timezone.utc
+                ).isoformat(),
+                "error": str(error),
+            }
 
-        for row in statuses.values():
-            state = row["status"]
-            summary[state] = summary.get(state, 0) + 1
+            print(f"  Request error: {error}")
 
-        print("Fixture statuses:", summary)
-        print("Output:", OUT)
+        except Exception as error:
+            status_rows[fixture_id] = {
+                "fixture_id": fixture_id,
+                "date": fixture["date"],
+                "home_team": fixture["home_team"],
+                "away_team": fixture["away_team"],
+                "status": "PROCESSING_ERROR",
+                "snapshot_count": 0,
+                "last_checked_utc": datetime.now(
+                    timezone.utc
+                ).isoformat(),
+                "error": str(error),
+            }
 
-        return 0
+            print(f"  Processing error: {error}")
 
-    except Exception as error:
+        save_csv(
+            HISTORICAL_FILE,
+            odds_rows,
+            [
+                "fixture_id",
+                "bookmaker",
+                "market_id",
+                "outcome_id",
+                "outcome",
+                "player_id",
+                "created_at",
+                "price",
+                "limit",
+                "active",
+                "exchange_meta",
+            ],
+        )
 
-        print("FATAL ERROR:", error)
-        return 1
+        save_csv(
+            STATUS_FILE,
+            list(status_rows.values()),
+            [
+                "fixture_id",
+                "date",
+                "home_team",
+                "away_team",
+                "status",
+                "snapshot_count",
+                "last_checked_utc",
+                "error",
+            ],
+        )
+
+    print("\n========== SCRAPER SUMMARY ==========")
+    print(f"EPL fixtures: {len(fixtures)}")
+    print(f"Historical requests used: {requests_used}")
+    print(f"Odds snapshots stored: {len(odds_rows)}")
+    print(f"Fixtures tracked: {len(status_rows)}")
+    print("=====================================")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        main()
+    except Exception as error:
+        print(f"FATAL ERROR: {error}")
+        sys.exit(1)
