@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T06:28:18Z",
+  "generated": "2026-12-03T20:14:32Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -12,13 +12,13 @@
   },
   "backtest": {
     "since": "2022-2023",
-    "weeks": 154,
+    "weeks": 155,
     "half_life_days": 90,
     "shrink_k": 5,
-    "model_weeks_won_pct": 48.1,
-    "random_weeks_won_pct": 41.1,
-    "model_picks_under_pct": 85.3,
-    "random_picks_under_pct": 83.7
+    "model_weeks_won_pct": 48.4,
+    "random_weeks_won_pct": 41.5,
+    "model_picks_under_pct": 85.4,
+    "random_picks_under_pct": 83.8
   },
   "weeks": [
     {
@@ -48,7 +48,7 @@
           "p_under": 0.8782,
           "result": "under",
           "score": "2-1",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-12-02",
@@ -59,7 +59,7 @@
           "p_under": 0.8656,
           "result": "under",
           "score": "1-1",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-12-02",
@@ -70,7 +70,7 @@
           "p_under": 0.8592,
           "result": "under",
           "score": "1-1",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-12-02",
@@ -81,7 +81,7 @@
           "p_under": 0.8507,
           "result": "under",
           "score": "0-0",
-          "provisional": true
+          "provisional": false
         }
       ],
       "games": [
@@ -92,8 +92,8 @@
           "away": "Ipswich",
           "p_under": 0.7924,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-0"
         },
         {
           "date": "2026-12-02",
@@ -102,8 +102,8 @@
           "away": "Crystal Palace",
           "p_under": 0.7739,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-1"
         },
         {
           "date": "2026-12-02",
@@ -132,8 +132,8 @@
           "away": "Leeds",
           "p_under": 0.8478,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-0"
         },
         {
           "date": "2026-12-02",
@@ -142,8 +142,8 @@
           "away": "Everton",
           "p_under": 0.8482,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-1"
         },
         {
           "date": "2026-12-02",
@@ -172,8 +172,8 @@
           "away": "Man United",
           "p_under": 0.8149,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-1"
         },
         {
           "date": "2026-12-03",
