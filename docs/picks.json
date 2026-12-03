@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T15:42:54Z",
+  "generated": "2026-12-03T06:28:18Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -46,9 +46,9 @@
           "away": "Sunderland",
           "exp_goals": 2.595,
           "p_under": 0.8782,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "2-1",
+          "provisional": true
         },
         {
           "date": "2026-12-02",
@@ -57,9 +57,9 @@
           "away": "Nott'm Forest",
           "exp_goals": 2.682,
           "p_under": 0.8656,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "1-1",
+          "provisional": true
         },
         {
           "date": "2026-12-02",
@@ -68,9 +68,9 @@
           "away": "Arsenal",
           "exp_goals": 2.725,
           "p_under": 0.8592,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "1-1",
+          "provisional": true
         },
         {
           "date": "2026-12-02",
@@ -79,9 +79,9 @@
           "away": "Brighton",
           "exp_goals": 2.781,
           "p_under": 0.8507,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "0-0",
+          "provisional": true
         }
       ],
       "games": [
@@ -112,8 +112,8 @@
           "away": "Nott'm Forest",
           "p_under": 0.8656,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "1-1"
         },
         {
           "date": "2026-12-02",
@@ -122,8 +122,8 @@
           "away": "Sunderland",
           "p_under": 0.8782,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-1"
         },
         {
           "date": "2026-12-02",
@@ -152,8 +152,8 @@
           "away": "Brighton",
           "p_under": 0.8507,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-0"
         },
         {
           "date": "2026-12-02",
@@ -162,8 +162,8 @@
           "away": "Arsenal",
           "p_under": 0.8592,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "1-1"
         },
         {
           "date": "2026-12-02",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T15:42:54Z",
+  "generated": "2026-12-03T06:28:18Z",
   "model": "corners-v1",
   "line": 11.5,
   "legs": 3,
@@ -32,9 +32,9 @@
           "home": "Hull",
           "away": "Nott'm Forest",
           "p_over25": 0.496,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 10,
+          "provisional": true
         },
         {
           "date": "2026-12-02",
@@ -42,9 +42,9 @@
           "home": "Brentford",
           "away": "Arsenal",
           "p_over25": 0.5319,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 6,
+          "provisional": true
         },
         {
           "date": "2026-12-03",
@@ -85,8 +85,8 @@
           "away": "Nott'm Forest",
           "p_over25": 0.496,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 10
         },
         {
           "date": "2026-12-02",
@@ -135,8 +135,8 @@
           "away": "Arsenal",
           "p_over25": 0.5319,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 6
         },
         {
           "date": "2026-12-02",
