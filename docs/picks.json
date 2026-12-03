@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T15:13:36Z",
+  "generated": "2026-11-29T17:28:24Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -35,9 +35,9 @@
           "away": "Tottenham",
           "exp_goals": 2.461,
           "p_under": 0.8963,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "0-2",
+          "provisional": true
         },
         {
           "date": "2026-11-29",
@@ -46,9 +46,9 @@
           "away": "Bournemouth",
           "exp_goals": 2.606,
           "p_under": 0.8766,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "1-2",
+          "provisional": true
         },
         {
           "date": "2026-11-29",
@@ -162,8 +162,8 @@
           "away": "Bournemouth",
           "p_under": 0.8766,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "1-2"
         },
         {
           "date": "2026-11-29",
@@ -172,8 +172,8 @@
           "away": "Tottenham",
           "p_under": 0.8963,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-2"
         },
         {
           "date": "2026-11-29",

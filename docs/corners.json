@@ -1,12 +1,12 @@
 {
-  "generated": "2026-11-29T15:13:36Z",
+  "generated": "2026-11-29T17:28:24Z",
   "model": "corners-v1",
   "line": 11.5,
   "legs": 3,
   "summary": {
-    "weeks_won": 1,
+    "weeks_won": 2,
     "weeks_lost": 0,
-    "weeks_pending": 1,
+    "weeks_pending": 0,
     "weeks_void": 0,
     "win_rate": 1.0
   },
@@ -23,7 +23,7 @@
       "id": "2026-11-27",
       "model": "corners-v1",
       "announced_at": "2026-11-27T16:17:30Z",
-      "status": "pending",
+      "status": "won",
       "games_total": 10,
       "picks": [
         {
@@ -32,9 +32,9 @@
           "home": "Sunderland",
           "away": "Tottenham",
           "p_over25": 0.484,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 6,
+          "provisional": true
         },
         {
           "date": "2026-11-27",
@@ -52,9 +52,9 @@
           "home": "Fulham",
           "away": "Bournemouth",
           "p_over25": 0.5387,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 5,
+          "provisional": true
         }
       ],
       "games": [
@@ -135,8 +135,8 @@
           "away": "Bournemouth",
           "p_over25": 0.5387,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 5
         },
         {
           "date": "2026-11-29",
@@ -145,8 +145,8 @@
           "away": "Tottenham",
           "p_over25": 0.484,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 6
         },
         {
           "date": "2026-11-29",
