@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-01T04:07:30Z",
+  "generated": "2026-12-02T01:28:16Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
   "summary": {
     "weeks_won": 1,
     "weeks_lost": 2,
-    "weeks_pending": 0,
+    "weeks_pending": 1,
     "weeks_void": 0,
     "win_rate": 0.333
   },
@@ -21,6 +21,172 @@
     "random_picks_under_pct": 83.7
   },
   "weeks": [
+    {
+      "id": "2026-12-01",
+      "model": "baseline-v2",
+      "announced_at": "2026-12-02T01:28:15Z",
+      "status": "pending",
+      "games_total": 10,
+      "picks": [
+        {
+          "date": "2026-12-03",
+          "time": "20:00",
+          "home": "Tottenham",
+          "away": "Fulham",
+          "exp_goals": 2.441,
+          "p_under": 0.8989,
+          "result": "pending",
+          "score": null,
+          "provisional": false
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Liverpool",
+          "away": "Sunderland",
+          "exp_goals": 2.595,
+          "p_under": 0.8782,
+          "result": "pending",
+          "score": null,
+          "provisional": false
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Hull",
+          "away": "Nott'm Forest",
+          "exp_goals": 2.682,
+          "p_under": 0.8656,
+          "result": "pending",
+          "score": null,
+          "provisional": false
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Brentford",
+          "away": "Arsenal",
+          "exp_goals": 2.725,
+          "p_under": 0.8592,
+          "result": "pending",
+          "score": null,
+          "provisional": false
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Bournemouth",
+          "away": "Brighton",
+          "exp_goals": 2.781,
+          "p_under": 0.8507,
+          "result": "pending",
+          "score": null,
+          "provisional": false
+        }
+      ],
+      "games": [
+        {
+          "date": "2026-12-01",
+          "time": "20:00",
+          "home": "Coventry",
+          "away": "Ipswich",
+          "p_under": 0.7924,
+          "picked": false,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Chelsea",
+          "away": "Crystal Palace",
+          "p_under": 0.7739,
+          "picked": false,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Hull",
+          "away": "Nott'm Forest",
+          "p_under": 0.8656,
+          "picked": true,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Liverpool",
+          "away": "Sunderland",
+          "p_under": 0.8782,
+          "picked": true,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Man City",
+          "away": "Leeds",
+          "p_under": 0.8478,
+          "picked": false,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Aston Villa",
+          "away": "Everton",
+          "p_under": 0.8482,
+          "picked": false,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Bournemouth",
+          "away": "Brighton",
+          "p_under": 0.8507,
+          "picked": true,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Brentford",
+          "away": "Arsenal",
+          "p_under": 0.8592,
+          "picked": true,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Newcastle",
+          "away": "Man United",
+          "p_under": 0.8149,
+          "picked": false,
+          "result": "pending",
+          "score": null
+        },
+        {
+          "date": "2026-12-03",
+          "time": "20:00",
+          "home": "Tottenham",
+          "away": "Fulham",
+          "p_under": 0.8989,
+          "picked": true,
+          "result": "pending",
+          "score": null
+        }
+      ]
+    },
     {
       "id": "2026-11-27",
       "model": "baseline-v2",

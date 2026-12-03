@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-01T04:07:31Z",
+  "generated": "2026-12-02T01:28:16Z",
   "model": "corners-v1",
   "line": 11.5,
   "legs": 3,
   "summary": {
     "weeks_won": 2,
     "weeks_lost": 0,
-    "weeks_pending": 0,
+    "weeks_pending": 1,
     "weeks_void": 0,
     "win_rate": 1.0
   },
@@ -19,6 +19,147 @@
     "other_games_hit_pct": 64.3
   },
   "weeks": [
+    {
+      "id": "2026-12-01",
+      "model": "corners-v1",
+      "announced_at": "2026-12-02T01:28:16Z",
+      "status": "pending",
+      "games_total": 10,
+      "picks": [
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Hull",
+          "away": "Nott'm Forest",
+          "p_over25": 0.496,
+          "result": "pending",
+          "corners": null,
+          "provisional": false
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Brentford",
+          "away": "Arsenal",
+          "p_over25": 0.5319,
+          "result": "pending",
+          "corners": null,
+          "provisional": false
+        },
+        {
+          "date": "2026-12-03",
+          "time": "20:00",
+          "home": "Tottenham",
+          "away": "Fulham",
+          "p_over25": 0.5399,
+          "result": "pending",
+          "corners": null,
+          "provisional": false
+        }
+      ],
+      "games": [
+        {
+          "date": "2026-12-01",
+          "time": "20:00",
+          "home": "Coventry",
+          "away": "Ipswich",
+          "p_over25": 0.5579,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Chelsea",
+          "away": "Crystal Palace",
+          "p_over25": 0.637,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Hull",
+          "away": "Nott'm Forest",
+          "p_over25": 0.496,
+          "picked": true,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Liverpool",
+          "away": "Sunderland",
+          "p_over25": 0.6046,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "19:30",
+          "home": "Man City",
+          "away": "Leeds",
+          "p_over25": 0.6,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Aston Villa",
+          "away": "Everton",
+          "p_over25": 0.5556,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Bournemouth",
+          "away": "Brighton",
+          "p_over25": 0.5605,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Brentford",
+          "away": "Arsenal",
+          "p_over25": 0.5319,
+          "picked": true,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-02",
+          "time": "20:15",
+          "home": "Newcastle",
+          "away": "Man United",
+          "p_over25": 0.6437,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-03",
+          "time": "20:00",
+          "home": "Tottenham",
+          "away": "Fulham",
+          "p_over25": 0.5399,
+          "picked": true,
+          "result": "pending",
+          "corners": null
+        }
+      ]
+    },
     {
       "id": "2026-11-27",
       "model": "corners-v1",
