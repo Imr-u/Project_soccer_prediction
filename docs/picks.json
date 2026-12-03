@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T02:54:34Z",
+  "generated": "2026-11-30T18:35:40Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -12,12 +12,12 @@
   },
   "backtest": {
     "since": "2022-2023",
-    "weeks": 153,
+    "weeks": 154,
     "half_life_days": 90,
     "shrink_k": 5,
-    "model_weeks_won_pct": 47.7,
-    "random_weeks_won_pct": 41.2,
-    "model_picks_under_pct": 85.2,
+    "model_weeks_won_pct": 48.1,
+    "random_weeks_won_pct": 41.1,
+    "model_picks_under_pct": 85.3,
     "random_picks_under_pct": 83.7
   },
   "weeks": [
@@ -37,7 +37,7 @@
           "p_under": 0.8963,
           "result": "under",
           "score": "0-2",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-11-29",
@@ -48,7 +48,7 @@
           "p_under": 0.8766,
           "result": "under",
           "score": "1-2",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-11-29",
@@ -59,7 +59,7 @@
           "p_under": 0.857,
           "result": "under",
           "score": "1-1",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-11-29",
@@ -70,7 +70,7 @@
           "p_under": 0.8559,
           "result": "under",
           "score": "2-2",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-11-28",
@@ -81,7 +81,7 @@
           "p_under": 0.8484,
           "result": "under",
           "score": "3-0",
-          "provisional": true
+          "provisional": false
         }
       ],
       "games": [
@@ -112,8 +112,8 @@
           "away": "Brentford",
           "p_under": 0.8154,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-4"
         },
         {
           "date": "2026-11-28",
@@ -122,8 +122,8 @@
           "away": "Aston Villa",
           "p_under": 0.815,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-2"
         },
         {
           "date": "2026-11-29",
@@ -142,8 +142,8 @@
           "away": "Newcastle",
           "p_under": 0.8376,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-1"
         },
         {
           "date": "2026-11-29",
@@ -152,8 +152,8 @@
           "away": "Hull",
           "p_under": 0.8476,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "result": "over",
+          "score": "2-3"
         },
         {
           "date": "2026-11-29",
