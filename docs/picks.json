@@ -1,14 +1,14 @@
 {
-  "generated": "2026-11-29T17:28:24Z",
+  "generated": "2026-11-29T21:26:02Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
   "summary": {
-    "weeks_won": 0,
+    "weeks_won": 1,
     "weeks_lost": 2,
-    "weeks_pending": 1,
+    "weeks_pending": 0,
     "weeks_void": 0,
-    "win_rate": 0.0
+    "win_rate": 0.333
   },
   "backtest": {
     "since": "2022-2023",
@@ -25,7 +25,7 @@
       "id": "2026-11-27",
       "model": "baseline-v2",
       "announced_at": "2026-11-27T16:17:30Z",
-      "status": "pending",
+      "status": "won",
       "games_total": 10,
       "picks": [
         {
@@ -68,9 +68,9 @@
           "away": "Man City",
           "exp_goals": 2.747,
           "p_under": 0.8559,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "2-2",
+          "provisional": true
         },
         {
           "date": "2026-11-28",
@@ -182,8 +182,8 @@
           "away": "Man City",
           "p_under": 0.8559,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-2"
         }
       ]
     },
