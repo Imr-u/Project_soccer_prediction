@@ -1,10 +1,14 @@
-
 name: Historical EPL Odds
 
 on:
   schedule:
     - cron: "10 1 * * *"
   workflow_dispatch:
+    inputs:
+      max_requests:
+        description: "Maximum historical-odds requests this run"
+        required: false
+        default: "80"
 
 permissions:
   contents: write
@@ -18,7 +22,7 @@ jobs:
     if: ${{ vars.ODDS_API_ON == 'true' || github.event_name == 'workflow_dispatch' }}
 
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v6
@@ -33,10 +37,13 @@ jobs:
       - name: Fetch historical odds
         env:
           ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+          MAX_REQUESTS: ${{ inputs.max_requests || '80' }}
         run: |
-          python pipeline/fetch_historical_odds.py --max-requests 80
+          python pipeline/fetch_historical_odds.py --max-requests "$MAX_REQUESTS"
 
       - name: Commit new data
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
