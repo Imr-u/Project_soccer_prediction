@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-03T20:14:32Z",
+  "generated": "2026-12-04T06:21:31Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
   "summary": {
-    "weeks_won": 1,
+    "weeks_won": 2,
     "weeks_lost": 2,
-    "weeks_pending": 1,
+    "weeks_pending": 0,
     "weeks_void": 0,
-    "win_rate": 0.333
+    "win_rate": 0.5
   },
   "backtest": {
     "since": "2022-2023",
@@ -25,7 +25,7 @@
       "id": "2026-12-01",
       "model": "baseline-v2",
       "announced_at": "2026-12-02T01:28:15Z",
-      "status": "pending",
+      "status": "won",
       "games_total": 10,
       "picks": [
         {
@@ -35,9 +35,9 @@
           "away": "Fulham",
           "exp_goals": 2.441,
           "p_under": 0.8989,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "1-1",
+          "provisional": true
         },
         {
           "date": "2026-12-02",
@@ -182,8 +182,8 @@
           "away": "Fulham",
           "p_under": 0.8989,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "1-1"
         }
       ]
     },

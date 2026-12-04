@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-03T20:14:32Z",
+  "generated": "2026-12-04T06:21:31Z",
   "model": "corners-v1",
   "line": 11.5,
   "legs": 3,
   "summary": {
-    "weeks_won": 2,
+    "weeks_won": 3,
     "weeks_lost": 0,
-    "weeks_pending": 1,
+    "weeks_pending": 0,
     "weeks_void": 0,
     "win_rate": 1.0
   },
@@ -23,7 +23,7 @@
       "id": "2026-12-01",
       "model": "corners-v1",
       "announced_at": "2026-12-02T01:28:16Z",
-      "status": "pending",
+      "status": "won",
       "games_total": 10,
       "picks": [
         {
@@ -52,9 +52,9 @@
           "home": "Tottenham",
           "away": "Fulham",
           "p_over25": 0.5399,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 6,
+          "provisional": true
         }
       ],
       "games": [
@@ -155,8 +155,8 @@
           "away": "Fulham",
           "p_over25": 0.5399,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 6
         }
       ]
     },
