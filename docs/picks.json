@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T10:44:32Z",
+  "generated": "2026-12-04T14:27:34Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -37,7 +37,7 @@
           "p_under": 0.8989,
           "result": "under",
           "score": "1-1",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-12-02",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T10:44:32Z",
+  "generated": "2026-12-04T14:27:34Z",
   "model": "corners-v1",
   "line": 11.5,
   "legs": 3,
@@ -13,10 +13,10 @@
   "backtest": {
     "since": "2019-2020",
     "weeks": 253,
-    "model_weeks_won_pct": 34.0,
-    "random_weeks_won_pct": 28.5,
-    "model_leg_hit_pct": 69.7,
-    "other_games_hit_pct": 64.3
+    "model_weeks_won_pct": 34.4,
+    "random_weeks_won_pct": 28.6,
+    "model_leg_hit_pct": 69.8,
+    "other_games_hit_pct": 64.2
   },
   "weeks": [
     {
@@ -54,7 +54,7 @@
           "p_over25": 0.5399,
           "result": "under",
           "corners": 6,
-          "provisional": true
+          "provisional": false
         }
       ],
       "games": [
