@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T15:17:55Z",
+  "generated": "2026-12-05T21:26:44Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -57,9 +57,9 @@
           "away": "Brighton",
           "exp_goals": 2.62,
           "p_under": 0.8746,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "0-0",
+          "provisional": true
         },
         {
           "date": "2026-12-06",
@@ -79,9 +79,9 @@
           "away": "Hull",
           "exp_goals": 2.647,
           "p_under": 0.8707,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "0-2",
+          "provisional": true
         }
       ],
       "games": [
@@ -112,8 +112,8 @@
           "away": "Hull",
           "p_under": 0.8707,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-2"
         },
         {
           "date": "2026-12-05",
@@ -142,8 +142,8 @@
           "away": "Brighton",
           "p_under": 0.8746,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-0"
         },
         {
           "date": "2026-12-05",
