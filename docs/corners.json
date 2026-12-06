@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-06T15:21:09Z",
+  "generated": "2026-12-06T21:27:17Z",
   "model": "corners-v1",
   "line": 11.5,
   "legs": 3,
   "summary": {
     "weeks_won": 3,
-    "weeks_lost": 0,
-    "weeks_pending": 1,
+    "weeks_lost": 1,
+    "weeks_pending": 0,
     "weeks_void": 0,
-    "win_rate": 1.0
+    "win_rate": 0.75
   },
   "backtest": {
     "since": "2019-2020",
@@ -23,7 +23,7 @@
       "id": "2026-12-05",
       "model": "corners-v1",
       "announced_at": "2026-12-04T21:35:36Z",
-      "status": "pending",
+      "status": "lost",
       "games_total": 10,
       "picks": [
         {
@@ -32,9 +32,9 @@
           "home": "Everton",
           "away": "Fulham",
           "p_over25": 0.4947,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "over",
+          "corners": 16,
+          "provisional": true
         },
         {
           "date": "2026-12-06",
@@ -42,9 +42,9 @@
           "home": "Tottenham",
           "away": "Arsenal",
           "p_over25": 0.5067,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 6,
+          "provisional": true
         },
         {
           "date": "2026-12-05",
@@ -135,8 +135,8 @@
           "away": "Fulham",
           "p_over25": 0.4947,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "over",
+          "corners": 16
         },
         {
           "date": "2026-12-06",
@@ -155,8 +155,8 @@
           "away": "Arsenal",
           "p_over25": 0.5067,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 6
         }
       ]
     },
