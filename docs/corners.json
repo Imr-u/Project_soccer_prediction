@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-11T09:48:53Z",
+  "generated": "2026-12-11T22:58:20Z",
   "model": "corners-v1",
   "line": 11.5,
   "legs": 3,
   "summary": {
     "weeks_won": 3,
     "weeks_lost": 1,
-    "weeks_pending": 0,
+    "weeks_pending": 1,
     "weeks_void": 0,
     "win_rate": 0.75
   },
@@ -19,6 +19,147 @@
     "other_games_hit_pct": 64.2
   },
   "weeks": [
+    {
+      "id": "2026-12-12",
+      "model": "corners-v1",
+      "announced_at": "2026-12-11T22:58:19Z",
+      "status": "pending",
+      "games_total": 10,
+      "picks": [
+        {
+          "date": "2026-12-13",
+          "time": "14:00",
+          "home": "Sunderland",
+          "away": "Nott'm Forest",
+          "p_over25": 0.4021,
+          "result": "pending",
+          "corners": null,
+          "provisional": false
+        },
+        {
+          "date": "2026-12-14",
+          "time": "20:00",
+          "home": "Hull",
+          "away": "Tottenham",
+          "p_over25": 0.4987,
+          "result": "pending",
+          "corners": null,
+          "provisional": false
+        },
+        {
+          "date": "2026-12-13",
+          "time": "14:00",
+          "home": "Arsenal",
+          "away": "Bournemouth",
+          "p_over25": 0.5346,
+          "result": "pending",
+          "corners": null,
+          "provisional": false
+        }
+      ],
+      "games": [
+        {
+          "date": "2026-12-12",
+          "time": "15:00",
+          "home": "Fulham",
+          "away": "Brentford",
+          "p_over25": 0.5464,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-12",
+          "time": "15:00",
+          "home": "Ipswich",
+          "away": "Newcastle",
+          "p_over25": 0.5632,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-12",
+          "time": "15:00",
+          "home": "Liverpool",
+          "away": "Leeds",
+          "p_over25": 0.5464,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-12",
+          "time": "17:30",
+          "home": "Man City",
+          "away": "Chelsea",
+          "p_over25": 0.6619,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-13",
+          "time": "14:00",
+          "home": "Arsenal",
+          "away": "Bournemouth",
+          "p_over25": 0.5346,
+          "picked": true,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-13",
+          "time": "14:00",
+          "home": "Brighton",
+          "away": "Everton",
+          "p_over25": 0.5567,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-13",
+          "time": "14:00",
+          "home": "Sunderland",
+          "away": "Nott'm Forest",
+          "p_over25": 0.4021,
+          "picked": true,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-13",
+          "time": "16:30",
+          "home": "Coventry",
+          "away": "Aston Villa",
+          "p_over25": 0.5807,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-13",
+          "time": "19:00",
+          "home": "Crystal Palace",
+          "away": "Man United",
+          "p_over25": 0.6206,
+          "picked": false,
+          "result": "pending",
+          "corners": null
+        },
+        {
+          "date": "2026-12-14",
+          "time": "20:00",
+          "home": "Hull",
+          "away": "Tottenham",
+          "p_over25": 0.4987,
+          "picked": true,
+          "result": "pending",
+          "corners": null
+        }
+      ]
+    },
     {
       "id": "2026-12-05",
       "model": "corners-v1",
