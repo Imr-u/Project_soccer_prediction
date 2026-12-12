@@ -1,0 +1,259 @@
+{
+  "generated": "2026-12-12T13:49:29Z",
+  "bookmaker": "1xbet",
+  "stake": "1 unit per leg and per weekly accumulator; void leg = odds 1.0",
+  "clv_note": "clv = price taken / same bookmaker's last pre-kickoff price - 1 (margin on both sides); clv_novig = price taken x fair closing probability - 1 (margin removed with the closing Over)",
+  "markets": {
+    "goals": {
+      "legs": {
+        "settled": 25,
+        "priced": 25,
+        "unpriced": 0,
+        "wins": 23,
+        "hit_rate": 0.92,
+        "break_even_rate": 0.866,
+        "profit": 1.581,
+        "roi": 0.063,
+        "clv_mean": -0.0104,
+        "clv_n": 25,
+        "clv_novig_mean": -0.0599,
+        "clv_novig_n": 25
+      },
+      "accumulators": {
+        "finished": 5,
+        "counted": 5,
+        "unpriced": 0,
+        "won": 3,
+        "lost": 2,
+        "profit": 0.926,
+        "roi": 0.185,
+        "priced_weeks": 5,
+        "win_rate_priced": 0.6,
+        "break_even_rate": 0.487,
+        "avg_odds": 2.07
+      }
+    },
+    "corners": {
+      "legs": {
+        "settled": 12,
+        "priced": 12,
+        "unpriced": 0,
+        "wins": 11,
+        "hit_rate": 0.917,
+        "break_even_rate": 0.74,
+        "profit": 2.94,
+        "roi": 0.245,
+        "clv_mean": -0.0236,
+        "clv_n": 12,
+        "clv_novig_mean": -0.0729,
+        "clv_novig_n": 12
+      },
+      "accumulators": {
+        "finished": 4,
+        "counted": 4,
+        "unpriced": 0,
+        "won": 3,
+        "lost": 1,
+        "profit": 3.527,
+        "roi": 0.882,
+        "priced_weeks": 4,
+        "win_rate_priced": 0.75,
+        "break_even_rate": 0.405,
+        "avg_odds": 2.48
+      }
+    }
+  },
+  "models": {
+    "baseline-v1": {
+      "legs": {
+        "settled": 5,
+        "priced": 5,
+        "unpriced": 0,
+        "wins": 4,
+        "hit_rate": 0.8,
+        "break_even_rate": 0.839,
+        "profit": -0.243,
+        "roi": -0.049,
+        "clv_mean": -0.0381,
+        "clv_n": 5,
+        "clv_novig_mean": -0.0858,
+        "clv_novig_n": 5
+      },
+      "accumulators": {
+        "finished": 1,
+        "counted": 1,
+        "unpriced": 0,
+        "won": 0,
+        "lost": 1,
+        "profit": -1.0,
+        "roi": -1.0,
+        "priced_weeks": 1,
+        "win_rate_priced": 0.0,
+        "break_even_rate": 0.415,
+        "avg_odds": 2.41
+      }
+    },
+    "baseline-v2": {
+      "legs": {
+        "settled": 20,
+        "priced": 20,
+        "unpriced": 0,
+        "wins": 19,
+        "hit_rate": 0.95,
+        "break_even_rate": 0.872,
+        "profit": 1.824,
+        "roi": 0.091,
+        "clv_mean": -0.0035,
+        "clv_n": 20,
+        "clv_novig_mean": -0.0534,
+        "clv_novig_n": 20
+      },
+      "accumulators": {
+        "finished": 4,
+        "counted": 4,
+        "unpriced": 0,
+        "won": 3,
+        "lost": 1,
+        "profit": 1.926,
+        "roi": 0.482,
+        "priced_weeks": 4,
+        "win_rate_priced": 0.75,
+        "break_even_rate": 0.504,
+        "avg_odds": 1.98
+      }
+    },
+    "corners-v1": {
+      "legs": {
+        "settled": 12,
+        "priced": 12,
+        "unpriced": 0,
+        "wins": 11,
+        "hit_rate": 0.917,
+        "break_even_rate": 0.74,
+        "profit": 2.94,
+        "roi": 0.245,
+        "clv_mean": -0.0236,
+        "clv_n": 12,
+        "clv_novig_mean": -0.0729,
+        "clv_novig_n": 12
+      },
+      "accumulators": {
+        "finished": 4,
+        "counted": 4,
+        "unpriced": 0,
+        "won": 3,
+        "lost": 1,
+        "profit": 3.527,
+        "roi": 0.882,
+        "priced_weeks": 4,
+        "win_rate_priced": 0.75,
+        "break_even_rate": 0.405,
+        "avg_odds": 2.48
+      }
+    }
+  },
+  "weeks": [
+    {
+      "market": "goals",
+      "model": "baseline-v2",
+      "id": "2026-12-12",
+      "status": "pending",
+      "acc_odds": null,
+      "profit": null,
+      "unpriced": false
+    },
+    {
+      "market": "goals",
+      "model": "baseline-v2",
+      "id": "2026-12-05",
+      "status": "won",
+      "acc_odds": 1.967,
+      "profit": 0.967,
+      "unpriced": false
+    },
+    {
+      "market": "goals",
+      "model": "baseline-v2",
+      "id": "2026-12-01",
+      "status": "won",
+      "acc_odds": 2.066,
+      "profit": 1.066,
+      "unpriced": false
+    },
+    {
+      "market": "goals",
+      "model": "baseline-v2",
+      "id": "2026-11-27",
+      "status": "won",
+      "acc_odds": 1.893,
+      "profit": 0.893,
+      "unpriced": false
+    },
+    {
+      "market": "goals",
+      "model": "baseline-v2",
+      "id": "2026-11-21",
+      "status": "lost",
+      "acc_odds": 2.011,
+      "profit": -1.0,
+      "unpriced": false
+    },
+    {
+      "market": "goals",
+      "model": "baseline-v1",
+      "id": "2026-11-06",
+      "status": "lost",
+      "acc_odds": 2.412,
+      "profit": -1.0,
+      "unpriced": false
+    },
+    {
+      "market": "corners",
+      "model": "corners-v1",
+      "id": "2026-12-12",
+      "status": "pending",
+      "acc_odds": null,
+      "profit": null,
+      "unpriced": false
+    },
+    {
+      "market": "corners",
+      "model": "corners-v1",
+      "id": "2026-12-05",
+      "status": "lost",
+      "acc_odds": 2.385,
+      "profit": -1.0,
+      "unpriced": false
+    },
+    {
+      "market": "corners",
+      "model": "corners-v1",
+      "id": "2026-12-01",
+      "status": "won",
+      "acc_odds": 2.545,
+      "profit": 1.545,
+      "unpriced": false
+    },
+    {
+      "market": "corners",
+      "model": "corners-v1",
+      "id": "2026-11-27",
+      "status": "won",
+      "acc_odds": 2.665,
+      "profit": 1.665,
+      "unpriced": false
+    },
+    {
+      "market": "corners",
+      "model": "corners-v1",
+      "id": "2026-11-21",
+      "status": "won",
+      "acc_odds": 2.317,
+      "profit": 1.317,
+      "unpriced": false
+    }
+  ],
+  "warnings": [
+    "suspect corner count 3: Nott'm Forest v Chelsea (2026-11-27)"
+  ]
+}
