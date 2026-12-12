@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T09:49:26Z",
+  "generated": "2026-12-12T21:43:32Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -79,9 +79,9 @@
           "away": "Brentford",
           "exp_goals": 2.648,
           "p_under": 0.8706,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "0-2",
+          "provisional": true
         }
       ],
       "games": [
@@ -92,8 +92,8 @@
           "away": "Brentford",
           "p_under": 0.8706,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-2"
         },
         {
           "date": "2026-12-12",

@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-12T13:49:29Z",
+  "generated": "2026-12-12T21:43:33Z",
   "bookmaker": "1xbet",
   "stake": "1 unit per leg and per weekly accumulator; void leg = odds 1.0",
   "clv_note": "clv = price taken / same bookmaker's last pre-kickoff price - 1 (margin on both sides); clv_novig = price taken x fair closing probability - 1 (margin removed with the closing Over)",
   "markets": {
     "goals": {
       "legs": {
-        "settled": 25,
+        "settled": 26,
         "priced": 25,
-        "unpriced": 0,
+        "unpriced": 1,
         "wins": 23,
         "hit_rate": 0.92,
         "break_even_rate": 0.866,
@@ -95,9 +95,9 @@
     },
     "baseline-v2": {
       "legs": {
-        "settled": 20,
+        "settled": 21,
         "priced": 20,
-        "unpriced": 0,
+        "unpriced": 1,
         "wins": 19,
         "hit_rate": 0.95,
         "break_even_rate": 0.872,
