@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T21:43:33Z",
+  "generated": "2026-12-13T05:21:04Z",
   "bookmaker": "1xbet",
   "stake": "1 unit per leg and per weekly accumulator; void leg = odds 1.0",
   "clv_note": "clv = price taken / same bookmaker's last pre-kickoff price - 1 (margin on both sides); clv_novig = price taken x fair closing probability - 1 (margin removed with the closing Over)",
