@@ -37,3 +37,8 @@ backfill,corners,corners-v1,2026-12-05,2026-12-04T21:35:36Z,2026-2027,2026-12-05
 backfill,corners,corners-v1,2026-12-05,2026-12-04T21:35:36Z,2026-2027,2026-12-06,14:00,Everton,Fulham,id1000001772221464,11.5,1xbet,1,1.31,first,2026-12-01T20:29:07.897000+00:00,2.87,1.355,2026-12-06T13:50:00.485000+00:00,3.175,
 backfill,corners,corners-v1,2026-12-05,2026-12-04T21:35:36Z,2026-2027,2026-12-06,16:30,Tottenham,Arsenal,id1000001772221474,11.5,1xbet,1,1.39,first,2026-12-01T18:06:42.421000+00:00,2.77,1.4,2026-12-06T16:20:00.512000+00:00,2.96,
 backfill,goals,baseline-v2,2026-12-12,2026-12-11T22:58:19Z,2026-2027,2026-12-12,15:00,Fulham,Brentford,,4.5,1xbet,1,,,,,,,,no_odds_file
+backfill,goals,baseline-v2,2026-12-12,2026-12-11T22:58:19Z,2026-2027,2026-12-13,14:00,Arsenal,Bournemouth,,4.5,1xbet,1,,,,,,,,no_odds_file
+backfill,goals,baseline-v2,2026-12-12,2026-12-11T22:58:19Z,2026-2027,2026-12-13,14:00,Brighton,Everton,,4.5,1xbet,1,,,,,,,,no_odds_file
+backfill,goals,baseline-v2,2026-12-12,2026-12-11T22:58:19Z,2026-2027,2026-12-13,14:00,Sunderland,Nott'm Forest,,4.5,1xbet,1,,,,,,,,no_odds_file
+backfill,corners,corners-v1,2026-12-12,2026-12-11T22:58:19Z,2026-2027,2026-12-13,14:00,Arsenal,Bournemouth,,11.5,1xbet,1,,,,,,,,no_odds_file
+backfill,corners,corners-v1,2026-12-12,2026-12-11T22:58:19Z,2026-2027,2026-12-13,14:00,Sunderland,Nott'm Forest,,11.5,1xbet,1,,,,,,,,no_odds_file

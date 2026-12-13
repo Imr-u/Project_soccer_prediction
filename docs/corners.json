@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T18:27:16Z",
+  "generated": "2026-12-13T18:39:50Z",
   "model": "corners-v2",
   "line": 11.0,
   "legs": 3,
@@ -34,9 +34,9 @@
           "home": "Sunderland",
           "away": "Nott'm Forest",
           "p_over25": 0.4021,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 5,
+          "provisional": true
         },
         {
           "date": "2026-12-14",
@@ -54,9 +54,9 @@
           "home": "Arsenal",
           "away": "Bournemouth",
           "p_over25": 0.5346,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 11,
+          "provisional": true
         }
       ],
       "games": [
@@ -107,8 +107,8 @@
           "away": "Bournemouth",
           "p_over25": 0.5346,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 11
         },
         {
           "date": "2026-12-13",
@@ -127,8 +127,8 @@
           "away": "Nott'm Forest",
           "p_over25": 0.4021,
           "picked": true,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 5
         },
         {
           "date": "2026-12-13",

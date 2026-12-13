@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-13T05:52:24Z",
+  "generated": "2026-12-13T18:39:50Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
   "summary": {
     "weeks_won": 3,
-    "weeks_lost": 2,
-    "weeks_pending": 1,
+    "weeks_lost": 3,
+    "weeks_pending": 0,
     "weeks_void": 0,
-    "win_rate": 0.6
+    "win_rate": 0.5
   },
   "backtest": {
     "since": "2022-2023",
@@ -25,7 +25,7 @@
       "id": "2026-12-12",
       "model": "baseline-v2",
       "announced_at": "2026-12-11T22:58:19Z",
-      "status": "pending",
+      "status": "lost",
       "games_total": 10,
       "picks": [
         {
@@ -35,9 +35,9 @@
           "away": "Nott'm Forest",
           "exp_goals": 2.455,
           "p_under": 0.8971,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "2-2",
+          "provisional": true
         },
         {
           "date": "2026-12-14",
@@ -57,9 +57,9 @@
           "away": "Bournemouth",
           "exp_goals": 2.574,
           "p_under": 0.881,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "over",
+          "score": "4-1",
+          "provisional": true
         },
         {
           "date": "2026-12-13",
@@ -68,9 +68,9 @@
           "away": "Everton",
           "exp_goals": 2.587,
           "p_under": 0.8793,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "2-1",
+          "provisional": true
         },
         {
           "date": "2026-12-12",
@@ -132,8 +132,8 @@
           "away": "Bournemouth",
           "p_under": 0.881,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "over",
+          "score": "4-1"
         },
         {
           "date": "2026-12-13",
@@ -142,8 +142,8 @@
           "away": "Everton",
           "p_under": 0.8793,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-1"
         },
         {
           "date": "2026-12-13",
@@ -152,8 +152,8 @@
           "away": "Nott'm Forest",
           "p_under": 0.8971,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-2"
         },
         {
           "date": "2026-12-13",
