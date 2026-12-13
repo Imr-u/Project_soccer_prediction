@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-13T05:52:24Z",
-  "model": "corners-v1",
-  "line": 11.5,
+  "generated": "2026-12-13T18:27:16Z",
+  "model": "corners-v2",
+  "line": 11.0,
   "legs": 3,
   "summary": {
     "weeks_won": 3,
@@ -16,12 +16,14 @@
     "model_weeks_won_pct": 34.3,
     "random_weeks_won_pct": 28.5,
     "model_leg_hit_pct": 69.8,
+    "model_leg_push_pct": 11.3,
     "other_games_hit_pct": 64.2
   },
   "weeks": [
     {
       "id": "2026-12-12",
       "model": "corners-v1",
+      "line": 11.5,
       "announced_at": "2026-12-11T22:58:19Z",
       "status": "pending",
       "games_total": 10,
@@ -163,6 +165,7 @@
     {
       "id": "2026-12-05",
       "model": "corners-v1",
+      "line": 11.5,
       "announced_at": "2026-12-04T21:35:36Z",
       "status": "lost",
       "games_total": 10,
@@ -304,6 +307,7 @@
     {
       "id": "2026-12-01",
       "model": "corners-v1",
+      "line": 11.5,
       "announced_at": "2026-12-02T01:28:16Z",
       "status": "won",
       "games_total": 10,
@@ -445,6 +449,7 @@
     {
       "id": "2026-11-27",
       "model": "corners-v1",
+      "line": 11.5,
       "announced_at": "2026-11-27T16:17:30Z",
       "status": "won",
       "games_total": 10,
@@ -586,6 +591,7 @@
     {
       "id": "2026-11-21",
       "model": "corners-v1",
+      "line": 11.5,
       "announced_at": "2026-11-21T14:13:49Z",
       "status": "won",
       "games_total": 10,

@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .pct{display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:10px}
 .pct b{font-size:1.5rem;font-weight:800;color:var(--g);letter-spacing:-.02em}.pct span{font-size:.82rem;color:var(--mut)}
 .pill{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--g);color:#04281b}
-.res{font-weight:800}.res.under{color:var(--g)}.res.over{color:var(--red)}
+.res{font-weight:800}.res.under{color:var(--g)}.res.over{color:var(--red)}.res.push{color:var(--mut)}
 .fx.dim .pct b{color:var(--mut)}
 .ring{display:flex;gap:16px;align-items:center}.ring svg{width:110px;flex:none}
 .ring .n{font-size:1.9rem;font-weight:800;line-height:1}.ring p{margin:2px 0;color:var(--mut);font-size:.9rem}
@@ -109,7 +109,7 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
   </section>
   <section id="corners" hidden>
     <div class="card"><h2 id="c-title">This week's corner picks</h2>
-      <p class="note">Three games, each picked for under 11.5 corners. The week is won only if all three finish under 11.5. The safest picks are the games where the betting market expects the fewest goals.</p>
+      <p class="note">Three games, each picked for under 11 corners. In the newer rounds the line is 11.0: 10 or fewer wins, exactly 11 refunds that pick, and 12 or more loses. Earlier rounds used 11.5, where 11 or fewer won. The week is lost as soon as one pick goes over. The safest picks are the games where the betting market expects the fewest goals.</p>
       <div id="c-now" style="margin-top:8px"><p class="note">Loading…</p></div></div>
     <div class="card"><h2>Corners record</h2><div id="c-record"></div></div>
     <div class="card"><h2>Week by week</h2><div id="c-strip" class="strip"></div><div id="c-rounds" style="margin-top:12px"></div><p class="note" id="c-bt"></p></div>
@@ -182,6 +182,8 @@ $("#theme").addEventListener("click",()=>{const n=root.dataset.theme==="dark"?"l
   if(!DATA.weeks.length)throw 0;renderHome(DATA);renderRecord(DATA);renderPicks(DATA)}
  catch(e){$("#upcoming").replaceChildren(el("p","note","No picks yet, or the data couldn't load. Check back after the next update."))}})();
 
+const CRES=["under","over","push"];
+const cres=(r,c)=>el("span","res "+r,(r==="under"?"✓ ":r==="push"?"= ":"✗ ")+c+" corners"+(r==="push"?" (refund)":""));
 function cfix(g){
   const f=el("div","fx"+(g.picked?"":" dim"));f.dataset.t=(g.home+" "+g.away).toLowerCase();
   const wh=el("div","when",day(g.date,{weekday:"short",day:"numeric",month:"short"})+" · "+g.time);
@@ -189,9 +191,9 @@ function cfix(g){
   const t=el("div","teams");t.append(team(g.home),el("span","vs","vs"),team(g.away,true));
   const p=el("div","pct");
   if(g.p_over25!=null)p.append(el("b",null,pc(g.p_over25)+"%"),el("span",null,"market chance of 3+ goals"));
-  if(g.result==="under"||g.result==="over")p.append(el("span","res "+g.result,(g.result==="under"?"✓ ":"✗ ")+g.corners+" corners"));
+  if(CRES.includes(g.result))p.append(cres(g.result,g.corners));
   f.append(wh,t,p);return f}
-const cmark=p=>p.result==="under"||p.result==="over"?el("span","res "+p.result,(p.result==="under"?"✓ ":"✗ ")+p.corners+" corners"):el("span",null,p.result==="void"?"postponed":"pending");
+const cmark=p=>CRES.includes(p.result)?cres(p.result,p.corners):el("span",null,p.result==="void"?"postponed":"pending");
 
 function renderCorners(d){
   const now=$("#c-now"),rec=$("#c-record"),strip=$("#c-strip"),rounds=$("#c-rounds");
@@ -199,24 +201,24 @@ function renderCorners(d){
   if(!d.weeks.length){now.append(el("p","note","The first corner picks appear after the next Tuesday or Friday update."));return}
   const w=d.weeks[0];
   $("#c-title").textContent=w.status==="pending"?"This week's corner picks":"Latest corner picks";
-  const st=el("span","chip "+w.status,LABEL[w.status]);st.style.display="inline-block";st.style.margin="4px 0 10px";now.append(st);
+  const st=el("span","chip "+w.status,LABEL[w.status]+(w.line!=null?" · under "+w.line.toFixed(1):""));st.style.display="inline-block";st.style.margin="4px 0 10px";now.append(st);
   (w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(g=>now.append(cfix(g)));
 
   const won=d.summary.weeks_won,lost=d.summary.weeks_lost,wait=d.summary.weeks_pending;
   const n=el("div","note",`${won} won, ${lost} lost, ${wait} in progress`);n.style.fontSize="1.1rem";n.style.fontWeight="800";rec.append(n);
-  if(won+lost)rec.append(el("p","note",`${pc(won/(won+lost))}% of finished weeks won. A week is won only if all ${d.legs} picks finish under ${d.line} corners.`));
+  if(won+lost)rec.append(el("p","note",`${pc(won/(won+lost))}% of finished weeks won. A week is lost as soon as one pick goes over its line.`));
   d.weeks.slice().reverse().forEach(x=>{const c=el("span","chip "+x.status,day(x.picks[0].date,{day:"numeric",month:"short"})+(x.status==="won"?" +1":""));c.title=LABEL[x.status];strip.append(c)});
   d.weeks.forEach(x=>{const dt=el("details"),sm=el("summary");
-    sm.append(el("span",null,"Round of "+day(x.picks[0].date,{day:"numeric",month:"long"})),el("span",null,LABEL[x.status]));dt.append(sm);
+    sm.append(el("span",null,"Round of "+day(x.picks[0].date,{day:"numeric",month:"long"})+(x.line!=null?" · under "+x.line.toFixed(1):"")),el("span",null,LABEL[x.status]));dt.append(sm);
     x.picks.forEach(p=>{const r=el("div","row");r.append(el("span",null,p.home+" v "+p.away),cmark(p));dt.append(r)});rounds.append(dt)});
   const bt=d.backtest;
-  if(bt)$("#c-bt").textContent=`Replaying this rule over ${bt.weeks} past weeks since ${bt.since}: all ${d.legs} picks finished under ${d.line} corners in ${bt.model_weeks_won_pct}% of weeks; ${d.legs} random games would manage ${bt.random_weeks_won_pct}%. Per game, the picks hit ${bt.model_leg_hit_pct}% against ${bt.other_games_hit_pct}% for the other games. The rule was found on this same data, so this flatters it a little.`;
+  if(bt)$("#c-bt").textContent=`Replaying this rule over ${bt.weeks} past weeks since ${bt.since}: no pick went over 11 corners in ${bt.model_weeks_won_pct}% of weeks; ${d.legs} random games would manage ${bt.random_weeks_won_pct}%. Per game, the picks stayed at 11 or fewer ${bt.model_leg_hit_pct}% of the time against ${bt.other_games_hit_pct}% for the other games.`+(bt.model_leg_push_pct!=null?` Exactly 11 corners, a refund on the 11.0 line, happened in ${bt.model_leg_push_pct}% of picks.`:"")+` The rule was found on this same data, so this flatters it a little.`;
 }
 function renderCornerRecord(d){
   const box=$("#record-c"),won=d.summary.weeks_won,lost=d.summary.weeks_lost,wait=d.summary.weeks_pending,fin=won+lost,r=fin?won/fin:0,C=2*Math.PI*40;box.replaceChildren();
   const wrap=el("div","ring");
   wrap.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*r} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="currentColor" font-size="20" font-weight="800">${fin?pc(r)+"%":"–"}</text></svg>`;
-  const info=el("div");info.append(el("div","n",`${won} won`),el("p",null,`${lost} lost · ${wait} in progress`),el("p",null,`Weeks where all ${d.legs} picks stayed under ${d.line} corners`));
+  const info=el("div");info.append(el("div","n",`${won} won`),el("p",null,`${lost} lost · ${wait} in progress`),el("p",null,"Weeks where no pick went over its corners line"));
   wrap.append(info);box.append(wrap);
 }
 (async()=>{try{const r=await fetch("corners.json",{cache:"no-store"});if(!r.ok)throw 0;const cd=await r.json();renderCorners(cd);renderCornerRecord(cd)}

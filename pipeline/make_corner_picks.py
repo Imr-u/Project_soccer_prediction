@@ -1,7 +1,9 @@
-"""Announce this round's corner picks: the 3 games with the lowest market chance of 3+ goals, each for under 11.5 corners.
+"""Announce this round's corner picks: the 3 games with the lowest market chance of 3+ goals, each for under 11.0 corners.
 
+Under 11.0: 10 or fewer wins, exactly 11 refunds the leg (odds 1.0), 12 or more loses.
 Reads data/fixtures.csv (needs the over/under 2.5 odds columns), appends one row per game to
-data/corner_picks_log.csv. Rows already in the log are never edited.
+data/corner_picks_log.csv. Rows already in the log are never edited, so rounds announced under an earlier
+model (corners-v1, under 11.5) keep their model and line.
 
 Usage:  python pipeline/make_corner_picks.py [--now 2026-11-27T10:00:00Z]
 Exit codes: 0 = fine (announced, or nothing to announce), 1 = bad input
@@ -12,7 +14,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from corner_model import LEGS, MIN_GAMES, MODEL_NAME, p_over25
+from corner_model import LEGS, MIN_GAMES, MODEL_NAME, UNDER_LINE, p_over25
 from pick_model import kickoff_utc, parse_date, season_of
 from update_results import LEAGUE
 
@@ -85,7 +87,8 @@ def announce(now, fixtures_path=FIXTURES, log_path=LOG):
                         "p_over25": "" if g["p"] is None else round(g["p"], 4),
                         "rank": g.get("rank", ""), "picked": g.get("picked", 0)})
 
-    print(f"Announced corner round {batch_id}: {len(games)} games, {LEGS} picks (all must finish under 11.5 corners)")
+    print(f"Announced corner round {batch_id} ({MODEL_NAME}): {len(games)} games, {LEGS} picks "
+          f"(under {UNDER_LINE:g} corners: exactly 11 is a refund, 12 or more loses)")
     for g in ranked[:LEGS]:
         print(f"  {g['rank']}. {g['home']} v {g['away']} ({g['date']:%d %b} {g['time']}): "
               f"market chance of 3+ goals {100 * g['p']:.1f}%")

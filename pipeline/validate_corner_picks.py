@@ -1,11 +1,16 @@
 """Check logged corner picks against real corner counts and write docs/corners.json for the site.
 
-Each picked game is under (11 corners or fewer), over (12+), pending, or void (postponed more than
-VOID_AFTER_DAYS). A round is
-    won      all picks under        (counts +1)
-    lost     any pick over          (known as soon as one goes over)
-    void     no pick over, but one was postponed for good
-    pending  otherwise
+Each picked game is settled against its round's line (corner_model.LINES, by model):
+    under    the leg wins
+    push     exactly on a whole-number line (corners-v2, 11 corners): stake refunded, odds 1.0
+    over     the leg loses
+    pending  not played yet
+    void     postponed more than VOID_AFTER_DAYS
+A round is
+    lost     any pick over            (known as soon as one goes over)
+    pending  nothing over, but a pick is not played yet
+    void     nothing over, and a pick was postponed for good OR every pick was refunded (all pushes)
+    won      nothing over, and at least one pick won
 It also checks the log itself and exits with an error (writing nothing) if something is wrong.
 
 Usage:  python pipeline/validate_corner_picks.py [--now 2026-11-30T12:00:00Z]
@@ -17,7 +22,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from corner_model import LEGS, MODEL_NAME, UNDER_LINE, UNDER_MAX, backtest, load_corner_results
+from corner_model import LEGS, LINES, MODEL_NAME, UNDER_LINE, backtest, load_corner_results, settle
 from live_results import read_live
 from pick_model import kickoff_utc
 
@@ -47,6 +52,8 @@ def check_log(log):
     for r in log:
         batches.setdefault((r["model"], r["batch_id"]), []).append(r)
     for (model, bid), rows in batches.items():
+        if model not in LINES:
+            problems.append(f"corner round {bid}: unknown model {model!r} (no line defined in corner_model.LINES)")
         picked = [r for r in rows if r["picked"] == "1"]
         ranks = sorted(int(r["rank"]) for r in picked if r["rank"])
         if len(picked) != LEGS or ranks != list(range(1, LEGS + 1)):
@@ -65,8 +72,18 @@ def game_row(r, res):
     p = r["p_over25"]
     return {"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
             "p_over25": float(p) if p != "" else None, "picked": r["picked"] == "1",
-            "result": "pending" if corners is None else ("under" if corners <= UNDER_MAX else "over"),
+            "result": "pending" if corners is None else settle(corners, LINES[r["model"]]),
             "corners": corners}
+
+
+def week_status(states):
+    if "over" in states:
+        return "lost"
+    if "pending" in states:
+        return "pending"
+    if "void" in states or states == {"push"}:
+        return "void"
+    return "won"
 
 
 def evaluate(log, results, now):
@@ -87,12 +104,13 @@ def evaluate(log, results, now):
 
     weeks = []
     for (model, bid), rows in batches.items():
+        line = LINES[model]
         picks = []
         for r in sorted((r for r in rows if r["picked"] == "1"), key=lambda r: int(r["rank"])):
             kickoff = kickoff_utc(date.fromisoformat(r["date"]), r["time"])
             corners = res.get((r["season"], r["home"], r["away"]))
             if corners is not None:
-                status = "under" if corners <= UNDER_MAX else "over"
+                status = settle(corners, line)
             elif now > kickoff + timedelta(days=VOID_AFTER_DAYS):
                 status = "void"
             else:
@@ -100,11 +118,8 @@ def evaluate(log, results, now):
             picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
                           "p_over25": float(r["p_over25"]), "result": status, "corners": corners,
                           "provisional": (r["season"], r["home"], r["away"]) in provisional})
-        states = {p["result"] for p in picks}
-        status = ("lost" if "over" in states else "void" if "void" in states
-                  else "pending" if "pending" in states else "won")
-        weeks.append({"id": bid, "model": model, "announced_at": rows[0]["announced_at"],
-                      "status": status, "games_total": len(rows), "picks": picks,
+        weeks.append({"id": bid, "model": model, "line": line, "announced_at": rows[0]["announced_at"],
+                      "status": week_status({p["result"] for p in picks}), "games_total": len(rows), "picks": picks,
                       "games": [game_row(r, res) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks
@@ -140,13 +155,14 @@ def main():
     s, bt = out["summary"], out["backtest"]
     print(f"{len(weeks)} corner rounds logged: {s['weeks_won']} won, {s['weeks_lost']} lost, "
           f"{s['weeks_pending']} pending, {s['weeks_void']} void")
+    marks_map = {"under": "✓", "push": "=", "over": "✗", "pending": "·", "void": "-"}
     for w in weeks:
-        marks = " ".join({"under": "✓", "over": "✗", "pending": "·", "void": "-"}[p["result"]] for p in w["picks"])
-        print(f"  {w['id']}: {w['status']:7} {marks}")
+        marks = " ".join(marks_map[p["result"]] for p in w["picks"])
+        print(f"  {w['id']}: {w['status']:7} {marks}   (line {w['line']})")
     if bt:
-        print(f"Backtest over {bt['weeks']} weeks since {bt['since']}: {bt['model_weeks_won_pct']}% of weeks won "
+        print(f"Backtest over {bt['weeks']} weeks since {bt['since']}: {bt['model_weeks_won_pct']}% of weeks with no pick over "
               f"(random picks {bt['random_weeks_won_pct']}%); per game {bt['model_leg_hit_pct']}% "
-              f"vs {bt['other_games_hit_pct']}% for the other games")
+              f"vs {bt['other_games_hit_pct']}% for the other games; exactly 11 corners in {bt['model_leg_push_pct']}% of picks")
     return 0
 
 
