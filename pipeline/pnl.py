@@ -1,8 +1,9 @@
 """A4: profit and loss per model -> docs/pnl.json.
 
 Settlement comes from docs/picks.json and docs/corners.json (the same win/loss the site shows);
-prices come from alpha_source/odds/<bookmaker>/*.csv for ONE bookmaker (default 1xbet). An 'announce'
-price (A5) beats a 'backfill' price for the same pick.
+prices come from the archived OddsPapi backfill, enrichment/odds_api/backfill/<bookmaker>/*.csv, for ONE
+bookmaker (default 1xbet). That covers the rounds already played. Rounds priced from The Odds API are added in
+a later stage, so until then their legs show as unpriced.
 
 Rules: 1 unit per leg and 1 unit per weekly accumulator. A void leg is odds 1.0. A leg with no price is
 left out of leg ROI and listed as unpriced. A lost accumulator is -1 whether or not its legs have prices;
@@ -27,9 +28,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+BACKFILL = Path("enrichment") / "odds_api" / "backfill"
 SOURCES = {"goals": "picks.json", "corners": "corners.json"}
 PRIORITY = {"announce": 0, "backfill": 1}
 SETTLED = ("under", "over", "void")
+# corner counts below 4 that were checked against a match report and are real: (home, away, date)
+VERIFIED_LOW_CORNERS = {("Nott'm Forest", "Chelsea", "2026-11-27")}
 
 
 def _f(text):
@@ -64,7 +68,7 @@ def derive_status(results):
 
 
 def build(root, book, now):
-    prices = load_prices(root / "alpha_source/odds", book)
+    prices = load_prices(root / BACKFILL, book)
     legs, weeks, problems, warnings = [], [], [], []
     for market, fname in SOURCES.items():
         data = json.loads((root / "docs" / fname).read_text(encoding="utf-8"))
@@ -84,7 +88,8 @@ def build(root, book, now):
                 if played and price and closing and closing_over:
                     fair_under = (1 / closing) / (1 / closing + 1 / closing_over)
                     novig = price * fair_under - 1
-                if market == "corners" and p.get("corners") is not None and p["corners"] < 4:
+                if (market == "corners" and p.get("corners") is not None and p["corners"] < 4
+                        and (p["home"], p["away"], p["date"]) not in VERIFIED_LOW_CORNERS):
                     warnings.append(f"suspect corner count {p['corners']}: {p['home']} v {p['away']} ({p['date']})")
                 wl.append({"market": market, "model": w["model"], "week": w["id"], "home": p["home"], "away": p["away"],
                            "result": p["result"], "price": price, "price_source": px.get("source", ""),

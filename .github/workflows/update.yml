@@ -40,6 +40,16 @@ jobs:
         continue-on-error: true
         run: python pipeline/update_fixtures.py
 
+      # Pre-match odds for the current round from The Odds API (1xbet and Pinnacle). Each game is fetched once,
+      # about 3 credits per game, and only when it has no row yet. Runs BEFORE the picks are announced.
+      # OddsPapi is archive-only and is not used here.
+      - name: Fetch pre-match odds
+        id: odds
+        continue-on-error: true
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+        run: python pipeline/fetch_odds.py
+
       - name: Announce picks
         id: picks
         continue-on-error: true
@@ -67,12 +77,6 @@ jobs:
         continue-on-error: true
         run: python pipeline/validate_corner_picks.py
 
-      # Reads odds files already in the repo (collected by the historical odds workflow). No API calls.
-      - name: Backfill pick odds
-        id: pick_odds
-        continue-on-error: true
-        run: python pipeline/pick_odds.py
-
       # Must run after both validate steps: it settles from docs/picks.json and docs/corners.json.
       - name: Profit and loss
         id: pnl
@@ -85,19 +89,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add alpha_source
           [ -d data ] && git add data || true
+          [ -d enrichment/the_odds_api ] && git add enrichment/the_odds_api || true
           [ -f docs/picks.json ] && git add docs/picks.json || true
           [ -f docs/corners.json ] && git add docs/corners.json || true
           [ -f docs/pnl.json ] && git add docs/pnl.json || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "data: update results, fixtures and picks"
+            git commit -m "data: update results, fixtures, odds and picks"
             git pull --rebase
             git push
           fi
 
       - name: Fail the job if a step failed
-        if: steps.results.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.corner_picks.outcome == 'failure' || steps.corner_validate.outcome == 'failure' || steps.pick_odds.outcome == 'failure' || steps.pnl.outcome == 'failure'
+        if: steps.results.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.odds.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.corner_picks.outcome == 'failure' || steps.corner_validate.outcome == 'failure' || steps.pnl.outcome == 'failure'
         run: |
-          echo "results: ${{ steps.results.outcome }}, fixtures: ${{ steps.fixtures.outcome }}, picks: ${{ steps.picks.outcome }}, validate: ${{ steps.validate.outcome }}, corner_picks: ${{ steps.corner_picks.outcome }}, corner_validate: ${{ steps.corner_validate.outcome }}, pick_odds: ${{ steps.pick_odds.outcome }}, pnl: ${{ steps.pnl.outcome }}"
+          echo "results: ${{ steps.results.outcome }}, fixtures: ${{ steps.fixtures.outcome }}, odds: ${{ steps.odds.outcome }}, picks: ${{ steps.picks.outcome }}, validate: ${{ steps.validate.outcome }}, corner_picks: ${{ steps.corner_picks.outcome }}, corner_validate: ${{ steps.corner_validate.outcome }}, pnl: ${{ steps.pnl.outcome }}"
           exit 1
