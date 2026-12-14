@@ -44,6 +44,7 @@ a{color:inherit;text-decoration:none}
 .vs{font-size:.75rem;color:var(--mut)}
 .pct{display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:10px}
 .pct b{font-size:1.5rem;font-weight:800;color:var(--g);letter-spacing:-.02em}.pct span{font-size:.82rem;color:var(--mut)}
+.odds{text-align:center;margin-top:4px;font-size:.85rem;color:var(--mut)}.odds b{color:var(--text);font-weight:800}
 .pill{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--g);color:#04281b}
 .res{font-weight:800}.res.under{color:var(--g)}.res.over{color:var(--red)}.res.push{color:var(--mut)}
 .fx.dim .pct b{color:var(--mut)}
@@ -57,7 +58,7 @@ details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{bo
 summary{cursor:pointer;display:flex;justify-content:space-between;font-weight:600}
 .row{display:flex;justify-content:space-between;padding-top:6px;color:var(--mut);font-size:.9rem}
 .sub{font-size:.72rem;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px}.sub.second{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
-.note{color:var(--mut);font-size:.9rem}.step{display:flex;gap:10px;margin:8px 0;color:var(--mut)}.step b{color:var(--g)}
+.note{color:var(--mut);font-size:.9rem}.note b{color:var(--text)}.step{display:flex;gap:10px;margin:8px 0;color:var(--mut)}.step b{color:var(--g)}
 footer{color:var(--mut);font-size:.8rem;margin-top:24px}
 [hidden]{display:none!important}
 /* shorter laptop screens (e.g. 14") */
@@ -123,27 +124,46 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const day=(i,o)=>new Date(i+"T12:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",...o}),pc=p=>Math.round(p*100);
 const LABEL={won:"Won, +1",lost:"Lost",pending:"In progress",void:"Void"},counted=w=>w.counted!==false,fs=s=>s.replace("-","–");
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 let DATA=null;
 const LOGO={"Man United":"Manchester_United","Man City":"Manchester_City","Nott'm Forest":"Nottingham_Forest","Newcastle":"Newcastle_United","Liverpool":"Liverpool_FC","Wolves":"Wolverhampton_Wanderers","Leeds":"Leeds_United","Norwich":"Norwich_City","Hull":"Hull_City","Coventry":"Coventry_City","West Brom":"West_Bromwich_Albion","Luton":"Luton_Town"};
 
 function badge(n){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;const w=n.split(" ");
   const b=el("span","badge",(w.length>1?w.map(x=>x[0]).join(""):n.slice(0,3)).toUpperCase().slice(0,3));b.style.setProperty("--h",h);const im=new Image();im.alt="";im.onload=()=>{b.classList.add("logo");b.replaceChildren(im)};im.src="img/teams/"+encodeURIComponent((LOGO[n]||n.replace(/ /g,"_"))+".svg");return b}
 function team(n,right){const t=el("div","t");right?t.append(el("span",null,n),badge(n)):t.append(badge(n),el("span",null,n));return t}
-function fixture(g){
+
+/* the price under a game's percentage; ob is the round's odds block (label, book), showBook names the bookmaker */
+function oddsLine(price,ob,fallback,showBook){
+  if(price==null)return null;
+  const o=el("div","odds");o.append((ob?ob.label:fallback)+" @ ",el("b",null,price.toFixed(2)));
+  if(showBook&&ob)o.append(" ("+cap(ob.book)+")");
+  return o}
+/* the combined odds of a round's picks; nothing at all for rounds without stored prices */
+function combo(w){
+  const o=w.odds;if(!o)return null;
+  const p=el("p","note");
+  if(o.combined!=null)p.append("Combined odds ",el("b",null,o.combined.toFixed(2))," · "+w.picks.length+" picks, "+o.label+" each, "+cap(o.book)+" prices");
+  else p.textContent="Combined odds unavailable: "+o.reason;
+  return p}
+
+function fixture(g,ob){
   const f=el("div","fx"+(g.picked?"":" dim"));f.dataset.t=(g.home+" "+g.away).toLowerCase();
   const wh=el("div","when",day(g.date,{weekday:"short",day:"numeric",month:"short"})+" · "+g.time);
   if(g.picked)wh.append(" ",el("span","pill","PICK"));
   const t=el("div","teams");t.append(team(g.home),el("span","vs","vs"),team(g.away,true));
   const p=el("div","pct");p.append(el("b",null,pc(g.p_under)+"%"),el("span",null,"chance of under 4.5 goals"));
   if(g.result==="under"||g.result==="over")p.append(el("span","res "+g.result,(g.result==="under"?"✓ ":"✗ ")+fs(g.score)));
-  f.append(wh,t,p);return f}
+  f.append(wh,t,p);
+  const od=oddsLine(g.odds,ob,"Under 4.5",false);if(od)f.append(od);
+  return f}
 
 function renderHome(d){
   const w=d.weeks[0],box=$("#upcoming");box.replaceChildren();
   if(!w){box.append(el("p","note","The first picks appear after the next Tuesday or Friday update."));return}
   $("#up-title").textContent=w.status==="pending"?"This week's matches":"Latest round";
+  const cb=combo(w);if(cb)box.append(cb);
   const games=(w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  games.forEach(g=>box.append(fixture(g)));
+  games.forEach(g=>box.append(fixture(g,w.odds)));
   if(!counted(w))box.append(el("p","note","Practice round: only these games were left when the picks went out, so it isn't counted."));
 }
 
@@ -163,6 +183,7 @@ function renderPicks(d){
     const c=el("span","chip "+(counted(w)?w.status:"practice"),w.status==="won"&&counted(w)?l+" +1":l);c.title=LABEL[w.status];strip.append(c)});
   d.weeks.forEach(w=>{const dt=el("details"),sm=el("summary");
     sm.append(el("span",null,"Round of "+day(w.picks[0].date,{day:"numeric",month:"long"})),el("span",null,LABEL[w.status]+(counted(w)?"":" (practice)")));dt.append(sm);
+    const cb=combo(w);if(cb)dt.append(cb);
     w.picks.forEach(p=>{const r=el("div","row");r.append(el("span",null,p.home+" v "+p.away),
       p.result==="under"||p.result==="over"?el("span","res "+p.result,(p.result==="under"?"✓ ":"✗ ")+fs(p.score)):el("span",null,p.result==="void"?"postponed":pc(p.p_under)+"% under"));dt.append(r)});
     rounds.append(dt)});
@@ -187,7 +208,7 @@ $("#theme").addEventListener("click",()=>{const n=root.dataset.theme==="dark"?"l
 
 const CRES=["under","over","push"];
 const cres=(r,c)=>el("span","res "+r,(r==="under"?"✓ ":r==="push"?"= ":"✗ ")+c+" corners"+(r==="push"?" (refund)":""));
-function cfix(g){
+function cfix(g,ob){
   const f=el("div","fx"+(g.picked?"":" dim"));f.dataset.t=(g.home+" "+g.away).toLowerCase();
   const wh=el("div","when",day(g.date,{weekday:"short",day:"numeric",month:"short"})+" · "+g.time);
   if(g.picked)wh.append(" ",el("span","pill","PICK"));
@@ -195,7 +216,9 @@ function cfix(g){
   const p=el("div","pct");
   if(g.p_over25!=null)p.append(el("b",null,pc(g.p_over25)+"%"),el("span",null,"market chance of 3+ goals"));
   if(CRES.includes(g.result))p.append(cres(g.result,g.corners));
-  f.append(wh,t,p);return f}
+  f.append(wh,t,p);
+  const od=oddsLine(g.odds,ob,"Under 11.0",true);if(od)f.append(od);
+  return f}
 const cmark=p=>CRES.includes(p.result)?cres(p.result,p.corners):el("span",null,p.result==="void"?"postponed":"pending");
 
 function renderCorners(d){
@@ -205,7 +228,8 @@ function renderCorners(d){
   const w=d.weeks[0];
   $("#c-title").textContent=w.status==="pending"?"This week's corner picks":"Latest corner picks";
   const st=el("span","chip "+w.status,LABEL[w.status]+(w.line!=null?" · under "+w.line.toFixed(1):""));st.style.display="inline-block";st.style.margin="4px 0 10px";now.append(st);
-  (w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(g=>now.append(cfix(g)));
+  const cb=combo(w);if(cb)now.append(cb);
+  (w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(g=>now.append(cfix(g,w.odds)));
 
   const won=d.summary.weeks_won,lost=d.summary.weeks_lost,wait=d.summary.weeks_pending;
   const n=el("div","note",`${won} won, ${lost} lost, ${wait} in progress`);n.style.fontSize="1.1rem";n.style.fontWeight="800";rec.append(n);
@@ -213,6 +237,7 @@ function renderCorners(d){
   d.weeks.slice().reverse().forEach(x=>{const c=el("span","chip "+x.status,day(x.picks[0].date,{day:"numeric",month:"short"})+(x.status==="won"?" +1":""));c.title=LABEL[x.status];strip.append(c)});
   d.weeks.forEach(x=>{const dt=el("details"),sm=el("summary");
     sm.append(el("span",null,"Round of "+day(x.picks[0].date,{day:"numeric",month:"long"})+(x.line!=null?" · under "+x.line.toFixed(1):"")),el("span",null,LABEL[x.status]));dt.append(sm);
+    const xb=combo(x);if(xb)dt.append(xb);
     x.picks.forEach(p=>{const r=el("div","row");r.append(el("span",null,p.home+" v "+p.away),cmark(p));dt.append(r)});rounds.append(dt)});
   const bt=d.backtest;
   if(bt)$("#c-bt").textContent=`Replaying this rule over ${bt.weeks} past weeks since ${bt.since}: no pick went over 11 corners in ${bt.model_weeks_won_pct}% of weeks; ${d.legs} random games would manage ${bt.random_weeks_won_pct}%. Per game, the picks stayed at 11 or fewer ${bt.model_leg_hit_pct}% of the time against ${bt.other_games_hit_pct}% for the other games.`+(bt.model_leg_push_pct!=null?` Exactly 11 corners, a refund on the 11.0 line, happened in ${bt.model_leg_push_pct}% of picks.`:"")+` The rule was found on this same data, so this flatters it a little.`;

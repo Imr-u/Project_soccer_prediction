@@ -11,6 +11,9 @@ A round is
     pending  nothing over, but a pick is not played yet
     void     nothing over, and a pick was postponed for good OR every pick was refunded (all pushes)
     won      nothing over, and at least one pick won
+Rounds on the 11.0 line (corners-v2) also carry each game's Under 11.0 price (Pinnacle, from the stored Odds API
+snapshot taken at announcement) and the round's combined odds. Rounds on the 11.5 line never get odds: that is a
+different bet. See odds_lookup.py for when a price counts.
 It also checks the log itself and exits with an error (writing nothing) if something is wrong.
 
 Usage:  python pipeline/validate_corner_picks.py [--now 2026-11-30T12:00:00Z]
@@ -24,6 +27,7 @@ from pathlib import Path
 
 from corner_model import LEGS, LINES, MODEL_NAME, UNDER_LINE, backtest, load_corner_results, settle
 from live_results import read_live
+from odds_lookup import BETS, covered, leg_price, load_odds, round_odds
 from pick_model import kickoff_utc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,12 +70,12 @@ def check_log(log):
     return problems
 
 
-def game_row(r, res):
-    """One game of a round (picked or not) for the site, with its corner count once played."""
+def game_row(r, res, price=None):
+    """One game of a round (picked or not) for the site, with its corner count once played and its price if any."""
     corners = res.get((r["season"], r["home"], r["away"]))
     p = r["p_over25"]
     return {"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
-            "p_over25": float(p) if p != "" else None, "picked": r["picked"] == "1",
+            "p_over25": float(p) if p != "" else None, "picked": r["picked"] == "1", "odds": price,
             "result": "pending" if corners is None else settle(corners, LINES[r["model"]]),
             "corners": corners}
 
@@ -86,7 +90,8 @@ def week_status(states):
     return "won"
 
 
-def evaluate(log, results, now):
+def evaluate(log, results, now, odds=None):
+    odds = odds or {}
     res = {(m["season"], m["home"], m["away"]): m["corners"] for m in results}
     provisional = set()
     for key, v in read_live().items():            # fast results for picked games football-data hasn't published yet
@@ -105,6 +110,10 @@ def evaluate(log, results, now):
     weeks = []
     for (model, bid), rows in batches.items():
         line = LINES[model]
+        announced = rows[0]["announced_at"]
+        priced = abs(line - BETS["corners"]["line"]) < 1e-9          # only the 11.0 line has a price source
+        price_of = ((lambda r: leg_price(odds, "corners", r["season"], r["home"], r["away"], announced)[0])
+                    if priced else (lambda r: None))
         picks = []
         for r in sorted((r for r in rows if r["picked"] == "1"), key=lambda r: int(r["rank"])):
             kickoff = kickoff_utc(date.fromisoformat(r["date"]), r["time"])
@@ -116,11 +125,12 @@ def evaluate(log, results, now):
             else:
                 status = "pending"
             picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
-                          "p_over25": float(r["p_over25"]), "result": status, "corners": corners,
+                          "p_over25": float(r["p_over25"]), "odds": price_of(r), "result": status, "corners": corners,
                           "provisional": (r["season"], r["home"], r["away"]) in provisional})
-        weeks.append({"id": bid, "model": model, "line": line, "announced_at": rows[0]["announced_at"],
+        weeks.append({"id": bid, "model": model, "line": line, "announced_at": announced,
                       "status": week_status({p["result"] for p in picks}), "games_total": len(rows), "picks": picks,
-                      "games": [game_row(r, res) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
+                      "odds": round_odds("corners", [p["odds"] for p in picks], priced and covered(odds, "corners", rows)),
+                      "games": [game_row(r, res, price_of(r)) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks
 
@@ -146,7 +156,7 @@ def main():
             print(f"ERROR: {p}", file=sys.stderr)
         return 1
 
-    weeks = evaluate(log, results, now)
+    weeks = evaluate(log, results, now, load_odds())
     out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "model": MODEL_NAME, "line": UNDER_LINE,
            "legs": LEGS, "summary": summarize(weeks), "backtest": backtest(results), "weeks": weeks}
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -158,7 +168,9 @@ def main():
     marks_map = {"under": "✓", "push": "=", "over": "✗", "pending": "·", "void": "-"}
     for w in weeks:
         marks = " ".join(marks_map[p["result"]] for p in w["picks"])
-        print(f"  {w['id']}: {w['status']:7} {marks}   (line {w['line']})")
+        o = w.get("odds")
+        tail = "" if not o else (f"   combined odds {o['combined']}" if o["combined"] else f"   no combined odds ({o['reason']})")
+        print(f"  {w['id']}: {w['status']:7} {marks}   (line {w['line']}){tail}")
     if bt:
         print(f"Backtest over {bt['weeks']} weeks since {bt['since']}: {bt['model_weeks_won_pct']}% of weeks with no pick over "
               f"(random picks {bt['random_weeks_won_pct']}%); per game {bt['model_leg_hit_pct']}% "

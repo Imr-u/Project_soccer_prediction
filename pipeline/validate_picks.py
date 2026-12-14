@@ -6,6 +6,8 @@ For each announced round: every picked game is under (4 goals or fewer), over (5
     lost     any pick over            (known as soon as one goes over)
     void     no pick over, but one was postponed for good
     pending  otherwise
+Every game also carries its Under 4.5 price (1xbet, from the stored Odds API snapshot taken at announcement),
+and a round carries the combined odds of its picks. See odds_lookup.py for when a price counts.
 It also checks the log itself and exits with an error (writing nothing) if something is wrong.
 
 Usage:  python pipeline/validate_picks.py
@@ -18,6 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from live_results import read_live
+from odds_lookup import covered, leg_price, load_odds, round_odds
 from pick_model import MODEL_NAME, PICKS, UNDER_MAX, backtest, kickoff_utc, load_results
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,16 +61,17 @@ def check_log(log):
     return problems
 
 
-def game_row(r, res):
-    """One game of a round (picked or not) for the site, with its score once played."""
+def game_row(r, res, price=None):
+    """One game of a round (picked or not) for the site, with its score once played and its price if it has one."""
     got = res.get((r["season"], r["home"], r["away"]))
     return {"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
-            "p_under": float(r["p_under"]), "picked": r["picked"] == "1",
+            "p_under": float(r["p_under"]), "picked": r["picked"] == "1", "odds": price,
             "result": ("under" if sum(got) <= UNDER_MAX else "over") if got else "pending",
             "score": f"{got[0]}-{got[1]}" if got else None}
 
 
-def evaluate(log, results, now):
+def evaluate(log, results, now, odds=None):
+    odds = odds or {}
     res = {(m["season"], m["home"], m["away"]): (m["hg"], m["ag"]) for m in results}
     provisional = set()
     for key, v in read_live().items():            # fast results for picked games football-data hasn't published yet
@@ -85,6 +89,8 @@ def evaluate(log, results, now):
 
     weeks = []
     for (model, bid), rows in batches.items():
+        announced = rows[0]["announced_at"]
+        price_of = lambda r: leg_price(odds, "goals", r["season"], r["home"], r["away"], announced)[0]
         picks = []
         for r in sorted((r for r in rows if r["picked"] == "1"), key=lambda r: int(r["rank"])):
             kickoff = kickoff_utc(date.fromisoformat(r["date"]), r["time"])
@@ -97,14 +103,15 @@ def evaluate(log, results, now):
                 status, score = "pending", None
             picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
                           "exp_goals": float(r["exp_goals"]), "p_under": float(r["p_under"]),
-                          "result": status, "score": score,
+                          "odds": price_of(r), "result": status, "score": score,
                           "provisional": (r["season"], r["home"], r["away"]) in provisional})
         states = {p["result"] for p in picks}
         status = ("lost" if "over" in states else "void" if "void" in states
                   else "pending" if "pending" in states else "won")
-        weeks.append({"id": bid, "model": model, "announced_at": rows[0]["announced_at"],
+        weeks.append({"id": bid, "model": model, "announced_at": announced,
                       "status": status, "games_total": len(rows), "picks": picks,
-                      "games": [game_row(r, res) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
+                      "odds": round_odds("goals", [p["odds"] for p in picks], covered(odds, "goals", rows)),
+                      "games": [game_row(r, res, price_of(r)) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks
 
@@ -130,7 +137,7 @@ def main():
             print(f"ERROR: {p}", file=sys.stderr)
         return 1
 
-    weeks = evaluate(log, results, now)
+    weeks = evaluate(log, results, now, load_odds())
     out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "model": MODEL_NAME, "line": 4.5, "picks_per_week": PICKS,
            "summary": summarize(weeks), "backtest": backtest(results), "weeks": weeks}
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -141,7 +148,9 @@ def main():
           f"{s['weeks_pending']} pending, {s['weeks_void']} void")
     for w in weeks:
         marks = " ".join({"under": "✓", "over": "✗", "pending": "·", "void": "-"}[p["result"]] for p in w["picks"])
-        print(f"  {w['id']}: {w['status']:7} {marks}")
+        o = w.get("odds")
+        tail = "" if not o else (f"   combined odds {o['combined']}" if o["combined"] else f"   no combined odds ({o['reason']})")
+        print(f"  {w['id']}: {w['status']:7} {marks}{tail}")
     return 0
 
 

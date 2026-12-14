@@ -10,9 +10,9 @@ NOW = datetime(2026, 12, 12, tzinfo=timezone.utc)
 
 
 def setup(tmp_path, weeks, prices):
-    """prices: (kind, home, price, closing, closing_over) tuples, written to odds/1xbet/2026-2027.csv."""
+    """prices: (kind, home, price, closing, closing_over) tuples, written to the archived backfill folder."""
     (tmp_path / "docs").mkdir()
-    folder = tmp_path / "alpha_source/odds/1xbet"
+    folder = tmp_path / "enrichment/odds_api/backfill/1xbet"
     folder.mkdir(parents=True)
     (tmp_path / "docs/picks.json").write_text(json.dumps({"weeks": weeks}))
     (tmp_path / "docs/corners.json").write_text(json.dumps({"weeks": []}))
@@ -45,7 +45,6 @@ def test_won_accumulator_and_clv(tmp_path):
 
 
 def test_novig_clv_zero_when_close_is_fair_and_equal(tmp_path):
-    # taken 2.0, closing Under 2.0 and Over 2.0 -> fair probability 0.5 -> no-vig CLV 0
     legs, _, _, _ = run(tmp_path, [week("won", [("A", "under")])], [("backfill", "A", 2.0, 2.0, 2.0)])
     assert abs(legs[0]["clv_novig"]) < 1e-9
 
@@ -81,3 +80,12 @@ def test_announce_price_beats_backfill(tmp_path):
 def test_status_mismatch_is_an_error(tmp_path):
     _, _, problems, _ = run(tmp_path, [week("won", [("A", "over")])], [("backfill", "A", 1.5, 1.4, "")])
     assert problems
+
+
+def test_verified_low_corner_count_does_not_warn(tmp_path):
+    setup(tmp_path, [], [])
+    corners = {"weeks": [{"id": "w1", "model": "corners-v1", "status": "won", "picks": [
+        {"home": "Nott'm Forest", "away": "Chelsea", "date": "2026-11-27", "result": "under", "corners": 3}]}]}
+    (tmp_path / "docs/corners.json").write_text(json.dumps(corners))
+    _, _, problems, warnings = pnl.build(tmp_path, "1xbet", NOW)
+    assert not problems and warnings == []
