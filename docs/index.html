@@ -98,7 +98,7 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
     </div>
     <div class="grid">
       <div class="card"><h2 id="up-title">This week's matches</h2><div id="upcoming"><p class="note">Loading…</p></div></div>
-      <div><div class="card"><h2>Model record</h2><div class="sub">Goals</div><div id="record"></div><p class="note" id="pl-home-g"></p><div class="sub second">Corners</div><div id="record-c"><p class="note">Loading…</p></div><p class="note" id="pl-home-c"></p></div>
+      <div><div class="card"><h2>Model record</h2><div class="sub">Goals</div><div id="record"></div><p class="note" id="pl-home-g"></p><div class="sub second">Corners</div><div id="record-c"><p class="note">Loading…</p></div><p class="note" id="pl-home-c"></p><p class="note" id="pl-home-cp"></p></div>
       <div class="card"><h2>How it works</h2>
         <div class="step"><b>1</b><span>The model rates each team's goals scored and conceded.</span></div>
         <div class="step"><b>2</b><span>It ranks every game by chance of finishing under 4.5 goals.</span></div>
@@ -116,6 +116,7 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
       <div id="c-now" style="margin-top:8px"><p class="note">Loading…</p></div></div>
     <div class="card"><h2>Corners record</h2><div id="c-record"></div></div>
     <div class="card" id="pnl-c" hidden></div>
+    <div class="card" id="pnl-cp" hidden></div>
     <div class="card"><h2>Week by week</h2><div id="c-strip" class="strip"></div><div id="c-rounds" style="margin-top:12px"></div><p class="note" id="c-bt"></p></div>
   </section>
   <footer>A learning project, not betting advice. Picks are announced before kickoff and never changed.</footer>
@@ -252,7 +253,9 @@ function renderCornerRecord(d){
 (async()=>{try{const r=await fetch("corners.json",{cache:"no-store"});if(!r.ok)throw 0;const cd=await r.json();renderCorners(cd);renderCornerRecord(cd)}
  catch(e){$("#c-now").replaceChildren(el("p","note","No corner picks yet, or the data couldn't load. Check back after the next update."));$("#record-c").replaceChildren(el("p","note","No corner record yet."))}})();
 
-/* profit per unit, from pnl.json (the card stays hidden if the file is missing) */
+/* profit per unit, from pnl.json (a card stays hidden if its data is missing).
+   Goals and the 11.5 corners rounds are priced at 1xbet. Corners on the 11.0 line are priced at Pinnacle
+   (a proxy: 1xbet has no corners market in the live source), so they get their own card and label. */
 const sgn=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2),pct1=v=>(v*100).toFixed(1)+"%";
 function pnlChart(ws){
   const pts=[];let s=0;ws.forEach(w=>{s+=w.profit;pts.push(s)});
@@ -262,20 +265,25 @@ function pnlChart(ws){
   c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running profit in units, one dot per finished week" style="width:100%;max-width:520px;display:block;margin-top:10px"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--mut)" stroke-width="2" stroke-linejoin="round" points="${pts.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${ws[i].profit>=0?"var(--g)":"var(--red)"}"/>`).join("")}</svg>`;
   return c}
 function renderPnl(d){
-  [["goals","pnl-g","pl-home-g"],["corners","pnl-c","pl-home-c"]].forEach(([m,id,hid])=>{
-    const s=d.markets&&d.markets[m];if(!s||!s.accumulators.counted)return;
-    const A=s.accumulators,L=s.legs,box=$("#"+id),pr=A.profit;
-    box.replaceChildren(el("h2",null,"Profit per unit"));
+  const P=d.proxy&&d.proxy.corners;
+  [{s:d.markets&&d.markets.goals,m:"goals",book:"1xbet",box:"pnl-g",home:"pl-home-g",title:"Profit per unit",homeLabel:"Profit"},
+   {s:d.markets&&d.markets.corners,m:"corners",book:"1xbet",box:"pnl-c",home:"pl-home-c",title:P?"Profit per unit, earlier rounds (under 11.5)":"Profit per unit",homeLabel:P?"Profit, under 11.5":"Profit"},
+   {s:P,m:"corners",book:"pinnacle",box:"pnl-cp",home:"pl-home-cp",title:"Profit per unit, under 11.0 corners",homeLabel:"Profit, under 11.0",tag:"Priced at Pinnacle's odds, not 1xbet's, so treat this as an estimate.",suffix:" (Pinnacle prices)"}
+  ].forEach(c=>{
+    const s=c.s;if(!s||!s.accumulators.counted)return;
+    const A=s.accumulators,L=s.legs,box=$("#"+c.box),pr=A.profit;
+    box.replaceChildren(el("h2",null,c.title));
     const w=el("div","pl");
     w.append(el("div","big "+(pr>=0?"pos":"neg"),sgn(pr)+" units"),
       el("p","note",`over ${A.counted} finished weeks (${A.won} won, ${A.lost} lost), staking 1 unit on each week's combined bet`));
-    if(L.priced&&L.roi!=null)w.append(el("p","note",`Per leg: ${sgn(L.roi*100)}% return on ${L.priced} legs. They won ${L.hit_rate==null?"–":pct1(L.hit_rate)}; breaking even needs ${L.break_even_rate==null?"–":pct1(L.break_even_rate)}.`));
+    if(c.tag)w.append(el("p","note",c.tag));
+    if(L.priced&&L.roi!=null)w.append(el("p","note",`Per leg: ${sgn(L.roi*100)}% return on ${L.priced} legs. They won ${L.hit_rate==null?"–":pct1(L.hit_rate)}${L.pushed?" (refunds left out)":""}; breaking even needs ${L.break_even_rate==null?"–":pct1(L.break_even_rate)}.`));
     if(A.unpriced)w.append(el("p","note",`${A.unpriced} won week${A.unpriced>1?"s have":" has"} no price yet and ${A.unpriced>1?"are":"is"} not counted.`));
-    const ws=d.weeks.filter(x=>x.market===m&&x.profit!=null).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+    const ws=d.weeks.filter(x=>x.market===c.m&&(x.book||"1xbet")===c.book&&x.profit!=null).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
     if(ws.length)w.append(pnlChart(ws),el("p","note","Each dot is a finished week and the line is the running total."));
     w.append(el("p","note",`${L.priced} legs over ${A.counted} weeks is too few to say whether there is an edge.`));
     box.append(w);box.hidden=false;
-    $("#"+hid).textContent=`Profit: ${sgn(pr)} units over ${A.counted} weeks`;
+    $("#"+c.home).textContent=`${c.homeLabel}: ${sgn(pr)} units over ${A.counted} weeks${c.suffix||""}`;
   })}
 (async()=>{try{const r=await fetch("pnl.json",{cache:"no-store"});if(!r.ok)throw 0;renderPnl(await r.json())}catch(e){}})();
 </script>
