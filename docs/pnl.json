@@ -1,14 +1,16 @@
 {
-  "generated": "2026-12-15T00:49:10Z",
+  "generated": "2026-12-15T10:57:28Z",
   "bookmaker": "1xbet",
-  "stake": "1 unit per leg and per weekly accumulator; void leg = odds 1.0",
-  "clv_note": "clv = price taken / same bookmaker's last pre-kickoff price - 1 (margin on both sides); clv_novig = price taken x fair closing probability - 1 (margin removed with the closing Over)",
+  "stake": "1 unit per leg and per weekly accumulator; void or pushed leg = odds 1.0",
+  "clv_note": "clv = price taken / same bookmaker's last pre-kickoff price - 1 (margin on both sides); clv_novig = price taken x fair closing probability - 1 (margin removed with the closing Over); only for rounds in the OddsPapi backfill",
   "markets": {
     "goals": {
       "legs": {
         "settled": 30,
         "priced": 0,
         "unpriced": 30,
+        "priced_from_snapshot": 0,
+        "pushed": 0,
         "wins": 0,
         "hit_rate": null,
         "break_even_rate": null,
@@ -38,6 +40,8 @@
         "settled": 15,
         "priced": 0,
         "unpriced": 15,
+        "priced_from_snapshot": 0,
+        "pushed": 0,
         "wins": 0,
         "hit_rate": null,
         "break_even_rate": null,
@@ -63,12 +67,16 @@
       }
     }
   },
+  "proxy": {},
   "models": {
     "baseline-v1": {
+      "price_book": "1xbet",
       "legs": {
         "settled": 5,
         "priced": 0,
         "unpriced": 5,
+        "priced_from_snapshot": 0,
+        "pushed": 0,
         "wins": 0,
         "hit_rate": null,
         "break_even_rate": null,
@@ -94,10 +102,13 @@
       }
     },
     "baseline-v2": {
+      "price_book": "1xbet",
       "legs": {
         "settled": 25,
         "priced": 0,
         "unpriced": 25,
+        "priced_from_snapshot": 0,
+        "pushed": 0,
         "wins": 0,
         "hit_rate": null,
         "break_even_rate": null,
@@ -123,10 +134,13 @@
       }
     },
     "corners-v1": {
+      "price_book": "1xbet",
       "legs": {
         "settled": 15,
         "priced": 0,
         "unpriced": 15,
+        "priced_from_snapshot": 0,
+        "pushed": 0,
         "wins": 0,
         "hit_rate": null,
         "break_even_rate": null,
@@ -157,6 +171,7 @@
       "market": "goals",
       "model": "baseline-v2",
       "id": "2026-12-12",
+      "book": "1xbet",
       "status": "lost",
       "acc_odds": null,
       "profit": -1.0,
@@ -166,6 +181,7 @@
       "market": "goals",
       "model": "baseline-v2",
       "id": "2026-12-05",
+      "book": "1xbet",
       "status": "won",
       "acc_odds": null,
       "profit": null,
@@ -175,6 +191,7 @@
       "market": "goals",
       "model": "baseline-v2",
       "id": "2026-12-01",
+      "book": "1xbet",
       "status": "won",
       "acc_odds": null,
       "profit": null,
@@ -184,6 +201,7 @@
       "market": "goals",
       "model": "baseline-v2",
       "id": "2026-11-27",
+      "book": "1xbet",
       "status": "won",
       "acc_odds": null,
       "profit": null,
@@ -193,6 +211,7 @@
       "market": "goals",
       "model": "baseline-v2",
       "id": "2026-11-21",
+      "book": "1xbet",
       "status": "lost",
       "acc_odds": null,
       "profit": -1.0,
@@ -202,6 +221,7 @@
       "market": "goals",
       "model": "baseline-v1",
       "id": "2026-11-06",
+      "book": "1xbet",
       "status": "lost",
       "acc_odds": null,
       "profit": -1.0,
@@ -211,46 +231,56 @@
       "market": "corners",
       "model": "corners-v1",
       "id": "2026-12-12",
+      "book": "1xbet",
       "status": "lost",
       "acc_odds": null,
       "profit": -1.0,
-      "unpriced": false
+      "unpriced": false,
+      "line": 11.5
     },
     {
       "market": "corners",
       "model": "corners-v1",
       "id": "2026-12-05",
+      "book": "1xbet",
       "status": "lost",
       "acc_odds": null,
       "profit": -1.0,
-      "unpriced": false
+      "unpriced": false,
+      "line": 11.5
     },
     {
       "market": "corners",
       "model": "corners-v1",
       "id": "2026-12-01",
+      "book": "1xbet",
       "status": "won",
       "acc_odds": null,
       "profit": null,
-      "unpriced": true
+      "unpriced": true,
+      "line": 11.5
     },
     {
       "market": "corners",
       "model": "corners-v1",
       "id": "2026-11-27",
+      "book": "1xbet",
       "status": "won",
       "acc_odds": null,
       "profit": null,
-      "unpriced": true
+      "unpriced": true,
+      "line": 11.5
     },
     {
       "market": "corners",
       "model": "corners-v1",
       "id": "2026-11-21",
+      "book": "1xbet",
       "status": "won",
       "acc_odds": null,
       "profit": null,
-      "unpriced": true
+      "unpriced": true,
+      "line": 11.5
     }
   ],
   "warnings": []
