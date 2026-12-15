@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T04:32:21Z",
+  "generated": "2026-12-15T00:49:10Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -12,13 +12,13 @@
   },
   "backtest": {
     "since": "2022-2023",
-    "weeks": 156,
+    "weeks": 157,
     "half_life_days": 90,
     "shrink_k": 5,
-    "model_weeks_won_pct": 48.7,
-    "random_weeks_won_pct": 41.5,
+    "model_weeks_won_pct": 48.4,
+    "random_weeks_won_pct": 41.3,
     "model_picks_under_pct": 85.5,
-    "random_picks_under_pct": 83.8
+    "random_picks_under_pct": 83.7
   },
   "weeks": [
     {
@@ -35,9 +35,10 @@
           "away": "Nott'm Forest",
           "exp_goals": 2.455,
           "p_under": 0.8971,
+          "odds": null,
           "result": "under",
           "score": "2-2",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-12-14",
@@ -46,8 +47,9 @@
           "away": "Tottenham",
           "exp_goals": 2.499,
           "p_under": 0.8913,
-          "result": "pending",
-          "score": null,
+          "odds": null,
+          "result": "under",
+          "score": "2-0",
           "provisional": false
         },
         {
@@ -57,9 +59,10 @@
           "away": "Bournemouth",
           "exp_goals": 2.574,
           "p_under": 0.881,
+          "odds": null,
           "result": "over",
           "score": "4-1",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-12-13",
@@ -68,9 +71,10 @@
           "away": "Everton",
           "exp_goals": 2.587,
           "p_under": 0.8793,
+          "odds": null,
           "result": "under",
           "score": "2-1",
-          "provisional": true
+          "provisional": false
         },
         {
           "date": "2026-12-12",
@@ -79,11 +83,13 @@
           "away": "Brentford",
           "exp_goals": 2.648,
           "p_under": 0.8706,
+          "odds": null,
           "result": "under",
           "score": "0-2",
-          "provisional": true
+          "provisional": false
         }
       ],
+      "odds": null,
       "games": [
         {
           "date": "2026-12-12",
@@ -92,6 +98,7 @@
           "away": "Brentford",
           "p_under": 0.8706,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "0-2"
         },
@@ -102,8 +109,9 @@
           "away": "Newcastle",
           "p_under": 0.8337,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "odds": null,
+          "result": "under",
+          "score": "0-3"
         },
         {
           "date": "2026-12-12",
@@ -112,8 +120,9 @@
           "away": "Leeds",
           "p_under": 0.8693,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "odds": null,
+          "result": "under",
+          "score": "0-0"
         },
         {
           "date": "2026-12-12",
@@ -122,8 +131,9 @@
           "away": "Chelsea",
           "p_under": 0.8006,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "odds": null,
+          "result": "over",
+          "score": "3-3"
         },
         {
           "date": "2026-12-13",
@@ -132,6 +142,7 @@
           "away": "Bournemouth",
           "p_under": 0.881,
           "picked": true,
+          "odds": null,
           "result": "over",
           "score": "4-1"
         },
@@ -142,6 +153,7 @@
           "away": "Everton",
           "p_under": 0.8793,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-1"
         },
@@ -152,6 +164,7 @@
           "away": "Nott'm Forest",
           "p_under": 0.8971,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-2"
         },
@@ -162,8 +175,9 @@
           "away": "Aston Villa",
           "p_under": 0.798,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "odds": null,
+          "result": "over",
+          "score": "0-6"
         },
         {
           "date": "2026-12-13",
@@ -172,8 +186,9 @@
           "away": "Man United",
           "p_under": 0.7628,
           "picked": false,
-          "result": "pending",
-          "score": null
+          "odds": null,
+          "result": "under",
+          "score": "2-1"
         },
         {
           "date": "2026-12-14",
@@ -182,8 +197,9 @@
           "away": "Tottenham",
           "p_under": 0.8913,
           "picked": true,
-          "result": "pending",
-          "score": null
+          "odds": null,
+          "result": "under",
+          "score": "2-0"
         }
       ]
     },
@@ -201,6 +217,7 @@
           "away": "Arsenal",
           "exp_goals": 2.479,
           "p_under": 0.8939,
+          "odds": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -212,6 +229,7 @@
           "away": "Fulham",
           "exp_goals": 2.53,
           "p_under": 0.8871,
+          "odds": null,
           "result": "under",
           "score": "2-2",
           "provisional": false
@@ -223,6 +241,7 @@
           "away": "Brighton",
           "exp_goals": 2.62,
           "p_under": 0.8746,
+          "odds": null,
           "result": "under",
           "score": "0-0",
           "provisional": false
@@ -234,6 +253,7 @@
           "away": "Sunderland",
           "exp_goals": 2.628,
           "p_under": 0.8735,
+          "odds": null,
           "result": "under",
           "score": "0-1",
           "provisional": false
@@ -245,11 +265,13 @@
           "away": "Hull",
           "exp_goals": 2.647,
           "p_under": 0.8707,
+          "odds": null,
           "result": "under",
           "score": "0-2",
           "provisional": false
         }
       ],
+      "odds": null,
       "games": [
         {
           "date": "2026-12-05",
@@ -258,6 +280,7 @@
           "away": "Liverpool",
           "p_under": 0.8149,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "3-0"
         },
@@ -268,6 +291,7 @@
           "away": "Crystal Palace",
           "p_under": 0.7998,
           "picked": false,
+          "odds": null,
           "result": "over",
           "score": "3-3"
         },
@@ -278,6 +302,7 @@
           "away": "Hull",
           "p_under": 0.8707,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "0-2"
         },
@@ -288,6 +313,7 @@
           "away": "Ipswich",
           "p_under": 0.8499,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "2-1"
         },
@@ -298,6 +324,7 @@
           "away": "Coventry",
           "p_under": 0.7961,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "3-1"
         },
@@ -308,6 +335,7 @@
           "away": "Brighton",
           "p_under": 0.8746,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "0-0"
         },
@@ -318,6 +346,7 @@
           "away": "Man City",
           "p_under": 0.8268,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "1-1"
         },
@@ -328,6 +357,7 @@
           "away": "Fulham",
           "p_under": 0.8871,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-2"
         },
@@ -338,6 +368,7 @@
           "away": "Sunderland",
           "p_under": 0.8735,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "0-1"
         },
@@ -348,6 +379,7 @@
           "away": "Arsenal",
           "p_under": 0.8939,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-1"
         }
@@ -367,6 +399,7 @@
           "away": "Fulham",
           "exp_goals": 2.441,
           "p_under": 0.8989,
+          "odds": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -378,6 +411,7 @@
           "away": "Sunderland",
           "exp_goals": 2.595,
           "p_under": 0.8782,
+          "odds": null,
           "result": "under",
           "score": "2-1",
           "provisional": false
@@ -389,6 +423,7 @@
           "away": "Nott'm Forest",
           "exp_goals": 2.682,
           "p_under": 0.8656,
+          "odds": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -400,6 +435,7 @@
           "away": "Arsenal",
           "exp_goals": 2.725,
           "p_under": 0.8592,
+          "odds": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -411,11 +447,13 @@
           "away": "Brighton",
           "exp_goals": 2.781,
           "p_under": 0.8507,
+          "odds": null,
           "result": "under",
           "score": "0-0",
           "provisional": false
         }
       ],
+      "odds": null,
       "games": [
         {
           "date": "2026-12-01",
@@ -424,6 +462,7 @@
           "away": "Ipswich",
           "p_under": 0.7924,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "2-0"
         },
@@ -434,6 +473,7 @@
           "away": "Crystal Palace",
           "p_under": 0.7739,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "2-1"
         },
@@ -444,6 +484,7 @@
           "away": "Nott'm Forest",
           "p_under": 0.8656,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-1"
         },
@@ -454,6 +495,7 @@
           "away": "Sunderland",
           "p_under": 0.8782,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-1"
         },
@@ -464,6 +506,7 @@
           "away": "Leeds",
           "p_under": 0.8478,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "2-0"
         },
@@ -474,6 +517,7 @@
           "away": "Everton",
           "p_under": 0.8482,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "2-1"
         },
@@ -484,6 +528,7 @@
           "away": "Brighton",
           "p_under": 0.8507,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "0-0"
         },
@@ -494,6 +539,7 @@
           "away": "Arsenal",
           "p_under": 0.8592,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-1"
         },
@@ -504,6 +550,7 @@
           "away": "Man United",
           "p_under": 0.8149,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "2-1"
         },
@@ -514,6 +561,7 @@
           "away": "Fulham",
           "p_under": 0.8989,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-1"
         }
@@ -533,6 +581,7 @@
           "away": "Tottenham",
           "exp_goals": 2.461,
           "p_under": 0.8963,
+          "odds": null,
           "result": "under",
           "score": "0-2",
           "provisional": false
@@ -544,6 +593,7 @@
           "away": "Bournemouth",
           "exp_goals": 2.606,
           "p_under": 0.8766,
+          "odds": null,
           "result": "under",
           "score": "1-2",
           "provisional": false
@@ -555,6 +605,7 @@
           "away": "Liverpool",
           "exp_goals": 2.74,
           "p_under": 0.857,
+          "odds": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -566,6 +617,7 @@
           "away": "Man City",
           "exp_goals": 2.747,
           "p_under": 0.8559,
+          "odds": null,
           "result": "under",
           "score": "2-2",
           "provisional": false
@@ -577,11 +629,13 @@
           "away": "Coventry",
           "exp_goals": 2.795,
           "p_under": 0.8484,
+          "odds": null,
           "result": "under",
           "score": "3-0",
           "provisional": false
         }
       ],
+      "odds": null,
       "games": [
         {
           "date": "2026-11-27",
@@ -590,6 +644,7 @@
           "away": "Chelsea",
           "p_under": 0.8402,
           "picked": false,
+          "odds": null,
           "result": "over",
           "score": "3-2"
         },
@@ -600,6 +655,7 @@
           "away": "Coventry",
           "p_under": 0.8484,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "3-0"
         },
@@ -610,6 +666,7 @@
           "away": "Brentford",
           "p_under": 0.8154,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "0-4"
         },
@@ -620,6 +677,7 @@
           "away": "Aston Villa",
           "p_under": 0.815,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "2-2"
         },
@@ -630,6 +688,7 @@
           "away": "Liverpool",
           "p_under": 0.857,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-1"
         },
@@ -640,6 +699,7 @@
           "away": "Newcastle",
           "p_under": 0.8376,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "0-1"
         },
@@ -650,6 +710,7 @@
           "away": "Hull",
           "p_under": 0.8476,
           "picked": false,
+          "odds": null,
           "result": "over",
           "score": "2-3"
         },
@@ -660,6 +721,7 @@
           "away": "Bournemouth",
           "p_under": 0.8766,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-2"
         },
@@ -670,6 +732,7 @@
           "away": "Tottenham",
           "p_under": 0.8963,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "0-2"
         },
@@ -680,6 +743,7 @@
           "away": "Man City",
           "p_under": 0.8559,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-2"
         }
@@ -699,6 +763,7 @@
           "away": "Arsenal",
           "exp_goals": 2.594,
           "p_under": 0.8783,
+          "odds": null,
           "result": "under",
           "score": "2-2",
           "provisional": false
@@ -710,6 +775,7 @@
           "away": "Everton",
           "exp_goals": 2.664,
           "p_under": 0.8683,
+          "odds": null,
           "result": "under",
           "score": "4-0",
           "provisional": false
@@ -721,6 +787,7 @@
           "away": "Leeds",
           "exp_goals": 2.67,
           "p_under": 0.8673,
+          "odds": null,
           "result": "over",
           "score": "1-4",
           "provisional": false
@@ -732,6 +799,7 @@
           "away": "Brighton",
           "exp_goals": 2.695,
           "p_under": 0.8636,
+          "odds": null,
           "result": "under",
           "score": "2-0",
           "provisional": false
@@ -743,11 +811,13 @@
           "away": "Nott'm Forest",
           "exp_goals": 2.73,
           "p_under": 0.8585,
+          "odds": null,
           "result": "under",
           "score": "2-0",
           "provisional": false
         }
       ],
+      "odds": null,
       "games": [
         {
           "date": "2026-11-21",
@@ -756,6 +826,7 @@
           "away": "Fulham",
           "p_under": 0.8554,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "1-1"
         },
@@ -766,6 +837,7 @@
           "away": "Sunderland",
           "p_under": 0.8418,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "0-0"
         },
@@ -776,6 +848,7 @@
           "away": "Nott'm Forest",
           "p_under": 0.8585,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-0"
         },
@@ -786,6 +859,7 @@
           "away": "Leeds",
           "p_under": 0.8673,
           "picked": true,
+          "odds": null,
           "result": "over",
           "score": "1-4"
         },
@@ -796,6 +870,7 @@
           "away": "Crystal Palace",
           "p_under": 0.8177,
           "picked": false,
+          "odds": null,
           "result": "over",
           "score": "3-2"
         },
@@ -806,6 +881,7 @@
           "away": "Ipswich",
           "p_under": 0.8399,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "2-0"
         },
@@ -816,6 +892,7 @@
           "away": "Arsenal",
           "p_under": 0.8783,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-2"
         },
@@ -826,6 +903,7 @@
           "away": "Brighton",
           "p_under": 0.8636,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-0"
         },
@@ -836,6 +914,7 @@
           "away": "Man United",
           "p_under": 0.8266,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "4-0"
         },
@@ -846,6 +925,7 @@
           "away": "Everton",
           "p_under": 0.8683,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "4-0"
         }
@@ -865,6 +945,7 @@
           "away": "Chelsea",
           "exp_goals": 2.706,
           "p_under": 0.862,
+          "odds": null,
           "result": "under",
           "score": "1-0",
           "provisional": false
@@ -876,6 +957,7 @@
           "away": "Aston Villa",
           "exp_goals": 2.888,
           "p_under": 0.8338,
+          "odds": null,
           "result": "over",
           "score": "4-4",
           "provisional": false
@@ -887,6 +969,7 @@
           "away": "Liverpool",
           "exp_goals": 2.905,
           "p_under": 0.831,
+          "odds": null,
           "result": "under",
           "score": "1-3",
           "provisional": false
@@ -898,6 +981,7 @@
           "away": "Brentford",
           "exp_goals": 2.929,
           "p_under": 0.827,
+          "odds": null,
           "result": "under",
           "score": "2-0",
           "provisional": false
@@ -909,11 +993,13 @@
           "away": "Bournemouth",
           "exp_goals": 3.048,
           "p_under": 0.8071,
+          "odds": null,
           "result": "under",
           "score": "1-2",
           "provisional": false
         }
       ],
+      "odds": null,
       "games": [
         {
           "date": "2026-11-06",
@@ -922,6 +1008,7 @@
           "away": "Coventry",
           "p_under": 0.8695,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "3-1"
         },
@@ -932,6 +1019,7 @@
           "away": "Tottenham",
           "p_under": 0.8015,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "1-0"
         },
@@ -942,6 +1030,7 @@
           "away": "Hull",
           "p_under": 0.8587,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "1-0"
         },
@@ -952,6 +1041,7 @@
           "away": "Newcastle",
           "p_under": 0.8293,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "1-1"
         },
@@ -962,6 +1052,7 @@
           "away": "Man City",
           "p_under": 0.8182,
           "picked": false,
+          "odds": null,
           "result": "under",
           "score": "3-1"
         },
@@ -972,6 +1063,7 @@
           "away": "Brentford",
           "p_under": 0.827,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "2-0"
         },
@@ -982,6 +1074,7 @@
           "away": "Liverpool",
           "p_under": 0.831,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-3"
         },
@@ -992,6 +1085,7 @@
           "away": "Bournemouth",
           "p_under": 0.8071,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-2"
         },
@@ -1002,6 +1096,7 @@
           "away": "Chelsea",
           "p_under": 0.862,
           "picked": true,
+          "odds": null,
           "result": "under",
           "score": "1-0"
         },
@@ -1012,6 +1107,7 @@
           "away": "Aston Villa",
           "p_under": 0.8338,
           "picked": true,
+          "odds": null,
           "result": "over",
           "score": "4-4"
         }
