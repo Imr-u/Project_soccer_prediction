@@ -14,6 +14,8 @@ A round is
 Rounds on the 11.0 line (corners-v2) also carry each game's Under 11.0 price (Pinnacle, from the stored Odds API
 snapshot taken at announcement) and the round's combined odds. Rounds on the 11.5 line never get odds: that is a
 different bet. See odds_lookup.py for when a price counts.
+A corners-v2 round announced since odds went live that ends up without a full set of prices prints a WARNING
+(the run still succeeds).
 It also checks the log itself and exits with an error (writing nothing) if something is wrong.
 
 Usage:  python pipeline/validate_corner_picks.py [--now 2026-11-30T12:00:00Z]
@@ -27,7 +29,7 @@ from pathlib import Path
 
 from corner_model import LEGS, LINES, MODEL_NAME, UNDER_LINE, backtest, load_corner_results, settle
 from live_results import read_live
-from odds_lookup import BETS, covered, leg_price, load_odds, round_odds
+from odds_lookup import BETS, covered, leg_price, load_odds, price_warnings, round_odds
 from pick_model import kickoff_utc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -171,6 +173,9 @@ def main():
         o = w.get("odds")
         tail = "" if not o else (f"   combined odds {o['combined']}" if o["combined"] else f"   no combined odds ({o['reason']})")
         print(f"  {w['id']}: {w['status']:7} {marks}   (line {w['line']}){tail}")
+    for msg in price_warnings(weeks, "corners"):
+        print(f"WARNING: {msg}")
+        print(f"::warning::{msg}")
     if bt:
         print(f"Backtest over {bt['weeks']} weeks since {bt['since']}: {bt['model_weeks_won_pct']}% of weeks with no pick over "
               f"(random picks {bt['random_weeks_won_pct']}%); per game {bt['model_leg_hit_pct']}% "

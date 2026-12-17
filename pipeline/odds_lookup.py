@@ -10,6 +10,9 @@ side. Outside the window the price is treated as missing, because it would not b
 A round gets an "odds" block only if at least one of its games has a stored snapshot. Older rounds, announced
 before the odds tables existed, get none, so nothing is shown for them. The combined odds is the product of the
 picked legs' prices, and only exists when every picked leg has a price.
+
+price_warnings() lists the rounds announced since ODDS_LIVE_FROM that ended up without a full set of prices, so the
+validate steps can warn about them. It only reports; it never fails a run.
 """
 import csv
 import math
@@ -19,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ODDS_DIR = ROOT / "alpha_source" / "odds"
 WINDOW = timedelta(hours=8)
+ODDS_LIVE_FROM = "2026-12-14"          # rounds announced before this date never had odds, so they never warn
 BOOKS = ("1xbet", "pinnacle")
 BETS = {"goals": {"book": "1xbet", "column": "odds_u45", "label": "Under 4.5"},
         "corners": {"book": "pinnacle", "column": "odds_u11", "label": "Under 11.0", "line": 11.0}}
@@ -76,3 +80,23 @@ def round_odds(market, prices, is_covered):
     combined = None if (missing or not prices) else round(math.prod(prices), 2)
     return {"label": bet["label"], "book": bet["book"], "combined": combined,
             "reason": None if combined is not None else f"no price for {missing} of {len(prices)} picks"}
+
+
+def price_warnings(weeks, market):
+    """One message per round announced since ODDS_LIVE_FROM that has no full set of prices.
+
+    Silent for older rounds and, for corners, for rounds on any line other than the priced one (corners-v1).
+    """
+    out = []
+    for w in weeks:
+        if w["announced_at"][:10] < ODDS_LIVE_FROM:
+            continue
+        if market == "corners" and abs(w.get("line", 0) - BETS["corners"]["line"]) > 1e-9:
+            continue
+        block = w.get("odds")
+        label = f"{market} round {w['id']} ({w['model']})"
+        if block is None:
+            out.append(f"{label}: no stored price for any game; check the fetch odds step")
+        elif block["combined"] is None:
+            out.append(f"{label}: {block['reason']}")
+    return out

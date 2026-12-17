@@ -114,3 +114,47 @@ def test_corners_v1_round_never_gets_odds():
     odds = {**entry("pinnacle", "A", odds_u11=1.7), **entry("pinnacle", "B", odds_u11=1.9), **entry("pinnacle", "C", odds_u11=1.6)}
     week = vc.evaluate(rows, corner_results(), NOW, odds)[0]
     assert week["odds"] is None and all(p["odds"] is None for p in week["picks"])
+
+
+# ---- price_warnings (fix f) ----
+
+NEW = "2026-12-19T10:00:00Z"        # announced after odds went live
+OLD = "2026-12-11T22:58:19Z"        # announced before odds went live
+FULL = {"label": "Under 4.5", "book": "1xbet", "combined": 1.8, "reason": None}
+PARTIAL = {"label": "Under 4.5", "book": "1xbet", "combined": None, "reason": "no price for 2 of 5 picks"}
+
+
+def _week(announced, odds, model="baseline-v2", line=None):
+    w = {"id": "2026-12-19", "model": model, "announced_at": announced, "odds": odds}
+    if line is not None:
+        w["line"] = line
+    return w
+
+
+def test_warnings_silent_for_rounds_before_odds_went_live():
+    assert ol.price_warnings([_week(OLD, None)], "goals") == []
+
+
+def test_warnings_silent_for_a_fully_priced_round():
+    assert ol.price_warnings([_week(NEW, FULL)], "goals") == []
+
+
+def test_warning_when_a_new_round_has_no_snapshot():
+    msgs = ol.price_warnings([_week(NEW, None)], "goals")
+    assert len(msgs) == 1 and "no stored price for any game" in msgs[0] and "2026-12-19" in msgs[0]
+
+
+def test_warning_when_some_picks_have_no_price():
+    msgs = ol.price_warnings([_week(NEW, PARTIAL)], "goals")
+    assert len(msgs) == 1 and "no price for 2 of 5 picks" in msgs[0]
+
+
+def test_warning_starts_on_the_go_live_day():
+    assert len(ol.price_warnings([_week("2026-12-14T00:00:00Z", None)], "goals")) == 1
+
+
+def test_warnings_for_corners_skip_v1_and_cover_v2():
+    v1 = _week(NEW, None, model="corners-v1", line=11.5)
+    v2 = _week(NEW, None, model="corners-v2", line=11.0)
+    assert ol.price_warnings([v1], "corners") == []
+    assert len(ol.price_warnings([v2], "corners")) == 1

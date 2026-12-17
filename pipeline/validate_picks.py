@@ -8,6 +8,8 @@ For each announced round: every picked game is under (4 goals or fewer), over (5
     pending  otherwise
 Every game also carries its Under 4.5 price (1xbet, from the stored Odds API snapshot taken at announcement),
 and a round carries the combined odds of its picks. See odds_lookup.py for when a price counts.
+A round announced since odds went live that ends up without a full set of prices prints a WARNING (the run
+still succeeds).
 It also checks the log itself and exits with an error (writing nothing) if something is wrong.
 
 Usage:  python pipeline/validate_picks.py
@@ -20,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from live_results import read_live
-from odds_lookup import covered, leg_price, load_odds, round_odds
+from odds_lookup import covered, leg_price, load_odds, price_warnings, round_odds
 from pick_model import MODEL_NAME, PICKS, UNDER_MAX, backtest, kickoff_utc, load_results
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -151,6 +153,9 @@ def main():
         o = w.get("odds")
         tail = "" if not o else (f"   combined odds {o['combined']}" if o["combined"] else f"   no combined odds ({o['reason']})")
         print(f"  {w['id']}: {w['status']:7} {marks}{tail}")
+    for msg in price_warnings(weeks, "goals"):
+        print(f"WARNING: {msg}")
+        print(f"::warning::{msg}")
     return 0
 
 
