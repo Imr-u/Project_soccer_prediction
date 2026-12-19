@@ -1,8 +1,9 @@
 {
-  "generated": "2026-12-19T02:31:24Z",
+  "generated": "2026-12-19T05:53:49Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
+  "stale_hours": 24,
   "summary": {
     "weeks_won": 3,
     "weeks_lost": 3,
@@ -36,6 +37,7 @@
           "exp_goals": 2.436,
           "p_under": 0.8995,
           "odds": 1.1,
+          "age_hours": 0.0,
           "result": "pending",
           "score": null,
           "provisional": false
@@ -48,6 +50,7 @@
           "exp_goals": 2.523,
           "p_under": 0.8881,
           "odds": 1.18,
+          "age_hours": 0.0,
           "result": "pending",
           "score": null,
           "provisional": false
@@ -60,6 +63,7 @@
           "exp_goals": 2.675,
           "p_under": 0.8666,
           "odds": 1.09,
+          "age_hours": 0.0,
           "result": "pending",
           "score": null,
           "provisional": false
@@ -72,6 +76,7 @@
           "exp_goals": 2.739,
           "p_under": 0.8571,
           "odds": 1.24,
+          "age_hours": 0.0,
           "result": "pending",
           "score": null,
           "provisional": false
@@ -84,11 +89,13 @@
           "exp_goals": 2.774,
           "p_under": 0.8517,
           "odds": 1.25,
+          "age_hours": 0.0,
           "result": "pending",
           "score": null,
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": {
         "label": "Under 4.5",
         "book": "1xbet",
@@ -223,6 +230,7 @@
           "exp_goals": 2.455,
           "p_under": 0.8971,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-2",
           "provisional": false
@@ -235,6 +243,7 @@
           "exp_goals": 2.499,
           "p_under": 0.8913,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-0",
           "provisional": false
@@ -247,6 +256,7 @@
           "exp_goals": 2.574,
           "p_under": 0.881,
           "odds": null,
+          "age_hours": null,
           "result": "over",
           "score": "4-1",
           "provisional": false
@@ -259,6 +269,7 @@
           "exp_goals": 2.587,
           "p_under": 0.8793,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-1",
           "provisional": false
@@ -271,11 +282,13 @@
           "exp_goals": 2.648,
           "p_under": 0.8706,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "0-2",
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -405,6 +418,7 @@
           "exp_goals": 2.479,
           "p_under": 0.8939,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -417,6 +431,7 @@
           "exp_goals": 2.53,
           "p_under": 0.8871,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-2",
           "provisional": false
@@ -429,6 +444,7 @@
           "exp_goals": 2.62,
           "p_under": 0.8746,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "0-0",
           "provisional": false
@@ -441,6 +457,7 @@
           "exp_goals": 2.628,
           "p_under": 0.8735,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "0-1",
           "provisional": false
@@ -453,11 +470,13 @@
           "exp_goals": 2.647,
           "p_under": 0.8707,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "0-2",
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -587,6 +606,7 @@
           "exp_goals": 2.441,
           "p_under": 0.8989,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -599,6 +619,7 @@
           "exp_goals": 2.595,
           "p_under": 0.8782,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-1",
           "provisional": false
@@ -611,6 +632,7 @@
           "exp_goals": 2.682,
           "p_under": 0.8656,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -623,6 +645,7 @@
           "exp_goals": 2.725,
           "p_under": 0.8592,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -635,11 +658,13 @@
           "exp_goals": 2.781,
           "p_under": 0.8507,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "0-0",
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -769,6 +794,7 @@
           "exp_goals": 2.461,
           "p_under": 0.8963,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "0-2",
           "provisional": false
@@ -781,6 +807,7 @@
           "exp_goals": 2.606,
           "p_under": 0.8766,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-2",
           "provisional": false
@@ -793,6 +820,7 @@
           "exp_goals": 2.74,
           "p_under": 0.857,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-1",
           "provisional": false
@@ -805,6 +833,7 @@
           "exp_goals": 2.747,
           "p_under": 0.8559,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-2",
           "provisional": false
@@ -817,11 +846,13 @@
           "exp_goals": 2.795,
           "p_under": 0.8484,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "3-0",
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -951,6 +982,7 @@
           "exp_goals": 2.594,
           "p_under": 0.8783,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-2",
           "provisional": false
@@ -963,6 +995,7 @@
           "exp_goals": 2.664,
           "p_under": 0.8683,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "4-0",
           "provisional": false
@@ -975,6 +1008,7 @@
           "exp_goals": 2.67,
           "p_under": 0.8673,
           "odds": null,
+          "age_hours": null,
           "result": "over",
           "score": "1-4",
           "provisional": false
@@ -987,6 +1021,7 @@
           "exp_goals": 2.695,
           "p_under": 0.8636,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-0",
           "provisional": false
@@ -999,11 +1034,13 @@
           "exp_goals": 2.73,
           "p_under": 0.8585,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-0",
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -1133,6 +1170,7 @@
           "exp_goals": 2.706,
           "p_under": 0.862,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-0",
           "provisional": false
@@ -1145,6 +1183,7 @@
           "exp_goals": 2.888,
           "p_under": 0.8338,
           "odds": null,
+          "age_hours": null,
           "result": "over",
           "score": "4-4",
           "provisional": false
@@ -1157,6 +1196,7 @@
           "exp_goals": 2.905,
           "p_under": 0.831,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-3",
           "provisional": false
@@ -1169,6 +1209,7 @@
           "exp_goals": 2.929,
           "p_under": 0.827,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "2-0",
           "provisional": false
@@ -1181,11 +1222,13 @@
           "exp_goals": 3.048,
           "p_under": 0.8071,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "score": "1-2",
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {

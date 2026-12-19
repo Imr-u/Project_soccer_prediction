@@ -1,8 +1,9 @@
 {
-  "generated": "2026-12-19T02:31:24Z",
+  "generated": "2026-12-19T05:53:49Z",
   "model": "corners-v2",
   "line": 11.0,
   "legs": 3,
+  "stale_hours": 24,
   "summary": {
     "weeks_won": 3,
     "weeks_lost": 2,
@@ -35,6 +36,7 @@
           "away": "Everton",
           "p_over25": 0.4681,
           "odds": 1.47,
+          "age_hours": 0.0,
           "result": "pending",
           "corners": null,
           "provisional": false
@@ -46,6 +48,7 @@
           "away": "Fulham",
           "p_over25": 0.4786,
           "odds": null,
+          "age_hours": null,
           "result": "pending",
           "corners": null,
           "provisional": false
@@ -57,11 +60,13 @@
           "away": "Crystal Palace",
           "p_over25": 0.484,
           "odds": null,
+          "age_hours": null,
           "result": "pending",
           "corners": null,
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": {
         "label": "Under 11.0",
         "book": "pinnacle",
@@ -196,6 +201,7 @@
           "away": "Nott'm Forest",
           "p_over25": 0.4021,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 5,
           "provisional": false
@@ -207,6 +213,7 @@
           "away": "Tottenham",
           "p_over25": 0.4987,
           "odds": null,
+          "age_hours": null,
           "result": "over",
           "corners": 17,
           "provisional": false
@@ -218,11 +225,13 @@
           "away": "Bournemouth",
           "p_over25": 0.5346,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 11,
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -352,6 +361,7 @@
           "away": "Fulham",
           "p_over25": 0.4947,
           "odds": null,
+          "age_hours": null,
           "result": "over",
           "corners": 16,
           "provisional": false
@@ -363,6 +373,7 @@
           "away": "Arsenal",
           "p_over25": 0.5067,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 6,
           "provisional": false
@@ -374,11 +385,13 @@
           "away": "Brighton",
           "p_over25": 0.5134,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 9,
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -508,6 +521,7 @@
           "away": "Nott'm Forest",
           "p_over25": 0.496,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 10,
           "provisional": false
@@ -519,6 +533,7 @@
           "away": "Arsenal",
           "p_over25": 0.5319,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 6,
           "provisional": false
@@ -530,11 +545,13 @@
           "away": "Fulham",
           "p_over25": 0.5399,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 6,
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -664,6 +681,7 @@
           "away": "Tottenham",
           "p_over25": 0.484,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 6,
           "provisional": false
@@ -675,6 +693,7 @@
           "away": "Chelsea",
           "p_over25": 0.5013,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 3,
           "provisional": false
@@ -686,11 +705,13 @@
           "away": "Bournemouth",
           "p_over25": 0.5387,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 5,
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
@@ -820,6 +841,7 @@
           "away": "Nott'm Forest",
           "p_over25": 0.516,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 10,
           "provisional": false
@@ -831,6 +853,7 @@
           "away": "Leeds",
           "p_over25": 0.5333,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 5,
           "provisional": false
@@ -842,11 +865,13 @@
           "away": "Sunderland",
           "p_over25": 0.5346,
           "odds": null,
+          "age_hours": null,
           "result": "under",
           "corners": 9,
           "provisional": false
         }
       ],
+      "stale": false,
       "odds": null,
       "games": [
         {
