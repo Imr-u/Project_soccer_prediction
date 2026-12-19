@@ -40,9 +40,10 @@ jobs:
         continue-on-error: true
         run: python pipeline/update_fixtures.py
 
-      # Pre-match odds for the current round from The Odds API (1xbet and Pinnacle). Each game is fetched once,
-      # about 3 credits per game, and only when it has no row yet. Runs BEFORE the picks are announced.
-      # OddsPapi is archive-only and is not used here.
+      # Pre-match odds for the current round from The Odds API (1xbet and Pinnacle). A new game is fetched with
+      # all three markets (about 3 credits). A game with a blank price we use is fetched again for the missing
+      # markets only, at most once every 4 hours and only until kickoff; filled prices are never changed.
+      # Runs BEFORE the picks are announced. OddsPapi is archive-only and is not used here.
       - name: Fetch pre-match odds
         id: odds
         continue-on-error: true
@@ -77,7 +78,19 @@ jobs:
         continue-on-error: true
         run: python pipeline/validate_corner_picks.py
 
-      # Must run after both validate steps: it settles from docs/picks.json and docs/corners.json.
+      # The 12 picks: the 4 games with the highest market chance of no draw, with a PLAY/SKIP verdict
+      # frozen at announcement. Needs the fixtures and the results updated above.
+      - name: Announce 12 picks
+        id: picks12
+        continue-on-error: true
+        run: python pipeline/pick_12_round.py
+
+      - name: Validate 12 picks and update the site data
+        id: validate12
+        continue-on-error: true
+        run: python pipeline/validate_picks_12.py
+
+      # Must run after all validate steps: it settles from docs/picks.json, docs/corners.json and docs/picks12.json.
       - name: Profit and loss
         id: pnl
         continue-on-error: true
@@ -92,6 +105,7 @@ jobs:
           [ -d enrichment/the_odds_api ] && git add enrichment/the_odds_api || true
           [ -f docs/picks.json ] && git add docs/picks.json || true
           [ -f docs/corners.json ] && git add docs/corners.json || true
+          [ -f docs/picks12.json ] && git add docs/picks12.json || true
           [ -f docs/pnl.json ] && git add docs/pnl.json || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
@@ -102,7 +116,7 @@ jobs:
           fi
 
       - name: Fail the job if a step failed
-        if: steps.results.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.odds.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.corner_picks.outcome == 'failure' || steps.corner_validate.outcome == 'failure' || steps.pnl.outcome == 'failure'
+        if: steps.results.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.odds.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.corner_picks.outcome == 'failure' || steps.corner_validate.outcome == 'failure' || steps.picks12.outcome == 'failure' || steps.validate12.outcome == 'failure' || steps.pnl.outcome == 'failure'
         run: |
-          echo "results: ${{ steps.results.outcome }}, fixtures: ${{ steps.fixtures.outcome }}, odds: ${{ steps.odds.outcome }}, picks: ${{ steps.picks.outcome }}, validate: ${{ steps.validate.outcome }}, corner_picks: ${{ steps.corner_picks.outcome }}, corner_validate: ${{ steps.corner_validate.outcome }}, pnl: ${{ steps.pnl.outcome }}"
+          echo "results: ${{ steps.results.outcome }}, fixtures: ${{ steps.fixtures.outcome }}, odds: ${{ steps.odds.outcome }}, picks: ${{ steps.picks.outcome }}, validate: ${{ steps.validate.outcome }}, corner_picks: ${{ steps.corner_picks.outcome }}, corner_validate: ${{ steps.corner_validate.outcome }}, picks12: ${{ steps.picks12.outcome }}, validate12: ${{ steps.validate12.outcome }}, pnl: ${{ steps.pnl.outcome }}"
           exit 1
