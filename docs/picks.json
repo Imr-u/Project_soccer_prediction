@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T17:48:47Z",
+  "generated": "2026-12-19T22:28:35Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -51,9 +51,9 @@
           "p_under": 0.8881,
           "odds": 1.18,
           "age_hours": 0.0,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "2-1",
+          "provisional": true
         },
         {
           "date": "2026-12-20",
@@ -155,8 +155,8 @@
           "p_under": 0.8881,
           "picked": true,
           "odds": 1.18,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-1"
         },
         {
           "date": "2026-12-20",
