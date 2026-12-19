@@ -294,15 +294,18 @@ function verdictPill(w){
   const p=el("span","pill none","no verdict yet");p.title="Fewer than 20 earlier rounds";return p}
 function tcombo(w){return combo(w)||el("p","note","Combined odds: no price stored.")}
 function tfix(p,w,d){
-  const f=el("div","fx");f.dataset.t=(p.home+" "+p.away).toLowerCase();
+  const f=el("div","fx"+(p.picked?"":" dim"));f.dataset.t=(p.home+" "+p.away).toLowerCase();
   const wh=el("div","when",day(p.date,{weekday:"short",day:"numeric",month:"short"})+" · "+p.time);
+  if(p.picked)wh.append(" ",el("span","pill","PICK"));
   const t=el("div","teams");t.append(team(p.home),el("span","vs","vs"),team(p.away,true));
   const c=el("div","pct");c.append(el("b",null,pc(p.p_no_draw)+"%"),el("span",null,"market chance of no draw"));
-  if(TRES[p.result])c.append(el("span","res "+TRES[p.result],(p.result==="win"?"✓ ":"✗ ")+(p.score?fs(p.score):"")));
-  else if(p.result==="void")c.append(el("span",null,"postponed"));
+  if(p.picked){
+    if(TRES[p.result])c.append(el("span","res "+TRES[p.result],(p.result==="win"?"✓ ":"✗ ")+(p.score?fs(p.score):"")));
+    else if(p.result==="void")c.append(el("span",null,"postponed"))}
   f.append(wh,t,c);
-  const od=oddsLine(p.odds,w.odds,"12",false);f.append(od||el("div","odds","no price"));
-  if(p.odds!=null&&p.age_hours!=null&&p.age_hours>d.stale_hours)f.append(el("div","odds","price fetched "+Math.round(p.age_hours)+"h before the announcement"));
+  if(p.picked){
+    const od=oddsLine(p.odds,w.odds,"12",false);f.append(od||el("div","odds","no price"));
+    if(p.odds!=null&&p.age_hours!=null&&p.age_hours>d.stale_hours)f.append(el("div","odds","price fetched "+Math.round(p.age_hours)+"h before the announcement"))}
   return f}
 function tround(w,d){
   const b=el("div",w.status==="skipped"?"muted":"");
@@ -312,7 +315,9 @@ function tround(w,d){
   if(w.verdict==="NONE")b.append(el("p","note","No verdict yet: fewer than 20 earlier rounds."));
   if(w.short)b.append(el("p","note","Short round: only "+w.games_total+" games, fewer than 10."));
   b.append(tcombo(w));
-  w.picks.forEach(p=>b.append(tfix(p,w,d)));
+  const games=(w.games||w.picks.map(p=>({...p,picked:true}))).map(g=>g.picked?{...g,...(w.picks.find(p=>p.home===g.home&&p.away===g.away&&p.date===g.date)||{}),picked:true}:g)
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  games.forEach(g=>b.append(tfix(g,w,d)));
   if(w.status==="skipped")b.append(el("p","note","Not played, so it costs nothing. It would have been: "+w.outcome+"."));
   return b}
 function renderTwelve(d){
