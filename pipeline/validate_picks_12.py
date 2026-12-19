@@ -6,8 +6,8 @@ unplayed, void if a leg was postponed for good, else won.
 
 Only rounds with verdict PLAY are played for profit: their "status" is the real outcome. SKIP and NONE (warmup)
 rounds get status "skipped"; their would-be result is kept in "outcome" so the skip rule can be checked.
-Prices are the stored 1xbet "12" snapshots (odds_lookup.py). Any age counts; each pick carries age_hours, and a
-WARNING prints for a price more than STALE_HOURS from the announcement.
+Prices are the stored 1xbet "12" snapshots (odds_lookup.py). Any age counts; every game of a round (picked or
+not) carries odds and age_hours, and a WARNING prints for a picked leg more than STALE_HOURS from the announcement.
 Results come from football-data only for now (no live source), so a round settles about two days after play.
 Exits with an error (writing nothing) if the log is wrong.
 
@@ -84,6 +84,14 @@ def _float(text):
         return None
 
 
+def price_and_age(odds, r, announced):
+    """(stored 1xbet "12" price, hours between its fetch and the announcement), both None without a price."""
+    price = leg_price(odds, "twelve", r["season"], r["home"], r["away"], announced)[0]
+    if price is None:
+        return None, None
+    return price, price_age_hours(odds, "twelve", r["season"], r["home"], r["away"], announced)
+
+
 def evaluate(log, results, now, odds=None):
     odds = odds or {}
     res = {(m["season"], m["home"], m["away"]): (m["hg"], m["ag"]) for m in results}
@@ -104,22 +112,23 @@ def evaluate(log, results, now, odds=None):
                 status = "void"
             else:
                 status = "pending"
-            price = leg_price(odds, "twelve", r["season"], r["home"], r["away"], announced)[0]
-            age = price_age_hours(odds, "twelve", r["season"], r["home"], r["away"], announced)
+            price, age = price_and_age(odds, r, announced)
             picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
                           "p_no_draw": _float(r["p_no_draw"]), "result": status,
                           "score": None if score is None else f"{score[0]}-{score[1]}",
-                          "odds": price, "age_hours": age if price is not None else None})
+                          "odds": price, "age_hours": age})
         outcome = week_status({p["result"] for p in picks})
         verdict = rows[0]["verdict"]
         played = verdict == "PLAY"
         games = []
         for r in sorted(rows, key=lambda r: (r["date"], r["time"])):
             score = res.get((r["season"], r["home"], r["away"]))
+            price, age = price_and_age(odds, r, announced)
             games.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
                           "p_no_draw": _float(r["p_no_draw"]), "picked": r["picked"] == "1",
                           "result": "pending" if score is None else settle(*score),
-                          "score": None if score is None else f"{score[0]}-{score[1]}"})
+                          "score": None if score is None else f"{score[0]}-{score[1]}",
+                          "odds": price, "age_hours": age})
         weeks.append({"id": bid, "model": model, "announced_at": announced, "verdict": verdict, "played": played,
                       "p_week": _float(rows[0]["p_week"]), "cutoff": _float(rows[0]["cutoff"]),
                       "short": rows[0]["short"] == "1", "status": outcome if played else "skipped",

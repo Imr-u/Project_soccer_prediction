@@ -107,6 +107,18 @@ def test_missing_price_gives_no_combined_odds():
     assert w["odds"]["combined"] is None and "no price for 1 of 4" in w["odds"]["reason"]
 
 
+def test_every_game_carries_its_price_and_age_not_only_the_picks():
+    odds = {**ODDS, ("1xbet", "2026-2027", "H7", "A7"): {"fetched_at": "2026-12-17T10:00:00Z", "odds_12": "1.2"}}
+    w = evaluate(_log(), _results(), NOW.replace(day=22), odds)[0]
+    by_home = {g["home"]: g for g in w["games"]}
+    assert len(w["games"]) == 10
+    assert by_home["H7"]["picked"] is False and by_home["H7"]["odds"] == 1.2 and by_home["H7"]["age_hours"] == 24.0
+    assert by_home["H8"]["odds"] is None and by_home["H8"]["age_hours"] is None      # no snapshot: no price
+    assert by_home["H0"]["odds"] == 1.3 and by_home["H0"]["age_hours"] == 1.0
+    assert w["picks"][0]["odds"] == by_home["H0"]["odds"]                            # picks and games agree
+    assert w["odds"]["combined"] == pytest.approx(1.3 ** 4, abs=0.01)                # extra prices don't change it
+
+
 def _pnl_root(tmp_path, weeks):
     docs = tmp_path / "docs"
     docs.mkdir()
