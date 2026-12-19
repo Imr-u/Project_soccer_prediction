@@ -1,31 +1,33 @@
 """Prices for the site, read from the stored Odds API snapshots (alpha_source/odds/<bookmaker>/<season>.csv).
 
 fetch_odds.py writes one row per game per bookmaker, once, when the fixture first appears, and never changes it.
-A game's price is shown only if that row was fetched within WINDOW (8 hours) of the round's announcement, either
-side. Outside the window the price is treated as missing, because it would not be the price at announcement.
+A stored price counts whatever its age. There is no cutoff: the age (hours between the fetch and the round's
+announcement) is reported instead, and anything older than STALE_HOURS is flagged so it can be warned about.
 
   goals    Under 4.5 goals at 1xbet       (column odds_u45)
   corners  Under 11.0 corners at Pinnacle (column odds_u11); 1xbet has no corners market in this source
+  twelve   "12" (no draw) at 1xbet        (column odds_12)
 
 A round gets an "odds" block only if at least one of its games has a stored snapshot. Older rounds, announced
 before the odds tables existed, get none, so nothing is shown for them. The combined odds is the product of the
 picked legs' prices, and only exists when every picked leg has a price.
 
-price_warnings() lists the rounds announced since ODDS_LIVE_FROM that ended up without a full set of prices, so the
-validate steps can warn about them. It only reports; it never fails a run.
+price_warnings() lists the rounds announced since ODDS_LIVE_FROM that ended up without a full set of prices, and
+stale_warnings() the priced legs older than STALE_HOURS. Both only report; they never fail a run.
 """
 import csv
 import math
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ODDS_DIR = ROOT / "alpha_source" / "odds"
-WINDOW = timedelta(hours=8)
+STALE_HOURS = 24                       # a price fetched more than this far from the announcement is flagged
 ODDS_LIVE_FROM = "2026-12-14"          # rounds announced before this date never had odds, so they never warn
 BOOKS = ("1xbet", "pinnacle")
 BETS = {"goals": {"book": "1xbet", "column": "odds_u45", "label": "Under 4.5"},
-        "corners": {"book": "pinnacle", "column": "odds_u11", "label": "Under 11.0", "line": 11.0}}
+        "corners": {"book": "pinnacle", "column": "odds_u11", "label": "Under 11.0", "line": 11.0},
+        "twelve": {"book": "1xbet", "column": "odds_12", "label": "12"}}
 
 
 def _ts(text):
@@ -50,19 +52,24 @@ def load_odds(odds_dir=ODDS_DIR):
     return out
 
 
-def leg_price(odds, market, season, home, away, announced_at):
-    """(price, None) if the game has a usable price, else (None, reason)."""
+def leg_price(odds, market, season, home, away, announced_at=None):
+    """(price, None) if the game has a stored price, else (None, reason). announced_at is accepted but unused."""
     bet = BETS[market]
     row = odds.get((bet["book"], season, home, away))
     if row is None:
         return None, "no_snapshot"
     try:
-        price = float(row[bet["column"]])
+        return float(row[bet["column"]]), None
     except (KeyError, TypeError, ValueError):
         return None, "not_offered"
-    if abs(_ts(row["fetched_at"]) - _ts(announced_at)) > WINDOW:
-        return None, "outside_window"
-    return price, None
+
+
+def price_age_hours(odds, market, season, home, away, announced_at):
+    """Hours from the fetch to the announcement (negative = fetched after it), or None without a snapshot."""
+    row = odds.get((BETS[market]["book"], season, home, away))
+    if row is None or not row.get("fetched_at"):
+        return None
+    return round((_ts(announced_at) - _ts(row["fetched_at"])).total_seconds() / 3600, 1)
 
 
 def covered(odds, market, rows):
@@ -99,4 +106,21 @@ def price_warnings(weeks, market):
             out.append(f"{label}: no stored price for any game; check the fetch odds step")
         elif block["combined"] is None:
             out.append(f"{label}: {block['reason']}")
+    return out
+
+
+def stale_warnings(weeks, market):
+    """One message per priced leg whose price was fetched more than STALE_HOURS from the announcement.
+
+    Needs each pick to carry "age_hours" (from price_age_hours). Picks without a price or an age are skipped.
+    """
+    out = []
+    for w in weeks:
+        if w["announced_at"][:10] < ODDS_LIVE_FROM:
+            continue
+        for p in w["picks"]:
+            age = p.get("age_hours")
+            if p.get("odds") is not None and age is not None and abs(age) > STALE_HOURS:
+                out.append(f"{market} round {w['id']}: {p['home']} v {p['away']} price is {abs(age):.0f}h "
+                           f"{'older' if age > 0 else 'newer'} than the announcement")
     return out

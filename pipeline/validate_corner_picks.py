@@ -12,8 +12,9 @@ A round is
     void     nothing over, and a pick was postponed for good OR every pick was refunded (all pushes)
     won      nothing over, and at least one pick won
 Rounds on the 11.0 line (corners-v2) also carry each game's Under 11.0 price (Pinnacle, from the stored Odds API
-snapshot taken at announcement) and the round's combined odds. Rounds on the 11.5 line never get odds: that is a
-different bet. See odds_lookup.py for when a price counts.
+snapshot) and the round's combined odds. Rounds on the 11.5 line never get odds: that is a different bet.
+A stored price counts whatever its age: each pick carries age_hours (fetch time vs announcement), and a WARNING
+prints for a price more than STALE_HOURS away. See odds_lookup.py.
 A corners-v2 round announced since odds went live that ends up without a full set of prices prints a WARNING
 (the run still succeeds).
 It also checks the log itself and exits with an error (writing nothing) if something is wrong.
@@ -29,7 +30,8 @@ from pathlib import Path
 
 from corner_model import LEGS, LINES, MODEL_NAME, UNDER_LINE, backtest, load_corner_results, settle
 from live_results import read_live
-from odds_lookup import BETS, covered, leg_price, load_odds, price_warnings, round_odds
+from odds_lookup import (BETS, STALE_HOURS, covered, leg_price, load_odds, price_age_hours, price_warnings,
+                         round_odds, stale_warnings)
 from pick_model import kickoff_utc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -126,11 +128,15 @@ def evaluate(log, results, now, odds=None):
                 status = "void"
             else:
                 status = "pending"
+            price = price_of(r)
+            age = price_age_hours(odds, "corners", r["season"], r["home"], r["away"], announced)
             picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
-                          "p_over25": float(r["p_over25"]), "odds": price_of(r), "result": status, "corners": corners,
+                          "p_over25": float(r["p_over25"]), "odds": price,
+                          "age_hours": age if price is not None else None, "result": status, "corners": corners,
                           "provisional": (r["season"], r["home"], r["away"]) in provisional})
         weeks.append({"id": bid, "model": model, "line": line, "announced_at": announced,
                       "status": week_status({p["result"] for p in picks}), "games_total": len(rows), "picks": picks,
+                      "stale": any(p["age_hours"] is not None and abs(p["age_hours"]) > STALE_HOURS for p in picks),
                       "odds": round_odds("corners", [p["odds"] for p in picks], priced and covered(odds, "corners", rows)),
                       "games": [game_row(r, res, price_of(r)) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
@@ -160,7 +166,8 @@ def main():
 
     weeks = evaluate(log, results, now, load_odds())
     out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "model": MODEL_NAME, "line": UNDER_LINE,
-           "legs": LEGS, "summary": summarize(weeks), "backtest": backtest(results), "weeks": weeks}
+           "legs": LEGS, "stale_hours": STALE_HOURS, "summary": summarize(weeks), "backtest": backtest(results),
+           "weeks": weeks}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -173,7 +180,7 @@ def main():
         o = w.get("odds")
         tail = "" if not o else (f"   combined odds {o['combined']}" if o["combined"] else f"   no combined odds ({o['reason']})")
         print(f"  {w['id']}: {w['status']:7} {marks}   (line {w['line']}){tail}")
-    for msg in price_warnings(weeks, "corners"):
+    for msg in price_warnings(weeks, "corners") + stale_warnings(weeks, "corners"):
         print(f"WARNING: {msg}")
         print(f"::warning::{msg}")
     if bt:

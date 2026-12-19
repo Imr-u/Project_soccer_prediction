@@ -1,17 +1,21 @@
 """A4: profit and loss per model -> docs/pnl.json.
 
-Settlement comes from docs/picks.json and docs/corners.json (the same win/loss the site shows).
+Settlement comes from docs/picks.json, docs/corners.json and docs/picks12.json (the same win/loss the site shows).
 
 Prices come from two places, never mixed within a round:
   * Rounds announced from the Odds API tables onward: the price already stored on each pick in those JSON files
-    (picks.json / corners.json "odds"), which is the frozen snapshot taken at announcement and checked against
-    the 8 hour window in odds_lookup.py. Goals: 1xbet Under 4.5. Corners on the 11.0 line (corners-v2): Pinnacle
+    ("odds"), which is the frozen snapshot taken at announcement and checked against the 8 hour window in
+    odds_lookup.py. Goals: 1xbet Under 4.5. 12: 1xbet "12". Corners on the 11.0 line (corners-v2): Pinnacle
     Under 11.0, because the live source has no 1xbet corners market.
   * Older rounds: the archived OddsPapi backfill, enrichment/odds_api/backfill/1xbet/*.csv (1xbet, 11.5 corners).
 A leg of a Pinnacle-priced round never falls back to the 1xbet backfill: that is a different bet.
 
 Pinnacle-priced corners (the 11.0 line) are a proxy for what 1xbet would have paid. They are reported under
 "proxy" and are NOT added into the 1xbet-priced "markets" totals.
+
+"12" rounds (picks12.json): only rounds with verdict PLAY are played. Rounds with status "skipped" cost nothing and
+are left out entirely. Inside this file a won 12 leg is called "under" and a lost one "over", so the same profit
+rules apply; nothing else changes.
 
 Rules: 1 unit per leg and 1 unit per weekly accumulator. A void (postponed) leg and a push leg (exactly on the
 11.0 line, stake refunded) are both odds 1.0. A leg with no price is left out of leg ROI and listed as unpriced.
@@ -25,7 +29,7 @@ has the last price before kickoff. Rounds priced from snapshots have none.
   clv_novig  = price taken x fair closing probability of Under - 1               (margin removed with the
                closing Over; with no line movement it is about minus the closing margin)
 Exits with an error and writes nothing if a week's derived result differs from the result in
-picks.json / corners.json.
+picks.json / corners.json / picks12.json.
 
 Usage:  python pipeline/pnl.py [--now 2026-12-12T12:00:00Z]
 """
@@ -41,7 +45,9 @@ from odds_lookup import BETS
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKFILL = Path("enrichment") / "odds_api" / "backfill"
-SOURCES = {"goals": "picks.json", "corners": "corners.json"}
+SOURCES = {"goals": "picks.json", "corners": "corners.json", "twelve": "picks12.json"}
+OPTIONAL_SOURCES = {"twelve"}                # may not exist before the first 12 round is validated
+TWELVE_RESULT = {"win": "under", "loss": "over"}     # picks12.json names -> the names used below
 PRIORITY = {"announce": 0, "backfill": 1}
 SETTLED = ("under", "over", "push", "void")
 REFERENCE = BETS["goals"]["book"]            # 1xbet: the bookmaker you bet with
@@ -96,14 +102,20 @@ def build(root, book, now):
     prices = load_prices(root / BACKFILL, book)
     legs, weeks, problems, warnings = [], [], [], []
     for market, fname in SOURCES.items():
-        data = json.loads((root / "docs" / fname).read_text(encoding="utf-8"))
+        path = root / "docs" / fname
+        if market in OPTIONAL_SOURCES and not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
         for w in data["weeks"]:
+            if w["status"] == "skipped":
+                continue
             wbook = price_book(market, w)
             wl = []
             for p in w["picks"]:
+                result = TWELVE_RESULT.get(p["result"], p["result"]) if market == "twelve" else p["result"]
                 px = prices.get((market, w["model"], w["id"], p["home"], p["away"]), {}) if wbook == book else {}
                 snapshot = p.get("odds")
-                if p["result"] in ("void", "push"):
+                if result in ("void", "push"):
                     price, source = 1.0, ""
                 elif snapshot is not None:
                     price, source = snapshot, "snapshot"
@@ -111,10 +123,10 @@ def build(root, book, now):
                     price, source = px.get("price"), px.get("source", "")
                 profit = None
                 if price is not None:
-                    profit = {"under": price - 1, "over": -1.0, "push": 0.0, "void": 0.0}.get(p["result"])
+                    profit = {"under": price - 1, "over": -1.0, "push": 0.0, "void": 0.0}.get(result)
                 closing = px.get("closing")
                 closing_over = px.get("closing_over")
-                played = p["result"] in ("under", "over")
+                played = result in ("under", "over")
                 clv = (price / closing - 1) if (played and price and closing) else None
                 novig = None
                 if played and price and closing and closing_over:
@@ -124,7 +136,7 @@ def build(root, book, now):
                         and (p["home"], p["away"], p["date"]) not in VERIFIED_LOW_CORNERS):
                     warnings.append(f"suspect corner count {p['corners']}: {p['home']} v {p['away']} ({p['date']})")
                 wl.append({"market": market, "model": w["model"], "week": w["id"], "book": wbook,
-                           "home": p["home"], "away": p["away"], "result": p["result"], "price": price,
+                           "home": p["home"], "away": p["away"], "result": result, "price": price,
                            "price_source": source, "profit": profit, "clv": clv, "clv_novig": novig})
             derived = derive_status([l["result"] for l in wl])
             if derived != w["status"]:
@@ -183,7 +195,9 @@ def build_output(legs, weeks, warnings, now):
     markets = {"goals": summarize([l for l in legs if l["market"] == "goals"],
                                   [w for w in weeks if w["market"] == "goals"]),
                "corners": summarize([l for l in legs if l["market"] == "corners" and is_ref(l)],
-                                    [w for w in weeks if w["market"] == "corners" and is_ref(w)])}
+                                    [w for w in weeks if w["market"] == "corners" and is_ref(w)]),
+               "twelve": summarize([l for l in legs if l["market"] == "twelve"],
+                                   [w for w in weeks if w["market"] == "twelve"])}
     proxy_weeks = [w for w in weeks if not is_ref(w)]
     proxy = {}
     if proxy_weeks:

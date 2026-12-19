@@ -6,8 +6,9 @@ For each announced round: every picked game is under (4 goals or fewer), over (5
     lost     any pick over            (known as soon as one goes over)
     void     no pick over, but one was postponed for good
     pending  otherwise
-Every game also carries its Under 4.5 price (1xbet, from the stored Odds API snapshot taken at announcement),
-and a round carries the combined odds of its picks. See odds_lookup.py for when a price counts.
+Every game also carries its Under 4.5 price (1xbet, from the stored Odds API snapshot), and a round carries the
+combined odds of its picks. A stored price counts whatever its age: each pick carries age_hours (fetch time vs
+announcement), and a WARNING prints for a price more than STALE_HOURS away. See odds_lookup.py.
 A round announced since odds went live that ends up without a full set of prices prints a WARNING (the run
 still succeeds).
 It also checks the log itself and exits with an error (writing nothing) if something is wrong.
@@ -22,7 +23,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from live_results import read_live
-from odds_lookup import covered, leg_price, load_odds, price_warnings, round_odds
+from odds_lookup import (STALE_HOURS, covered, leg_price, load_odds, price_age_hours, price_warnings,
+                         round_odds, stale_warnings)
 from pick_model import MODEL_NAME, PICKS, UNDER_MAX, backtest, kickoff_utc, load_results
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -103,15 +105,19 @@ def evaluate(log, results, now, odds=None):
                 status, score = "void", None
             else:
                 status, score = "pending", None
+            price = price_of(r)
+            age = price_age_hours(odds, "goals", r["season"], r["home"], r["away"], announced)
             picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
                           "exp_goals": float(r["exp_goals"]), "p_under": float(r["p_under"]),
-                          "odds": price_of(r), "result": status, "score": score,
+                          "odds": price, "age_hours": age if price is not None else None,
+                          "result": status, "score": score,
                           "provisional": (r["season"], r["home"], r["away"]) in provisional})
         states = {p["result"] for p in picks}
         status = ("lost" if "over" in states else "void" if "void" in states
                   else "pending" if "pending" in states else "won")
         weeks.append({"id": bid, "model": model, "announced_at": announced,
                       "status": status, "games_total": len(rows), "picks": picks,
+                      "stale": any(p["age_hours"] is not None and abs(p["age_hours"]) > STALE_HOURS for p in picks),
                       "odds": round_odds("goals", [p["odds"] for p in picks], covered(odds, "goals", rows)),
                       "games": [game_row(r, res, price_of(r)) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
@@ -141,7 +147,7 @@ def main():
 
     weeks = evaluate(log, results, now, load_odds())
     out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "model": MODEL_NAME, "line": 4.5, "picks_per_week": PICKS,
-           "summary": summarize(weeks), "backtest": backtest(results), "weeks": weeks}
+           "stale_hours": STALE_HOURS, "summary": summarize(weeks), "backtest": backtest(results), "weeks": weeks}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -153,7 +159,7 @@ def main():
         o = w.get("odds")
         tail = "" if not o else (f"   combined odds {o['combined']}" if o["combined"] else f"   no combined odds ({o['reason']})")
         print(f"  {w['id']}: {w['status']:7} {marks}{tail}")
-    for msg in price_warnings(weeks, "goals"):
+    for msg in price_warnings(weeks, "goals") + stale_warnings(weeks, "goals"):
         print(f"WARNING: {msg}")
         print(f"::warning::{msg}")
     return 0

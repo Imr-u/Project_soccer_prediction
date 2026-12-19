@@ -1,0 +1,15 @@
+{
+  "generated": "2026-12-18T12:47:58Z",
+  "legs": 4,
+  "summary": {
+    "weeks_won": 0,
+    "weeks_lost": 0,
+    "weeks_pending": 0,
+    "weeks_void": 0,
+    "weeks_skipped": 0,
+    "win_rate": null,
+    "skipped_win_rate": null
+  },
+  "rule": "4 games with the highest market chance of no draw; played only when the round's win chance is at or above the median of earlier rounds",
+  "weeks": []
+}
