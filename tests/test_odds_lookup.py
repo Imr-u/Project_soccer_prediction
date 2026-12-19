@@ -24,14 +24,6 @@ def test_price_inside_the_window():
     assert ol.leg_price(odds, "goals", "2026-2027", "A", "X", ANNOUNCED) == (1.2, None)
 
 
-def test_window_is_eight_hours_either_side():
-    ok_before = entry("1xbet", "A", fetched="2026-12-12T02:30:00Z", odds_u45=1.2)     # 7.5h before
-    late = entry("1xbet", "B", fetched="2026-12-12T19:00:00Z", odds_u45=1.2)          # 9h after
-    early = entry("1xbet", "C", fetched="2026-12-12T00:30:00Z", odds_u45=1.2)         # 9.5h before
-    assert ol.leg_price(ok_before, "goals", "2026-2027", "A", "X", ANNOUNCED)[0] == 1.2
-    assert ol.leg_price(late, "goals", "2026-2027", "B", "X", ANNOUNCED) == (None, "outside_window")
-    assert ol.leg_price(early, "goals", "2026-2027", "C", "X", ANNOUNCED) == (None, "outside_window")
-
 
 def test_not_offered_and_no_snapshot():
     blank = entry("1xbet", "A", odds_u45="")

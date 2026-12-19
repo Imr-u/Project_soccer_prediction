@@ -2,24 +2,34 @@
 
 This is the live odds source. OddsPapi is archive-only and nothing here depends on it.
 
-Which games: the games in data/fixtures.csv (football-data's upcoming round) that have not kicked off and have
-no row in the odds tables yet. Each game is fetched ONCE, so the stored price is the price when the fixture
-first appeared and is never changed afterwards. Re-running costs no credits when there is nothing new.
+Which games: the games in data/fixtures.csv (football-data's upcoming round) that have not kicked off.
+  new game       no row in the odds tables yet: all three markets are fetched and stored.
+  known game     a price we use is still blank (1xbet 12, 1xbet Under 4.5, Pinnacle Under 11.0): only the MISSING
+                 markets are fetched again, at most once every RETRY_EVERY (4 hours) per game, and only
+                 until kickoff (MIN_LEAD before it). Once all three prices are in, the game is never fetched again.
+A price that is already filled is NEVER changed. A retry only fills blank cells. Re-running costs no credits when
+there is nothing new and nothing due.
 
 Output: one row per match per bookmaker in alpha_source/odds/<bookmaker>/<season>.csv, columns
-    season, event_id, kickoff, home, away, fetched_at, odds_12, odds_u45, odds_o45, odds_u11, odds_o11, corners_line
+    season, event_id, kickoff, home, away, fetched_at, odds_12, odds_u45, odds_o45, odds_u11, odds_o11,
+    corners_line, filled_at, retried_at
+  fetched_at   first fetch of the game
+  filled_at    last time a blank cell was filled by a retry (blank if never)
+  retried_at   last time the game was requested (starts as fetched_at); the 4 hour cooldown counts from here
   odds_12   double chance "home or away" (no draw)
   odds_u45 / odds_o45   Under / Over 4.5 goals
   odds_u11 / odds_o11   Under / Over 11.0 corners (an Asian line: exactly 11 refunds the stake)
   corners_line          11.0 when the corners prices are present
-A blank means that bookmaker did not offer it. Team names are stored in football-data's spelling (teams.py).
+A blank means the bookmaker did not offer it (yet). Team names are stored in football-data's spelling (teams.py).
 Bookmakers: onexbet (saved as 1xbet) and pinnacle. In the data checked by hand, 1xbet had 12 and Under 4.5 but
-no corners market; Pinnacle had corners but no 4.5 goals line.
+no corners market; Pinnacle had corners but no 4.5 goals line. Retries only chase the three prices we use.
+Tables written before filled_at/retried_at existed are read as they are and get the two columns on the next write.
 
-Credits: each market on one game costs 1 credit (3 markets = 3 credits per game, about 30 per round). The run
-stops at --max-credits and whenever fewer than RESERVE credits remain. Raw responses are saved in
-enrichment/the_odds_api/raw/ so the tables can be rebuilt for free with --reparse, and every run is logged in
-enrichment/the_odds_api/usage.csv.
+Credits: each market on one game costs 1 credit (3 markets = 3 credits per new game, about 30 per round; a retry
+costs 1 credit per missing market). The run stops at --max-credits and whenever fewer than RESERVE credits remain.
+Raw responses are saved in enrichment/the_odds_api/raw/ so the tables can be rebuilt for free with --reparse
+(first response creates the row, later responses only fill blanks), and every run is logged in
+enrichment/the_odds_api/usage.csv (events_fetched = games requested, new and retried).
 
 Needs THE_ODDS_API_KEY (a GitHub secret). Without it the script does nothing. The key is removed from any
 error text before printing.
@@ -52,9 +62,15 @@ MARKETS = ["double_chance", "alternate_totals", "alternate_totals_corners"]
 GOALS_LINE = 4.5
 CORNERS_LINE = 11.0
 PRICE_COLUMNS = ["odds_12", "odds_u45", "odds_o45", "odds_u11", "odds_o11"]
-COLUMNS = ["season", "event_id", "kickoff", "home", "away", "fetched_at"] + PRICE_COLUMNS + ["corners_line"]
+OLD_COLUMNS = ["season", "event_id", "kickoff", "home", "away", "fetched_at"] + PRICE_COLUMNS + ["corners_line"]
+COLUMNS = OLD_COLUMNS + ["filled_at", "retried_at"]
+WANTED = {"1xbet": ["odds_12", "odds_u45"], "pinnacle": ["odds_u11"]}      # the prices the site uses
+COLUMN_MARKET = {"odds_12": "double_chance", "odds_u45": "alternate_totals", "odds_u11": "alternate_totals_corners"}
 USAGE_FIELDS = ["time", "events_fetched", "credits_this_run", "credits_remaining"]
+TS = "%Y-%m-%dT%H:%M:%SZ"
+RAW_TS = "%Y%m%dT%H%M%SZ"
 MIN_LEAD = timedelta(minutes=10)                               # do not fetch games that are about to start
+RETRY_EVERY = timedelta(hours=4)                               # at most one retry per game in this time
 RESERVE = 50                                                   # never spend the last credits
 
 
@@ -121,12 +137,29 @@ def parse_event(data):
 
 def make_row(season, event_id, kickoff, home, away, fetched_at, prices):
     row = {c: "" for c in COLUMNS}
-    row.update(season=season, event_id=event_id, kickoff=kickoff.strftime("%Y-%m-%dT%H:%M:%SZ"),
-               home=home, away=away, fetched_at=fetched_at.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    row.update(season=season, event_id=event_id, kickoff=kickoff.strftime(TS),
+               home=home, away=away, fetched_at=fetched_at.strftime(TS), retried_at=fetched_at.strftime(TS))
     row.update({k: v for k, v in prices.items() if k in PRICE_COLUMNS})
     if "odds_u11" in prices:
         row["corners_line"] = CORNERS_LINE
     return row
+
+
+def fill_row(row, prices, when):
+    """Fill the BLANK price cells of a stored row from a newer response. Filled cells are never touched.
+
+    Always records the request time in retried_at. Returns the columns that were filled.
+    """
+    stamp = when.strftime(TS)
+    row["retried_at"] = stamp
+    filled = [c for c in PRICE_COLUMNS if str(row.get(c, "")) == "" and c in prices]
+    for c in filled:
+        row[c] = prices[c]
+    if filled:
+        row["filled_at"] = stamp
+        if str(row.get("odds_u11", "")) != "" and str(row.get("corners_line", "")) == "":
+            row["corners_line"] = CORNERS_LINE
+    return filled
 
 
 # ---------- tables ----------
@@ -136,10 +169,15 @@ def read_table(path):
         return []
     with open(path, encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
-        if reader.fieldnames != COLUMNS:
-            sys.exit(f"ERROR: {path} does not have the odds-table columns. If it holds the old OddsPapi backfill, "
-                     "move it first: git mv alpha_source/odds enrichment/odds_api/backfill")
-        return list(reader)
+        if reader.fieldnames == COLUMNS:
+            return list(reader)
+        if reader.fieldnames == OLD_COLUMNS:                      # written before retries existed
+            rows = list(reader)
+            for r in rows:
+                r["filled_at"], r["retried_at"] = "", r["fetched_at"]
+            return rows
+        sys.exit(f"ERROR: {path} does not have the odds-table columns. If it holds the old OddsPapi backfill, "
+                 "move it first: git mv alpha_source/odds enrichment/odds_api/backfill")
 
 
 def write_table(path, rows):
@@ -162,6 +200,15 @@ def load_tables(odds_dir):
     return tables
 
 
+def index_rows(tables):
+    """{(season, home, away): {bookmaker: row}} over all stored rows (the same row objects, so edits stick)."""
+    by_game = {}
+    for (book, _), rows in tables.items():
+        for r in rows:
+            by_game.setdefault((r["season"], r["home"], r["away"]), {})[book] = r
+    return by_game
+
+
 def upcoming_games(fixtures_path, now):
     """Games in the fixtures file that have not started, with football-data's team names."""
     games = []
@@ -180,32 +227,78 @@ def upcoming_games(fixtures_path, now):
     return games
 
 
+def missing_markets(rows_by_book):
+    """The API markets still needed: those behind a blank price we use. Never-offered extras are not chased."""
+    need = []
+    for book, cols in WANTED.items():
+        row = rows_by_book.get(book)
+        if row is None:
+            continue
+        for c in cols:
+            if str(row.get(c, "")) == "" and COLUMN_MARKET[c] not in need:
+                need.append(COLUMN_MARKET[c])
+    return need
+
+
+def plan(games, by_game, now):
+    """What to request: new games (all markets) first, then due retries (missing markets), soonest kickoff first.
+
+    A retry is due when a wanted price is blank and the game was last requested at least RETRY_EVERY ago.
+    """
+    jobs = []
+    for g in games:
+        have = by_game.get((g["season"], g["home"], g["away"]))
+        if have is None:
+            jobs.append({"game": g, "markets": list(MARKETS), "event_id": None})
+            continue
+        need = missing_markets(have)
+        last = max(ts(r.get("retried_at") or r["fetched_at"]) for r in have.values())
+        if need and now - last >= RETRY_EVERY:
+            jobs.append({"game": g, "markets": need, "event_id": next(iter(have.values()))["event_id"]})
+    jobs.sort(key=lambda j: (j["event_id"] is not None, j["game"]["kickoff"]))
+    return jobs
+
+
 def reparse(root, odds_dir):
-    """Rebuild table rows from the saved raw responses (0 credits). The earliest response per game is used."""
+    """Rebuild table rows from the saved raw responses (0 credits).
+
+    Per game the earliest response with prices creates the row; every later response only fills blank cells,
+    exactly as the live retries did.
+    """
     raw_dir = root / "enrichment" / "the_odds_api" / "raw"
-    first = {}
+    by_event = {}
     for p in sorted(raw_dir.glob("*.json")):
         eid, stamp = p.stem.rsplit("_", 1)
-        first.setdefault(eid, (stamp, p))
+        by_event.setdefault(eid, []).append((stamp, p))
     tables = load_tables(odds_dir)
     rebuilt = 0
-    for eid, (stamp, p) in first.items():
-        data = json.loads(p.read_text(encoding="utf-8"))
-        prices = parse_event(data)
-        if not any(prices.values()):
+    for eid, files in by_event.items():
+        built, season = {}, None
+        for stamp, p in sorted(files):
+            data = json.loads(p.read_text(encoding="utf-8"))
+            prices = parse_event(data)
+            when = datetime.strptime(stamp, RAW_TS).replace(tzinfo=timezone.utc)
+            if not built:
+                if not any(prices.values()):
+                    continue
+                home, away = canon(data["home_team"], "the-odds-api"), canon(data["away_team"], "the-odds-api")
+                kickoff = ts(data["commence_time"])
+                season = season_of(kickoff.astimezone(LONDON).date())
+                built = {book: make_row(season, eid, kickoff, home, away, when, prices.get(book, {}))
+                         for book in BOOKS}
+            else:
+                for book in BOOKS:
+                    fill_row(built[book], prices.get(book, {}), when)
+        if not built:
             continue
-        home, away = canon(data["home_team"], "the-odds-api"), canon(data["away_team"], "the-odds-api")
-        kickoff = ts(data["commence_time"])
-        season = season_of(kickoff.astimezone(LONDON).date())
-        fetched_at = datetime.strptime(stamp, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
         for book in BOOKS:
             rows = tables.setdefault((book, season), [])
             rows[:] = [r for r in rows if r["event_id"] != eid]
-            rows.append(make_row(season, eid, kickoff, home, away, fetched_at, prices.get(book, {})))
+            rows.append(built[book])
         rebuilt += 1
     for (book, season), rows in tables.items():
         write_table(odds_dir / book / f"{season}.csv", rows)
-    print(f"Rebuilt {rebuilt} games from {len(first)} saved responses")
+    print(f"Rebuilt {rebuilt} games from {len(by_event)} saved games' responses")
     return 0
 
 
@@ -229,11 +322,9 @@ def main():
         return 0
 
     tables = load_tables(odds_dir)
-    known = {(r["season"], r["home"], r["away"]) for rows in tables.values() for r in rows}
-    todo = [g for g in upcoming_games(root / "data" / "fixtures.csv", now)
-            if (g["season"], g["home"], g["away"]) not in known]
-    if not todo:
-        print("No new games to price")
+    jobs = plan(upcoming_games(root / "data" / "fixtures.csv", now), index_rows(tables), now)
+    if not jobs:
+        print("No new games to price and no blank prices due for a retry")
         return 0
 
     events, headers = api_get(f"/sports/{SPORT}/events", key, dateFormat="iso")        # costs 0 credits
@@ -244,46 +335,58 @@ def main():
 
     raw_dir = root / "enrichment" / "the_odds_api" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    credits, fetched, errors, touched = 0, 0, 0, set()
-    for g in todo:
-        ev = index.get((g["home"], g["away"]))
-        if ev is None or abs(ts(ev["commence_time"]) - g["kickoff"]) > timedelta(days=1):
+    credits, fetched, retried, filled_games, errors, touched = 0, 0, 0, 0, 0, set()
+    n_new = sum(1 for j in jobs if j["event_id"] is None)
+    for job in jobs:
+        g, markets, is_new = job["game"], job["markets"], job["event_id"] is None
+        ev = index.get((g["home"], g["away"])) if is_new else {"id": job["event_id"]}
+        if ev is None or (is_new and abs(ts(ev["commence_time"]) - g["kickoff"]) > timedelta(days=1)):
             print(f"WARNING: no Odds API event for {g['home']} v {g['away']}; will retry next run")
             continue
-        if credits + len(MARKETS) > args.max_credits:
+        if credits + len(markets) > args.max_credits:
             print(f"Stopping: --max-credits {args.max_credits} reached")
             break
-        if remaining is not None and remaining - len(MARKETS) < RESERVE:
+        if remaining is not None and remaining - len(markets) < RESERVE:
             print(f"Stopping: only {remaining} credits remain (reserve {RESERVE})")
             break
         fetched_at = now if args.now else datetime.now(timezone.utc)
         try:
-            data, headers = api_get(f"/sports/{SPORT}/events/{ev['id']}/odds", key, markets=",".join(MARKETS),
+            data, headers = api_get(f"/sports/{SPORT}/events/{ev['id']}/odds", key, markets=",".join(markets),
                                     bookmakers=",".join(BOOK_KEYS), oddsFormat="decimal", dateFormat="iso")
         except RuntimeError as e:
             print(f"WARNING: could not fetch {g['home']} v {g['away']}: {e}")
             errors += 1
             continue
-        stamp = fetched_at.strftime("%Y%m%dT%H%M%SZ")
+        stamp = fetched_at.strftime(RAW_TS)
         (raw_dir / f"{ev['id']}_{stamp}.json").write_text(json.dumps(data), encoding="utf-8")
         last = _int(headers.get("x-requests-last"))
-        credits += last if last is not None else len(MARKETS)
+        credits += last if last is not None else len(markets)
         if headers.get("x-requests-remaining"):
             remaining = _int(headers["x-requests-remaining"])
 
         prices = parse_event(data)
-        if not any(prices.values()):
-            print(f"WARNING: no prices yet for {g['home']} v {g['away']}; will retry next run")
-            continue
-        for book in BOOKS:
-            tables.setdefault((book, g["season"]), []).append(
-                make_row(g["season"], ev["id"], ts(ev["commence_time"]), g["home"], g["away"],
-                         fetched_at, prices.get(book, {})))
-            touched.add((book, g["season"]))
-        fetched += 1
-        if "odds_u45" not in prices.get("1xbet", {}):
-            print(f"WARNING: 1xbet has no Under 4.5 for {g['home']} v {g['away']}")
-        print(f"{g['home']} v {g['away']}: priced")
+        if is_new:
+            if not any(prices.values()):
+                print(f"WARNING: no prices yet for {g['home']} v {g['away']}; will retry next run")
+                continue
+            for book in BOOKS:
+                tables.setdefault((book, g["season"]), []).append(
+                    make_row(g["season"], ev["id"], ts(ev["commence_time"]), g["home"], g["away"],
+                             fetched_at, prices.get(book, {})))
+                touched.add((book, g["season"]))
+            fetched += 1
+            if "odds_u45" not in prices.get("1xbet", {}):
+                print(f"WARNING: 1xbet has no Under 4.5 for {g['home']} v {g['away']}")
+            print(f"{g['home']} v {g['away']}: priced")
+        else:
+            have = index_rows(tables)[(g["season"], g["home"], g["away"])]
+            filled = []
+            for book, row in have.items():
+                filled += [f"{book}:{c}" for c in fill_row(row, prices.get(book, {}), fetched_at)]
+                touched.add((book, g["season"]))
+            retried += 1
+            filled_games += bool(filled)
+            print(f"{g['home']} v {g['away']}: retry filled {', '.join(filled) if filled else 'nothing'}")
 
     for book, season in sorted(touched):
         write_table(odds_dir / book / f"{season}.csv", tables[(book, season)])
@@ -294,10 +397,10 @@ def main():
         w = csv.DictWriter(f, fieldnames=USAGE_FIELDS, lineterminator="\n")
         if new_file:
             w.writeheader()
-        w.writerow({"time": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "events_fetched": fetched,
+        w.writerow({"time": now.strftime(TS), "events_fetched": fetched + retried,
                     "credits_this_run": credits, "credits_remaining": "" if remaining is None else remaining})
-    print(f"{fetched} of {len(todo)} games priced, {credits} credits used, "
-          f"{'?' if remaining is None else remaining} remaining")
+    print(f"{fetched} of {n_new} games priced, {filled_games} of {retried} retries filled something, "
+          f"{credits} credits used, {'?' if remaining is None else remaining} remaining")
     return 1 if errors else 0
 
 
