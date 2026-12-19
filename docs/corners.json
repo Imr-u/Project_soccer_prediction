@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T11:36:24Z",
+  "generated": "2026-12-19T17:48:47Z",
   "model": "corners-v2",
   "line": 11.0,
   "legs": 3,
@@ -49,9 +49,9 @@
           "p_over25": 0.4786,
           "odds": null,
           "age_hours": null,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 5,
+          "provisional": true
         },
         {
           "date": "2026-12-20",
@@ -104,8 +104,8 @@
           "p_over25": 0.4786,
           "picked": true,
           "odds": null,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 5
         },
         {
           "date": "2026-12-19",

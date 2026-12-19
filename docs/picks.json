@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-19T11:36:23Z",
+  "generated": "2026-12-19T17:48:47Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
   "stale_hours": 24,
   "summary": {
     "weeks_won": 3,
-    "weeks_lost": 3,
-    "weeks_pending": 1,
+    "weeks_lost": 4,
+    "weeks_pending": 0,
     "weeks_void": 0,
-    "win_rate": 0.5
+    "win_rate": 0.429
   },
   "backtest": {
     "since": "2022-2023",
@@ -26,7 +26,7 @@
       "id": "2026-12-19",
       "model": "baseline-v2",
       "announced_at": "2026-12-18T18:19:42Z",
-      "status": "pending",
+      "status": "lost",
       "games_total": 10,
       "picks": [
         {
@@ -38,9 +38,9 @@
           "p_under": 0.8995,
           "odds": 1.1,
           "age_hours": 0.0,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "3-0",
+          "provisional": true
         },
         {
           "date": "2026-12-19",
@@ -77,9 +77,9 @@
           "p_under": 0.8571,
           "odds": 1.24,
           "age_hours": 0.0,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "over",
+          "score": "1-4",
+          "provisional": true
         },
         {
           "date": "2026-12-20",
@@ -111,8 +111,8 @@
           "p_under": 0.8571,
           "picked": true,
           "odds": 1.24,
-          "result": "pending",
-          "score": null
+          "result": "over",
+          "score": "1-4"
         },
         {
           "date": "2026-12-19",
@@ -133,8 +133,8 @@
           "p_under": 0.8995,
           "picked": true,
           "odds": 1.1,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "3-0"
         },
         {
           "date": "2026-12-19",
