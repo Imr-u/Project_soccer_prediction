@@ -303,9 +303,8 @@ function tfix(p,w,d){
     if(TRES[p.result])c.append(el("span","res "+TRES[p.result],(p.result==="win"?"✓ ":"✗ ")+(p.score?fs(p.score):"")));
     else if(p.result==="void")c.append(el("span",null,"postponed"))}
   f.append(wh,t,c);
-  if(p.picked){
-    const od=oddsLine(p.odds,w.odds,"12",false);f.append(od||el("div","odds","no price"));
-    if(p.odds!=null&&p.age_hours!=null&&p.age_hours>d.stale_hours)f.append(el("div","odds","price fetched "+Math.round(p.age_hours)+"h before the announcement"))}
+  const od=oddsLine(p.odds,w.odds,"12",false);f.append(od||el("div","odds","no price"));
+  if(p.odds!=null&&p.age_hours!=null&&p.age_hours>d.stale_hours)f.append(el("div","odds","price fetched "+Math.round(p.age_hours)+"h before the announcement"));
   return f}
 function tround(w,d){
   const b=el("div",w.status==="skipped"?"muted":"");
