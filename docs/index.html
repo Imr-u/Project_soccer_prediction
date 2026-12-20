@@ -319,6 +319,14 @@ function tround(w,d){
   games.forEach(g=>b.append(tfix(g,w,d)));
   if(w.status==="skipped")b.append(el("p","note","Not played, so it costs nothing. It would have been: "+w.outcome+"."));
   return b}
+function tdetail(w){
+  const b=el("div",w.status==="skipped"?"muted":"");
+  const h=el("p","note");h.append(verdictPill(w)," Round win chance "+pc(w.p_week)+"%");b.append(h,tcombo(w));
+  w.picks.forEach(p=>{const r=el("div","row"),rt=el("span");
+    rt.append(TRES[p.result]?el("span","res "+TRES[p.result],(p.result==="win"?"✓ ":"✗ ")+(p.score?fs(p.score):"")):el("span",null,p.result==="void"?"postponed":"pending"),p.odds!=null?" · @ "+p.odds.toFixed(2):" · no price");
+    r.append(el("span",null,p.home+" v "+p.away),rt);b.append(r)});
+  if(w.status==="skipped")b.append(el("p","note","Not played, so it costs nothing. It would have been: "+w.outcome+"."));
+  return b}
 function renderTwelve(d){
   const now=$("#t-now"),rec=$("#t-record"),strip=$("#t-strip"),rounds=$("#t-rounds");
   [now,rec,strip,rounds].forEach(b=>b.replaceChildren());
@@ -331,9 +339,10 @@ function renderTwelve(d){
   if(s.win_rate!=null)rec.append(el("p","note",`${pc(s.win_rate)}% of the rounds played and finished were won.`));
   if(s.skipped_win_rate!=null)rec.append(el("p","note",`The skipped rounds would have won ${pc(s.skipped_win_rate)}%.`));
   d.weeks.slice().reverse().forEach(x=>{const l=day(x.id,{day:"numeric",month:"short"});const c=el("span","chip "+x.status,x.status==="won"?l+" +1":l);c.title=TLABEL[x.status];strip.append(c)});
-  d.weeks.forEach(x=>{const dt=el("details"),sm=el("summary");
+  d.weeks.slice(1).forEach(x=>{const dt=el("details"),sm=el("summary");
     sm.append(el("span",null,"Round of "+day(x.id,{day:"numeric",month:"long"})),el("span",null,TLABEL[x.status]+(x.status==="skipped"?" (would have been "+x.outcome+")":"")));dt.append(sm);
-    dt.append(tround(x,d));rounds.append(dt)});
+    dt.append(tdetail(x));rounds.append(dt)});
+  if(d.weeks.length<2)rounds.append(el("p","note","Earlier rounds and their results will appear here."));
 }
 (async()=>{try{const r=await fetch("picks12.json",{cache:"no-store"});if(!r.ok)throw 0;renderTwelve(await r.json())}
  catch(e){$("#t-now").replaceChildren(el("p","note","No 12 picks yet, or the data couldn’t load. Check back after the next update."));$("#t-record").replaceChildren(el("p","note","No 12 record yet."))}})();
