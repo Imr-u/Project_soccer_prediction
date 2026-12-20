@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T05:24:32+00:00",
+ "generated": "2026-12-20T11:44:12+00:00",
  "stale_hours": 24,
  "games": [
   {
@@ -15,8 +15,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.8302,
    "age_hours": {
-    "1xbet": 35.1,
-    "pinnacle": 35.1
+    "1xbet": 41.4,
+    "pinnacle": 41.4
    },
    "stale": true
   },
@@ -33,8 +33,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.7151,
    "age_hours": {
-    "1xbet": 35.1,
-    "pinnacle": 35.1
+    "1xbet": 41.4,
+    "pinnacle": 41.4
    },
    "stale": true
   },
@@ -51,8 +51,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.7144,
    "age_hours": {
-    "1xbet": 35.1,
-    "pinnacle": 35.1
+    "1xbet": 41.4,
+    "pinnacle": 41.4
    },
    "stale": true
   },
@@ -69,8 +69,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.8223,
    "age_hours": {
-    "1xbet": 35.1,
-    "pinnacle": 35.1
+    "1xbet": 41.4,
+    "pinnacle": 41.4
    },
    "stale": true
   },
@@ -87,8 +87,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.7519,
    "age_hours": {
-    "1xbet": 35.1,
-    "pinnacle": 35.1
+    "1xbet": 41.4,
+    "pinnacle": 41.4
    },
    "stale": true
   }
