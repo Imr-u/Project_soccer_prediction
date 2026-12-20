@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T17:54:12+00:00",
+ "generated": "2026-12-20T22:41:40+00:00",
  "stale_hours": 24,
  "games": [
   {
@@ -15,8 +15,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.7519,
    "age_hours": {
-    "1xbet": 47.6,
-    "pinnacle": 47.6
+    "1xbet": 52.4,
+    "pinnacle": 52.4
    },
    "stale": true
   }
