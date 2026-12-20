@@ -1,97 +1,7 @@
 {
- "generated": "2026-12-19T06:07:54+00:00",
+ "generated": "2026-12-20T05:24:32+00:00",
  "stale_hours": 24,
  "games": [
-  {
-   "home": "Brentford",
-   "away": "Newcastle",
-   "season": "2026-2027",
-   "kickoff": "2026-12-19T12:30:00+00:00",
-   "u45": 1.24,
-   "o12": 1.28,
-   "corners": 1.54,
-   "p_u45": 0.8571,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.749,
-   "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
-   },
-   "stale": false
-  },
-  {
-   "home": "Bournemouth",
-   "away": "Coventry",
-   "season": "2026-2027",
-   "kickoff": "2026-12-19T15:00:00+00:00",
-   "u45": 1.25,
-   "o12": 1.2,
-   "corners": 1.51,
-   "p_u45": 0.8124,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.8112,
-   "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
-   },
-   "stale": false
-  },
-  {
-   "home": "Leeds",
-   "away": "Fulham",
-   "season": "2026-2027",
-   "kickoff": "2026-12-19T15:00:00+00:00",
-   "u45": 1.1,
-   "o12": 1.31,
-   "corners": null,
-   "p_u45": 0.8995,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.7373,
-   "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
-   },
-   "stale": false
-  },
-  {
-   "home": "Man City",
-   "away": "Hull",
-   "season": "2026-2027",
-   "kickoff": "2026-12-19T15:00:00+00:00",
-   "u45": 1.33,
-   "o12": 1.14,
-   "corners": 1.78,
-   "p_u45": 0.8421,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.855,
-   "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
-   },
-   "stale": false
-  },
-  {
-   "home": "Liverpool",
-   "away": "Tottenham",
-   "season": "2026-2027",
-   "kickoff": "2026-12-19T17:30:00+00:00",
-   "u45": 1.18,
-   "o12": 1.28,
-   "corners": 1.76,
-   "p_u45": 0.8881,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.752,
-   "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
-   },
-   "stale": false
-  },
   {
    "home": "Brighton",
    "away": "Ipswich",
@@ -105,10 +15,10 @@
    "p_corners": null,
    "p_no_draw_market": 0.8302,
    "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
+    "1xbet": 35.1,
+    "pinnacle": 35.1
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Nott'm Forest",
@@ -123,10 +33,10 @@
    "p_corners": null,
    "p_no_draw_market": 0.7151,
    "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
+    "1xbet": 35.1,
+    "pinnacle": 35.1
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Sunderland",
@@ -141,10 +51,10 @@
    "p_corners": null,
    "p_no_draw_market": 0.7144,
    "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
+    "1xbet": 35.1,
+    "pinnacle": 35.1
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Arsenal",
@@ -159,10 +69,10 @@
    "p_corners": null,
    "p_no_draw_market": 0.8223,
    "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
+    "1xbet": 35.1,
+    "pinnacle": 35.1
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Chelsea",
@@ -177,10 +87,10 @@
    "p_corners": null,
    "p_no_draw_market": 0.7519,
    "age_hours": {
-    "1xbet": 11.8,
-    "pinnacle": 11.8
+    "1xbet": 35.1,
+    "pinnacle": 35.1
    },
-   "stale": false
+   "stale": true
   }
  ]
 }

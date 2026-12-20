@@ -1,15 +1,21 @@
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
-from combo_search import format_combo, search  # noqa: E402
+from combo_search import format_combo, search, upcoming  # noqa: E402
+
+NOW = datetime(2026, 12, 19, 16, 0, tzinfo=timezone.utc)
 
 
-def g(home, u45=None, o12=None, corners=None, p=None, p12=None, pc=None):
-    return {"home": home, "away": "X", "u45": u45, "o12": o12, "corners": corners,
+def g(home, u45=None, o12=None, corners=None, p=None, p12=None, pc=None, kickoff=None):
+    game = {"home": home, "away": "X", "u45": u45, "o12": o12, "corners": corners,
             "p_u45": p, "p_o12": p12, "p_corners": pc}
+    if kickoff is not None:
+        game["kickoff"] = kickoff
+    return game
 
 
 def test_no_games_or_no_prices():
@@ -87,3 +93,32 @@ def test_max_legs_and_no_match():
     games = [g("A", 1.2), g("B", 1.2), g("C", 1.2)]
     assert search(games, 1.2 ** 3, max_legs=2) == []
     assert len(search(games, 1.2 ** 3, max_legs=3)[0]["legs"]) == 3
+
+
+# ---------- games that have already kicked off ----------
+
+def test_started_games_are_left_out_of_combos():
+    games = [g("Old", u45=1.5, kickoff="2026-12-19T15:00:00+00:00"),
+             g("New", u45=1.5, kickoff="2026-12-19T17:30:00+00:00")]
+    res = search(games, 1.5, now=NOW)
+    assert len(res) == 1 and [leg["home"] for leg in res[0]["legs"]] == ["New"]
+
+
+def test_a_kickoff_exactly_now_counts_as_started():
+    assert upcoming([g("A", u45=1.5, kickoff="2026-12-19T16:00:00Z")], NOW) == []
+
+
+def test_z_suffix_and_naive_times_are_read_as_utc():
+    games = [g("Z", kickoff="2026-12-19T17:00:00Z"), g("N", kickoff="2026-12-19T17:00:00"),
+             g("OldZ", kickoff="2026-12-19T12:00:00Z")]
+    assert [x["home"] for x in upcoming(games, NOW)] == ["Z", "N"]
+
+
+def test_games_without_a_usable_kickoff_are_kept():
+    games = [g("A"), g("B", kickoff=""), g("C", kickoff="not a time")]
+    assert len(upcoming(games, NOW)) == 3
+
+
+def test_no_now_means_no_filtering():
+    games = [g("Old", u45=1.5, kickoff="2020-01-01T15:00:00Z")]
+    assert len(search(games, 1.5)) == 1

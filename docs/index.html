@@ -339,10 +339,9 @@ function renderTwelve(d){
   if(s.win_rate!=null)rec.append(el("p","note",`${pc(s.win_rate)}% of the rounds played and finished were won.`));
   if(s.skipped_win_rate!=null)rec.append(el("p","note",`The skipped rounds would have won ${pc(s.skipped_win_rate)}%.`));
   d.weeks.slice().reverse().forEach(x=>{const l=day(x.id,{day:"numeric",month:"short"});const c=el("span","chip "+x.status,x.status==="won"?l+" +1":l);c.title=TLABEL[x.status];strip.append(c)});
-  d.weeks.slice(1).forEach(x=>{const dt=el("details"),sm=el("summary");
+  d.weeks.forEach(x=>{const dt=el("details"),sm=el("summary");
     sm.append(el("span",null,"Round of "+day(x.id,{day:"numeric",month:"long"})),el("span",null,TLABEL[x.status]+(x.status==="skipped"?" (would have been "+x.outcome+")":"")));dt.append(sm);
-    dt.append(tdetail(x));rounds.append(dt)});
-  if(d.weeks.length<2)rounds.append(el("p","note","Earlier rounds and their results will appear here."));
+    dt.append(x.status==="pending"?tround(x,d):tdetail(x));rounds.append(dt)});
 }
 (async()=>{try{const r=await fetch("picks12.json",{cache:"no-store"});if(!r.ok)throw 0;renderTwelve(await r.json())}
  catch(e){$("#t-now").replaceChildren(el("p","note","No 12 picks yet, or the data couldn’t load. Check back after the next update."));$("#t-record").replaceChildren(el("p","note","No 12 record yet."))}})();

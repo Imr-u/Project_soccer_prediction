@@ -8,6 +8,7 @@ Each game is a dict:
     p_u45    model probability for Under 4.5, or None
     p_o12    model probability for the 12 leg, or None (no model yet)
     p_corners  model probability for the corners leg, or None (no model yet)
+    kickoff  ISO time (UTC) of the game, optional. A game whose kickoff is at or before "now" is ignored.
 
 A leg is "modelled" when its model probability exists. A combo shows chance and expected value only if every leg
 is modelled. Otherwise they print as n/a, because a market-implied 1/price gives an expected value of exactly 0
@@ -18,12 +19,15 @@ A combo with a corners leg is marked estimate: the price is Pinnacle's, but 1xbe
 could not be paid that price.
 
 Run: python3 pipeline/combo_search.py 5.0 [--file docs/combos.json] [--tol 0.10] [--top 5] [--max-legs 6]
-The file is a JSON list of games, or {"games": [...]}.
+                                          [--now 2026-12-19T12:00:00Z]
+The file is a JSON list of games, or {"games": [...]}. Games that have already kicked off are skipped, so an old
+file never puts a finished game into a combo.
 """
 import argparse
 import json
 import math
 import sys
+from datetime import datetime, timezone
 
 LEG_FIELDS = (("u45", "Under 4.5 (1xbet)"), ("o12", "12 (1xbet)"), ("corners", "Corners U11.0 (Pinnacle)"))
 MODEL_KEYS = {"u45": "p_u45", "o12": "p_o12", "corners": "p_corners"}
@@ -47,6 +51,24 @@ def _model_prob(value):
     return p if 0.0 <= p <= 1.0 else None
 
 
+def _started(game, now):
+    """True if the game has a kickoff time at or before now. A missing or unreadable kickoff counts as not started."""
+    kickoff = game.get("kickoff")
+    if not kickoff:
+        return False
+    try:
+        t = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return t <= now
+
+
+def upcoming(games, now):
+    return [g for g in games if not _started(g, now)]
+
+
 def _options(game):
     """(leg, price, probability, modelled) for each priced leg of a game."""
     out = []
@@ -59,8 +81,13 @@ def _options(game):
     return out
 
 
-def search(games, target, tol=0.10, top=5, max_legs=6):
-    """Top combos with total odds within target*(1 +- tol). Returns a list of dicts, best first."""
+def search(games, target, tol=0.10, top=5, max_legs=6, now=None):
+    """Top combos with total odds within target*(1 +- tol). Returns a list of dicts, best first.
+
+    With now given (a timezone-aware datetime), games that have already kicked off are left out.
+    """
+    if now is not None:
+        games = upcoming(games, now)
     lo, hi = target * (1 - tol), target * (1 + tol)
     opts = [_options(g) for g in games]
     n = len(games)
@@ -117,13 +144,19 @@ def main(argv=None):
     ap.add_argument("--tol", type=float, default=0.10)
     ap.add_argument("--top", type=int, default=5)
     ap.add_argument("--max-legs", type=int, default=6)
+    ap.add_argument("--now", help="override the current time for testing, e.g. 2026-12-19T12:00:00Z")
     args = ap.parse_args(argv)
+    now = (datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else datetime.now(timezone.utc))
     with open(args.file, encoding="utf-8") as f:
         data = json.load(f)
     games = data["games"] if isinstance(data, dict) else data
-    result = search(games, args.target, args.tol, args.top, args.max_legs)
+    live = upcoming(games, now)
+    dropped = len(games) - len(live)
+    if dropped:
+        print(f"Skipped {dropped} game(s) that have already kicked off; {len(live)} left.\n")
+    result = search(live, args.target, args.tol, args.top, args.max_legs)
     if not result:
-        print(f"No combo within {args.tol:.0%} of {args.target} from {len(games)} games.")
+        print(f"No combo within {args.tol:.0%} of {args.target} from {len(live)} upcoming games.")
         return 1
     print("\n\n".join(format_combo(i, c) for i, c in enumerate(result, 1)))
     return 0
