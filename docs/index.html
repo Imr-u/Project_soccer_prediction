@@ -341,7 +341,7 @@ function renderTwelve(d){
   d.weeks.slice().reverse().forEach(x=>{const l=day(x.id,{day:"numeric",month:"short"});const c=el("span","chip "+x.status,x.status==="won"?l+" +1":l);c.title=TLABEL[x.status];strip.append(c)});
   d.weeks.forEach(x=>{const dt=el("details"),sm=el("summary");
     sm.append(el("span",null,"Round of "+day(x.id,{day:"numeric",month:"long"})),el("span",null,TLABEL[x.status]+(x.status==="skipped"?" (would have been "+x.outcome+")":"")));dt.append(sm);
-    dt.append(x.status==="pending"?tround(x,d):tdetail(x));rounds.append(dt)});
+    dt.append(tdetail(x));rounds.append(dt)});
 }
 (async()=>{try{const r=await fetch("picks12.json",{cache:"no-store"});if(!r.ok)throw 0;renderTwelve(await r.json())}
  catch(e){$("#t-now").replaceChildren(el("p","note","No 12 picks yet, or the data couldn’t load. Check back after the next update."));$("#t-record").replaceChildren(el("p","note","No 12 record yet."))}})();
