@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-21T21:48:11Z",
+  "generated": "2026-12-22T04:05:06Z",
   "legs": 4,
   "stale_hours": 24,
   "summary": {
     "weeks_won": 0,
-    "weeks_lost": 0,
-    "weeks_pending": 1,
+    "weeks_lost": 1,
+    "weeks_pending": 0,
     "weeks_void": 0,
     "weeks_skipped": 0,
-    "win_rate": null,
+    "win_rate": 0.0,
     "skipped_win_rate": null
   },
   "rule": "4 games with the highest market chance of no draw; played only when the round's win chance is at or above the median of earlier rounds",
@@ -22,8 +22,8 @@
       "p_week": 0.4734,
       "cutoff": 0.415,
       "short": false,
-      "status": "pending",
-      "outcome": "pending",
+      "status": "lost",
+      "outcome": "lost",
       "games_total": 10,
       "picks": [
         {
@@ -32,8 +32,8 @@
           "home": "Man City",
           "away": "Hull",
           "p_no_draw": 0.855,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "2-1",
           "odds": 1.14,
           "age_hours": 12.0
         },
@@ -43,8 +43,8 @@
           "home": "Brighton",
           "away": "Ipswich",
           "p_no_draw": 0.8302,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "4-0",
           "odds": 1.17,
           "age_hours": 12.0
         },
@@ -54,8 +54,8 @@
           "home": "Arsenal",
           "away": "Man United",
           "p_no_draw": 0.8223,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "3-2",
           "odds": 1.19,
           "age_hours": 12.0
         },
@@ -65,8 +65,8 @@
           "home": "Bournemouth",
           "away": "Coventry",
           "p_no_draw": 0.8112,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "1-1",
           "odds": 1.2,
           "age_hours": 12.0
         }
@@ -86,8 +86,8 @@
           "away": "Newcastle",
           "p_no_draw": 0.749,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "1-4",
           "odds": 1.28,
           "age_hours": 12.0
         },
@@ -98,8 +98,8 @@
           "away": "Coventry",
           "p_no_draw": 0.8112,
           "picked": true,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "1-1",
           "odds": 1.2,
           "age_hours": 12.0
         },
@@ -110,8 +110,8 @@
           "away": "Fulham",
           "p_no_draw": 0.7373,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "3-0",
           "odds": 1.31,
           "age_hours": 12.0
         },
@@ -122,8 +122,8 @@
           "away": "Hull",
           "p_no_draw": 0.855,
           "picked": true,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "2-1",
           "odds": 1.14,
           "age_hours": 12.0
         },
@@ -134,8 +134,8 @@
           "away": "Tottenham",
           "p_no_draw": 0.752,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "2-1",
           "odds": 1.28,
           "age_hours": 12.0
         },
@@ -146,8 +146,8 @@
           "away": "Ipswich",
           "p_no_draw": 0.8302,
           "picked": true,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "4-0",
           "odds": 1.17,
           "age_hours": 12.0
         },
@@ -158,8 +158,8 @@
           "away": "Everton",
           "p_no_draw": 0.7151,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "2-1",
           "odds": 1.35,
           "age_hours": 12.0
         },
@@ -170,8 +170,8 @@
           "away": "Crystal Palace",
           "p_no_draw": 0.7144,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "2-2",
           "odds": 1.35,
           "age_hours": 12.0
         },
@@ -182,8 +182,8 @@
           "away": "Man United",
           "p_no_draw": 0.8223,
           "picked": true,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "3-2",
           "odds": 1.19,
           "age_hours": 12.0
         },
@@ -194,8 +194,8 @@
           "away": "Aston Villa",
           "p_no_draw": 0.7519,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "0-2",
           "odds": 1.29,
           "age_hours": 12.0
         }
