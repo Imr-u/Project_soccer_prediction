@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T13:24:25Z",
+  "generated": "2026-12-24T23:39:28Z",
   "legs": 4,
   "stale_hours": 24,
   "summary": {
@@ -7,12 +7,200 @@
     "weeks_lost": 1,
     "weeks_pending": 0,
     "weeks_void": 0,
-    "weeks_skipped": 0,
+    "weeks_skipped": 1,
     "win_rate": 0.0,
     "skipped_win_rate": null
   },
   "rule": "4 games with the highest market chance of no draw; played only when the round's win chance is at or above the median of earlier rounds",
   "weeks": [
+    {
+      "id": "2026-12-26",
+      "model": "picks12-v1",
+      "announced_at": "2026-12-24T23:39:27Z",
+      "verdict": "SKIP",
+      "played": false,
+      "p_week": 0.3801,
+      "cutoff": 0.4152,
+      "short": false,
+      "status": "skipped",
+      "outcome": "pending",
+      "games_total": 10,
+      "picks": [
+        {
+          "date": "2026-12-27",
+          "time": "19:00",
+          "home": "Crystal Palace",
+          "away": "Arsenal",
+          "p_no_draw": 0.8034,
+          "result": "pending",
+          "score": null,
+          "odds": 1.22,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "time": "17:30",
+          "home": "Hull",
+          "away": "Liverpool",
+          "p_no_draw": 0.7882,
+          "result": "pending",
+          "score": null,
+          "odds": 1.23,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-27",
+          "time": "14:00",
+          "home": "Coventry",
+          "away": "Chelsea",
+          "p_no_draw": 0.7799,
+          "result": "pending",
+          "score": null,
+          "odds": 1.25,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "time": "15:00",
+          "home": "Ipswich",
+          "away": "Brentford",
+          "p_no_draw": 0.7697,
+          "result": "pending",
+          "score": null,
+          "odds": 1.26,
+          "age_hours": 0.0
+        }
+      ],
+      "stale": false,
+      "odds": {
+        "label": "12",
+        "book": "1xbet",
+        "combined": 2.36,
+        "reason": null
+      },
+      "games": [
+        {
+          "date": "2026-12-26",
+          "time": "12:30",
+          "home": "Aston Villa",
+          "away": "Leeds",
+          "p_no_draw": 0.7279,
+          "picked": false,
+          "result": "pending",
+          "score": null,
+          "odds": 1.34,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "time": "15:00",
+          "home": "Everton",
+          "away": "Sunderland",
+          "p_no_draw": 0.7262,
+          "picked": false,
+          "result": "pending",
+          "score": null,
+          "odds": 1.34,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "time": "15:00",
+          "home": "Fulham",
+          "away": "Brighton",
+          "p_no_draw": 0.7408,
+          "picked": false,
+          "result": "pending",
+          "score": null,
+          "odds": 1.31,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "time": "15:00",
+          "home": "Ipswich",
+          "away": "Brentford",
+          "p_no_draw": 0.7697,
+          "picked": true,
+          "result": "pending",
+          "score": null,
+          "odds": 1.26,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "time": "15:00",
+          "home": "Tottenham",
+          "away": "Bournemouth",
+          "p_no_draw": 0.7323,
+          "picked": false,
+          "result": "pending",
+          "score": null,
+          "odds": 1.33,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "time": "17:30",
+          "home": "Hull",
+          "away": "Liverpool",
+          "p_no_draw": 0.7882,
+          "picked": true,
+          "result": "pending",
+          "score": null,
+          "odds": 1.23,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-26",
+          "time": "20:00",
+          "home": "Newcastle",
+          "away": "Man City",
+          "p_no_draw": 0.7619,
+          "picked": false,
+          "result": "pending",
+          "score": null,
+          "odds": 1.27,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-27",
+          "time": "14:00",
+          "home": "Coventry",
+          "away": "Chelsea",
+          "p_no_draw": 0.7799,
+          "picked": true,
+          "result": "pending",
+          "score": null,
+          "odds": 1.25,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-27",
+          "time": "16:30",
+          "home": "Man United",
+          "away": "Nott'm Forest",
+          "p_no_draw": 0.7455,
+          "picked": false,
+          "result": "pending",
+          "score": null,
+          "odds": 1.3,
+          "age_hours": 0.0
+        },
+        {
+          "date": "2026-12-27",
+          "time": "19:00",
+          "home": "Crystal Palace",
+          "away": "Arsenal",
+          "p_no_draw": 0.8034,
+          "picked": true,
+          "result": "pending",
+          "score": null,
+          "odds": 1.22,
+          "age_hours": 0.0
+        }
+      ]
+    },
     {
       "id": "2026-12-19",
       "model": "picks12-v1",
