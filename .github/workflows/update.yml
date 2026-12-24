@@ -40,6 +40,15 @@ jobs:
         continue-on-error: true
         run: python pipeline/update_fixtures.py
 
+      # Every league's games for the current window, with the odds the models need (data/fixtures_all.csv).
+      - name: Build fixtures for all leagues
+        id: all_fixtures
+        continue-on-error: true
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          THE_ODDS_API_KEY_2: ${{ secrets.THE_ODDS_API_KEY_2 }}
+        run: python pipeline/build_fixtures.py
+
       # Pre-match odds for the current round from The Odds API (1xbet and Pinnacle). A new game is fetched with
       # all three markets (about 3 credits). A game with a blank price we use is fetched again for the missing
       # markets only, at most once every 4 hours and only until kickoff; filled prices are never changed.
@@ -124,7 +133,7 @@ jobs:
           fi
 
       - name: Fail the job if a step failed
-        if: steps.results.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.odds.outcome == 'failure' || steps.combos.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.corner_picks.outcome == 'failure' || steps.corner_validate.outcome == 'failure' || steps.picks12.outcome == 'failure' || steps.validate12.outcome == 'failure' || steps.pnl.outcome == 'failure'
+        if: steps.results.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.all_fixtures.outcome == 'failure' || steps.odds.outcome == 'failure' || steps.combos.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.corner_picks.outcome == 'failure' || steps.corner_validate.outcome == 'failure' || steps.picks12.outcome == 'failure' || steps.validate12.outcome == 'failure' || steps.pnl.outcome == 'failure'
         run: |
           echo "results: ${{ steps.results.outcome }}, fixtures: ${{ steps.fixtures.outcome }}, odds: ${{ steps.odds.outcome }}, combos: ${{ steps.combos.outcome }}, picks: ${{ steps.picks.outcome }}, validate: ${{ steps.validate.outcome }}, corner_picks: ${{ steps.corner_picks.outcome }}, corner_validate: ${{ steps.corner_validate.outcome }}, picks12: ${{ steps.picks12.outcome }}, validate12: ${{ steps.validate12.outcome }}, pnl: ${{ steps.pnl.outcome }}"
           exit 1
