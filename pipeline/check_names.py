@@ -1,46 +1,39 @@
-"""Canonical team names across every source. The maps live in leagues.py.
+"""List Odds API team names that leagues.py doesn't know. Uses the events endpoint, which costs 0 credits.
 
-Canonical = the football-data.co.uk spelling, because data/*.csv and docs/*.json already use it.
-An unknown name raises UnknownTeam, so a pipeline step that meets a new spelling fails loudly instead of
-silently dropping or mis-joining a match.
+Usage:  THE_ODDS_API_KEY=... THE_ODDS_API_KEY_2=... python pipeline/check_names.py
 """
-import re
-import unicodedata
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
 
 from leagues import LEAGUES
+from teams import UnknownTeam, canon
 
-
-class UnknownTeam(ValueError):
-    pass
-
-
-TEAMS = {name: alts for lg in LEAGUES.values() for name, alts in lg.teams.items()}
-CURRENT = LEAGUES["E0"].current          # EPL only, as before
-
-
-def _key(name):
-    text = unicodedata.normalize("NFKD", str(name).replace("\u2019", "'"))
-    text = "".join(c for c in text if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", text.strip()).casefold()
-
-
-_LOOKUP = {}
-for _canon, _alts in TEAMS.items():
-    for _n in [_canon, *_alts]:
-        k = _key(_n)
-        if _LOOKUP.get(k, _canon) != _canon:
-            raise RuntimeError(f"leagues.py: {_n!r} maps to both {_LOOKUP[k]!r} and {_canon!r}")
-        _LOOKUP[k] = _canon
-
-
-def canon(name, source=""):
-    """Canonical name, or raise UnknownTeam."""
+bad = 0
+for lg in LEAGUES.values():
+    key = os.environ.get(lg.key_env, "").strip()
+    if not key:
+        print(f"{lg.name}: {lg.key_env} is not set")
+        bad += 1
+        continue
+    url = f"https://api.the-odds-api.com/v4/sports/{lg.sport_key}/events?" + urllib.parse.urlencode({"apiKey": key})
     try:
-        return _LOOKUP[_key(name)]
-    except KeyError:
-        where = f" (source: {source})" if source else ""
-        raise UnknownTeam(f"unknown team name {name!r}{where}; add it to pipeline/leagues.py") from None
-
-
-def canon_pair(home, away, source=""):
-    return canon(home, source), canon(away, source)
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            events = json.load(resp)
+    except OSError as e:
+        print(f"{lg.name}: request failed ({getattr(e, 'code', 'network error')})")
+        bad += 1
+        continue
+    names = {e[k] for e in events for k in ("home_team", "away_team")}
+    unknown = []
+    for n in sorted(names):
+        try:
+            if canon(n) not in lg.teams:
+                unknown.append(n)
+        except UnknownTeam:
+            unknown.append(n)
+    bad += bool(unknown)
+    print(f"{lg.name}: {len(names)} names, unknown: {unknown or 'none'}")
+sys.exit(1 if bad else 0)
