@@ -65,7 +65,7 @@ def test_other_sources():
 
 def test_unknown_name_fails():
     with pytest.raises(UnknownTeam):
-        canon("Real Madrid", "oddspapi")
+        canon("Not A Club", "oddspapi")
 
 
 def test_current_is_subset_of_teams():
