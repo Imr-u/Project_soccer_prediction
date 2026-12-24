@@ -83,7 +83,7 @@ SP1_TEAMS = {
     "Celta": ["Celta Vigo", "Celta de Vigo"], "Elche": ["Elche CF"], "Espanol": ["Espanyol"], "Getafe": ["Getafe CF"],
     "La Coruna": ["Deportivo La Coruna", "Deportivo de La Coruna"], "Levante": ["Levante UD"],
     "Malaga": ["Malaga CF"], "Osasuna": ["CA Osasuna"], "Real Madrid": [],
-    "Santander": ["Racing Santander", "Racing de Santander"], "Sevilla": ["Sevilla FC"], "Sociedad": ["Real Sociedad"],
+    "Santander": ["Racing Santander", "Racing de Santander", "Real Racing Club de Santander"], "Sevilla": ["Sevilla FC"], "Sociedad": ["Real Sociedad"],
     "Valencia": ["Valencia CF"], "Vallecano": ["Rayo Vallecano"], "Villarreal": ["Villarreal CF"],
     **_old(*SP1_OLD),
 }

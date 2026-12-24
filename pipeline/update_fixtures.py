@@ -1,6 +1,6 @@
 """Download the upcoming-fixtures file from football-data.co.uk, keep only the
-Premier League (E0) rows that haven't been played yet, and save them to
-data/fixtures.csv.
+rows of each league in leagues.py that haven't been played yet, and save them to
+data/fixtures.csv (EPL) and data/fixtures_<code>.csv (other leagues).
 
 Usage (from anywhere):  python pipeline/update_fixtures.py
 
@@ -10,22 +10,23 @@ during international breaks and the off-season, so it is not an error.
 
 Exit codes:
   0  ok: updated, unchanged, or no upcoming matches
-  1  the download failed or the file doesn't look like a fixtures file
+  1  the download failed, the file doesn't look like a fixtures file, or a league has an unknown team name
 """
 import csv
 import io
 import sys
 from pathlib import Path
 
-from update_results import ALPHA_SOURCE, LEAGUE, NotPublished, current_season, download
+from leagues import LEAGUES
+from update_results import LEAGUE, NotPublished, check_teams, current_season, download
 
 FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
 REQUIRED_COLUMNS = ["Div", "Date", "Time", "HomeTeam", "AwayTeam"]
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
-def read_fixtures(raw):
-    """Return (column names, E0 rows) from the raw fixtures download."""
+def read_fixtures(raw, league=LEAGUE):
+    """Return (column names, rows of one league) from the raw fixtures download."""
     text = raw.decode("utf-8-sig", errors="replace")
     reader = csv.DictReader(io.StringIO(text))
     fields = [f for f in (reader.fieldnames or []) if f]
@@ -35,7 +36,7 @@ def read_fixtures(raw):
     rows = [
         r
         for r in reader
-        if (r.get("Div") or "").strip() == LEAGUE
+        if (r.get("Div") or "").strip() == league
         and (r.get("HomeTeam") or "").strip()
     ]
     return fields, rows
@@ -62,27 +63,24 @@ def read_results(results_path):
     return played, teams
 
 
-def update_fixtures(results_path, out_dir=DATA_DIR, fetch=download):
+def fixtures_name(league):
+    return "fixtures.csv" if league == LEAGUE else f"fixtures_{league}.csv"
+
+
+def update_fixtures(results_path, out_dir=DATA_DIR, fetch=download, league=LEAGUE):
     try:
         raw = fetch(FIXTURES_URL)
     except NotPublished:
         raise RuntimeError(f"fixtures file not found at {FIXTURES_URL}")
 
-    fields, rows = read_fixtures(raw)
-    played, teams = read_results(results_path)
+    fields, rows = read_fixtures(raw, league)
+    check_teams(rows, league)
+    played, _ = read_results(results_path)
 
     upcoming = [
         r for r in rows
         if ((r["HomeTeam"].strip(), r["AwayTeam"].strip())) not in played
     ]
-
-    if teams:  # only meaningful once the season has some results
-        unknown = sorted(
-            {r[k].strip() for r in upcoming for k in ("HomeTeam", "AwayTeam")} - teams
-        )
-        for name in unknown:
-            print(f"WARNING: fixture team '{name}' not found in results data; "
-                  "check the spelling or add it to a name mapping")
 
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=fields, extrasaction="ignore",
@@ -91,8 +89,8 @@ def update_fixtures(results_path, out_dir=DATA_DIR, fetch=download):
     writer.writerows(upcoming)
     new_text = buf.getvalue()
 
-    dest = Path(out_dir) / "fixtures.csv"
-    summary = (f"fixtures: {len(rows)} {LEAGUE} rows in download, "
+    dest = Path(out_dir) / fixtures_name(league)
+    summary = (f"fixtures: {len(rows)} {league} rows in download, "
                f"{len(rows) - len(upcoming)} already played, "
                f"{len(upcoming)} upcoming")
 
@@ -107,13 +105,20 @@ def update_fixtures(results_path, out_dir=DATA_DIR, fetch=download):
 
 
 def main():
-    season, _ = current_season()
     try:
-        update_fixtures(ALPHA_SOURCE / f"{season}.csv")
-    except (ValueError, RuntimeError) as e:
-        print(f"ERROR: {e}", file=sys.stderr)
+        raw = download(FIXTURES_URL)          # one file holds every league
+    except (NotPublished, RuntimeError) as e:
+        print(f"ERROR: fixtures download failed: {e}", file=sys.stderr)
         return 1
-    return 0
+    failed = 0
+    for lg in LEAGUES.values():
+        season, _ = current_season(start_month=lg.season_start_month)
+        try:
+            update_fixtures(lg.results_dir / f"{season}.csv", fetch=lambda url: raw, league=lg.div)
+        except (ValueError, RuntimeError, OSError) as e:
+            print(f"ERROR: {lg.name}: {e}", file=sys.stderr)
+            failed += 1
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

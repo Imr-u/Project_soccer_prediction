@@ -1,11 +1,11 @@
-"""Download the current season's Premier League results from football-data.co.uk
-and overwrite alpha_source/<season>.csv with the fresh copy.
+"""Download the current season's results of every league in leagues.py from football-data.co.uk
+and overwrite <league results folder>/<season>.csv with the fresh copy (EPL: alpha_source/).
 
 Usage (from anywhere):  python pipeline/update_results.py
 
 Exit codes:
   0  ok: updated, unchanged, or the new season's file isn't published yet
-  1  something looks wrong; nothing was written
+  1  something looks wrong in a league; nothing was written for it, the other leagues are still updated
 """
 import csv
 import io
@@ -15,6 +15,8 @@ import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
+
+from leagues import LEAGUES
 
 BASE_URL = "https://www.football-data.co.uk/mmz4281/{code}/{league}.csv"
 LEAGUE = "E0"  # Premier League
@@ -26,10 +28,10 @@ class NotPublished(Exception):
     """The season file doesn't exist on the site (HTTP 404)."""
 
 
-def current_season(today=None):
-    """Seasons start in August. Returns ("2026-2027", "2627") for Oct 2026."""
+def current_season(today=None, start_month=8):
+    """Seasons start in August by default. Returns ("2026-2027", "2627") for Oct 2026."""
     today = today or date.today()
-    start = today.year if today.month >= 8 else today.year - 1
+    start = today.year if today.month >= start_month else today.year - 1
     return f"{start}-{start + 1}", f"{start % 100:02d}{(start + 1) % 100:02d}"
 
 
@@ -53,7 +55,7 @@ def download(url, retries=3):
     raise RuntimeError(f"download failed after {retries} tries: {err}")
 
 
-def parse(raw):
+def parse(raw, league=LEAGUE):
     """Validate a results CSV and return its match rows (blank rows dropped)."""
     text = raw.decode("utf-8-sig", errors="replace")
     reader = csv.DictReader(io.StringIO(text))
@@ -61,14 +63,22 @@ def parse(raw):
     if missing:
         raise ValueError(f"missing expected columns: {missing}")
     rows = [r for r in reader if (r.get("HomeTeam") or "").strip()]
-    wrong_div = [r for r in rows if (r.get("Div") or "").strip() != LEAGUE]
+    wrong_div = [r for r in rows if (r.get("Div") or "").strip() != league]
     if wrong_div:
-        raise ValueError(f"{len(wrong_div)} rows are not league {LEAGUE}")
+        raise ValueError(f"{len(wrong_div)} rows are not league {league}")
     return rows
 
 
-def update_season(season, code, dest_dir=ALPHA_SOURCE, fetch=download):
-    url = BASE_URL.format(code=code, league=LEAGUE)
+def check_teams(rows, league):
+    """Every team must be spelled as in leagues.py, or later joins would silently miss it."""
+    known = LEAGUES[league].teams
+    unknown = sorted({r[k].strip() for r in rows for k in ("HomeTeam", "AwayTeam")} - set(known))
+    if unknown:
+        raise ValueError(f"unknown {league} team names {unknown}; add them to pipeline/leagues.py")
+
+
+def update_season(season, code, dest_dir=ALPHA_SOURCE, fetch=download, league=LEAGUE):
+    url = BASE_URL.format(code=code, league=league)
     dest = Path(dest_dir) / f"{season}.csv"
 
     try:
@@ -77,8 +87,9 @@ def update_season(season, code, dest_dir=ALPHA_SOURCE, fetch=download):
         print(f"{season}: not published yet ({url}), skipping")
         return "not_published"
 
-    new_rows = parse(raw)
-    old_n = len(parse(dest.read_bytes())) if dest.exists() else 0
+    new_rows = parse(raw, league)
+    check_teams(new_rows, league)
+    old_n = len(parse(dest.read_bytes(), league)) if dest.exists() else 0
 
     if not new_rows and old_n == 0:
         print(f"{season}: file has no matches yet, skipping")
@@ -99,13 +110,17 @@ def update_season(season, code, dest_dir=ALPHA_SOURCE, fetch=download):
 
 
 def main():
-    season, code = current_season()
-    try:
-        update_season(season, code)
-    except (ValueError, RuntimeError) as e:
-        print(f"ERROR: {e}", file=sys.stderr)
-        return 1
-    return 0
+    failed = 0
+    for lg in LEAGUES.values():
+        season, code = current_season(start_month=lg.season_start_month)
+        print(f"{lg.name}:", end=" ", flush=True)
+        try:
+            update_season(season, code, dest_dir=lg.results_dir, league=lg.div)
+        except (ValueError, RuntimeError, OSError) as e:
+            print("failed")
+            print(f"ERROR: {lg.name}: {e}", file=sys.stderr)
+            failed += 1
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
