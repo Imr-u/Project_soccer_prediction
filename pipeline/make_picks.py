@@ -13,14 +13,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pick_model import (MIN_GAMES, MODEL_NAME, PICKS, UNDER_MAX, RatingState, kickoff_utc,
-                        load_results, parse_date, poisson_cdf, season_of)
-from update_results import LEAGUE
+                        parse_date, poisson_cdf, season_of)
+from leagues import LEAGUES
+from pooled import all_results, announce_day, append_log
 
 ROOT = Path(__file__).resolve().parent.parent
-FIXTURES = ROOT / "data" / "fixtures.csv"
+FIXTURES = ROOT / "data" / "fixtures_all.csv"
 LOG = ROOT / "data" / "picks_log.csv"
 LOG_FIELDS = ["batch_id", "model", "announced_at", "season", "date", "time",
-              "home", "away", "exp_goals", "p_under", "rank", "picked"]
+              "home", "away", "exp_goals", "p_under", "rank", "picked", "league", "source"]
 
 
 def read_log(log_path):
@@ -31,7 +32,7 @@ def read_log(log_path):
 
 
 def announce(now, fixtures_path=FIXTURES, log_path=LOG, results=None):
-    results = load_results() if results is None else results
+    results = all_results() if results is None else results
     log = read_log(log_path)
     known = {(r["season"], r["home"], r["away"]) for r in log}
 
@@ -39,13 +40,13 @@ def announce(now, fixtures_path=FIXTURES, log_path=LOG, results=None):
         print("No fixtures file yet, nothing to announce")
         return "none"
     with open(fixtures_path, encoding="utf-8", newline="") as f:
-        fixture_rows = [r for r in csv.DictReader(f) if (r.get("Div") or "").strip() == LEAGUE]
+        fixture_rows = [r for r in csv.DictReader(f) if (r.get("Div") or "").strip() in LEAGUES]
 
     games = []
     for r in fixture_rows:
         d = parse_date(r["Date"])
         g = {"date": d, "time": (r.get("Time") or "").strip(), "season": season_of(d),
-             "home": r["HomeTeam"].strip(), "away": r["AwayTeam"].strip()}
+             "home": r["HomeTeam"].strip(), "away": r["AwayTeam"].strip(), "league": r["Div"].strip()}
         if (g["season"], g["home"], g["away"]) in known:
             continue                                  # belongs to a round already announced
         g["kickoff"] = kickoff_utc(d, g["time"])
@@ -60,11 +61,11 @@ def announce(now, fixtures_path=FIXTURES, log_path=LOG, results=None):
         print(f"Only {len(eligible)} of {len(games)} games have not kicked off; skipping this round")
         return "skipped"
 
-    state = RatingState()
+    states = {}                                        # each league has its own goal average
     for m in results:
-        state.add(m)
+        states.setdefault(m.get("league", "E0"), RatingState()).add(m)
     for g in games:
-        g["exp"] = state.expected_goals(g["home"], g["away"], g["date"])
+        g["exp"] = states.setdefault(g["league"], RatingState()).expected_goals(g["home"], g["away"], g["date"])
         g["p"] = poisson_cdf(UNDER_MAX, g["exp"])
 
     ranked = sorted(eligible, key=lambda g: (g["exp"], g["kickoff"], g["home"]))
@@ -79,17 +80,12 @@ def announce(now, fixtures_path=FIXTURES, log_path=LOG, results=None):
         batch_id = f"{base}-{suffix}"
 
     announced_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    new_file = not Path(log_path).exists()
-    Path(log_path).parent.mkdir(parents=True, exist_ok=True)
-    with open(log_path, "a", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=LOG_FIELDS, lineterminator="\n")
-        if new_file:
-            w.writeheader()
-        for g in sorted(games, key=lambda g: (g["kickoff"], g["home"])):
-            w.writerow({"batch_id": batch_id, "model": MODEL_NAME, "announced_at": announced_at,
+    append_log(log_path, LOG_FIELDS, [{"batch_id": batch_id, "model": MODEL_NAME, "announced_at": announced_at,
                         "season": g["season"], "date": g["date"].isoformat(), "time": g["time"],
                         "home": g["home"], "away": g["away"], "exp_goals": round(g["exp"], 3),
-                        "p_under": round(g["p"], 4), "rank": g.get("rank", ""), "picked": g.get("picked", 0)})
+                        "p_under": round(g["p"], 4), "rank": g.get("rank", ""), "picked": g.get("picked", 0),
+                        "league": g["league"], "source": ""}
+        for g in sorted(games, key=lambda g: (g["kickoff"], g["home"]))])
 
     print(f"Announced round {batch_id}: {len(games)} games, {PICKS} picks")
     for g in ranked[:PICKS]:
@@ -101,9 +97,13 @@ def announce(now, fixtures_path=FIXTURES, log_path=LOG, results=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", help="override the current time for testing, e.g. 2026-11-07T10:00:00Z")
+    ap.add_argument("--force", action="store_true", help="announce on a day other than Tuesday or Friday")
     args = ap.parse_args()
     now = (datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now
            else datetime.now(timezone.utc))
+    if not (args.force or announce_day(now)):
+        print("Rounds are announced on Tuesdays and Fridays from 09:00 UTC; nothing to announce")
+        return 0
     try:
         announce(now)
     except (ValueError, KeyError) as e:

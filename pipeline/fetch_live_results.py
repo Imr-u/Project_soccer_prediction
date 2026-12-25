@@ -79,7 +79,7 @@ def wanted(now):
         with open(path, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 key = (r["season"], r["home"], r["away"])
-                if r["picked"] != "1" or key in have[kind]:
+                if r["picked"] != "1" or key in have[kind] or (r.get("league") or "E0") != "E0":   # others wait for football-data
                     continue
                 if now < kickoff_utc(date.fromisoformat(r["date"]), r["time"]) + FINISHED_AFTER:
                     continue

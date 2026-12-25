@@ -3,8 +3,8 @@ name: Update data
 on:
   schedule:
     - cron: "0 6 * * *"     # daily: pick up last night's results
-    - cron: "30 18 * * 5"   # Friday: weekend fixtures + odds
-    - cron: "0 14 * * 2"    # Tuesday: midweek fixtures + odds
+    - cron: "0 10 * * 5"    # Friday: fixtures, odds, picks
+    - cron: "0 10 * * 2"    # Tuesday: fixtures, odds, picks
     - cron: "30 13,15,17,19,21,23 * * 0,1,5,6"   # Fri-Mon matchdays: live results every 2 hours
     - cron: "30 19,21,23 * * 2,3,4"              # midweek rounds
   workflow_dispatch:         # manual "Run workflow" button
@@ -111,6 +111,12 @@ jobs:
         continue-on-error: true
         run: python pipeline/pnl.py
 
+      # One row per game with every market's chance, price, pick and result (docs/matches.json).
+      - name: Build matches table
+        id: matches
+        continue-on-error: true
+        run: python pipeline/make_matches.py
+
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
@@ -132,7 +138,7 @@ jobs:
           fi
 
       - name: Fail the job if a step failed
-        if: steps.results.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.all_fixtures.outcome == 'failure' || steps.odds.outcome == 'failure' || steps.combos.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.corner_picks.outcome == 'failure' || steps.corner_validate.outcome == 'failure' || steps.picks12.outcome == 'failure' || steps.validate12.outcome == 'failure' || steps.pnl.outcome == 'failure'
+        if: steps.results.outcome == 'failure' || steps.fixtures.outcome == 'failure' || steps.all_fixtures.outcome == 'failure' || steps.odds.outcome == 'failure' || steps.combos.outcome == 'failure' || steps.picks.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.corner_picks.outcome == 'failure' || steps.corner_validate.outcome == 'failure' || steps.picks12.outcome == 'failure' || steps.validate12.outcome == 'failure' || steps.pnl.outcome == 'failure' || steps.matches.outcome == 'failure'
         run: |
           echo "results: ${{ steps.results.outcome }}, fixtures: ${{ steps.fixtures.outcome }}, odds: ${{ steps.odds.outcome }}, combos: ${{ steps.combos.outcome }}, picks: ${{ steps.picks.outcome }}, validate: ${{ steps.validate.outcome }}, corner_picks: ${{ steps.corner_picks.outcome }}, corner_validate: ${{ steps.corner_validate.outcome }}, picks12: ${{ steps.picks12.outcome }}, validate12: ${{ steps.validate12.outcome }}, pnl: ${{ steps.pnl.outcome }}"
           exit 1

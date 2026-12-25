@@ -30,6 +30,7 @@ from pathlib import Path
 
 from corner_model import LEGS, LINES, MODEL_NAME, UNDER_LINE, backtest, load_corner_results, settle
 from live_results import read_live
+from pooled import all_corner_results
 from odds_lookup import (CORNER_LINES, STALE_HOURS, covered, leg_price, load_odds, price_age_hours, price_warnings,
                          round_odds, stale_warnings)
 from pick_model import kickoff_utc
@@ -78,7 +79,7 @@ def game_row(r, res, price=None):
     """One game of a round (picked or not) for the site, with its corner count once played and its price if any."""
     corners = res.get((r["season"], r["home"], r["away"]))
     p = r["p_over25"]
-    return {"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
+    return {"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"], "league": r.get("league") or "E0",
             "p_over25": float(p) if p != "" else None, "picked": r["picked"] == "1", "odds": price,
             "result": "pending" if corners is None else settle(corners, LINES[r["model"]]),
             "corners": corners}
@@ -130,7 +131,7 @@ def evaluate(log, results, now, odds=None):
                 status = "pending"
             price = price_of(r)
             age = price_age_hours(odds, "corners", r["season"], r["home"], r["away"], announced, line)
-            picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
+            picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"], "league": r.get("league") or "E0",
                           "p_over25": float(r["p_over25"]), "odds": price,
                           "age_hours": age if price is not None else None, "result": status, "corners": corners,
                           "provisional": (r["season"], r["home"], r["away"]) in provisional})
@@ -157,7 +158,7 @@ def main():
     now = (datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now
            else datetime.now(timezone.utc))
 
-    log, results = read_log(LOG), load_corner_results()
+    log, results = read_log(LOG), all_corner_results()
     problems = check_log(log)
     if problems:
         for p in problems:
@@ -166,7 +167,7 @@ def main():
 
     weeks = evaluate(log, results, now, load_odds())
     out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "model": MODEL_NAME, "line": UNDER_LINE,
-           "legs": LEGS, "stale_hours": STALE_HOURS, "summary": summarize(weeks), "backtest": backtest(results),
+           "legs": LEGS, "stale_hours": STALE_HOURS, "summary": summarize(weeks), "backtest": backtest(load_corner_results()),
            "weeks": weeks}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
