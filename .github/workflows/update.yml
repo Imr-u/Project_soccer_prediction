@@ -49,15 +49,14 @@ jobs:
           THE_ODDS_API_KEY_2: ${{ secrets.THE_ODDS_API_KEY_2 }}
         run: python pipeline/build_fixtures.py
 
-      # Pre-match odds for the current round from The Odds API (1xbet and Pinnacle). A new game is fetched with
-      # all three markets (about 3 credits). A game with a blank price we use is fetched again for the missing
-      # markets only, at most once every 4 hours and only until kickoff; filled prices are never changed.
-      # Runs BEFORE the picks are announced. OddsPapi is archive-only and is not used here.
+      # Unibet odds for every upcoming game in data/fixtures_all.csv. Only missing prices are requested, at most
+      # once every 4 hours per game. Runs BEFORE the picks are announced.
       - name: Fetch pre-match odds
         id: odds
         continue-on-error: true
         env:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          THE_ODDS_API_KEY_2: ${{ secrets.THE_ODDS_API_KEY_2 }}
         run: python pipeline/fetch_odds.py
 
       # The data behind the Combos tab: every upcoming game with its stored prices. Rebuilt on every run so games

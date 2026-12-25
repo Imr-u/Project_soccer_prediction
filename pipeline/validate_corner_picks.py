@@ -30,7 +30,7 @@ from pathlib import Path
 
 from corner_model import LEGS, LINES, MODEL_NAME, UNDER_LINE, backtest, load_corner_results, settle
 from live_results import read_live
-from odds_lookup import (BETS, STALE_HOURS, covered, leg_price, load_odds, price_age_hours, price_warnings,
+from odds_lookup import (CORNER_LINES, STALE_HOURS, covered, leg_price, load_odds, price_age_hours, price_warnings,
                          round_odds, stale_warnings)
 from pick_model import kickoff_utc
 
@@ -115,8 +115,8 @@ def evaluate(log, results, now, odds=None):
     for (model, bid), rows in batches.items():
         line = LINES[model]
         announced = rows[0]["announced_at"]
-        priced = abs(line - BETS["corners"]["line"]) < 1e-9          # only the 11.0 line has a price source
-        price_of = ((lambda r: leg_price(odds, "corners", r["season"], r["home"], r["away"], announced)[0])
+        priced = line in CORNER_LINES                                # 11.0 and 10.5 have a price source
+        price_of = ((lambda r: leg_price(odds, "corners", r["season"], r["home"], r["away"], announced, line)[0])
                     if priced else (lambda r: None))
         picks = []
         for r in sorted((r for r in rows if r["picked"] == "1"), key=lambda r: int(r["rank"])):
@@ -129,7 +129,7 @@ def evaluate(log, results, now, odds=None):
             else:
                 status = "pending"
             price = price_of(r)
-            age = price_age_hours(odds, "corners", r["season"], r["home"], r["away"], announced)
+            age = price_age_hours(odds, "corners", r["season"], r["home"], r["away"], announced, line)
             picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
                           "p_over25": float(r["p_over25"]), "odds": price,
                           "age_hours": age if price is not None else None, "result": status, "corners": corners,
@@ -137,7 +137,7 @@ def evaluate(log, results, now, odds=None):
         weeks.append({"id": bid, "model": model, "line": line, "announced_at": announced,
                       "status": week_status({p["result"] for p in picks}), "games_total": len(rows), "picks": picks,
                       "stale": any(p["age_hours"] is not None and abs(p["age_hours"]) > STALE_HOURS for p in picks),
-                      "odds": round_odds("corners", [p["odds"] for p in picks], priced and covered(odds, "corners", rows)),
+                      "odds": round_odds("corners", [p["odds"] for p in picks], priced and covered(odds, "corners", rows, line), announced, line),
                       "games": [game_row(r, res, price_of(r)) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks
@@ -186,7 +186,7 @@ def main():
     if bt:
         print(f"Backtest over {bt['weeks']} weeks since {bt['since']}: {bt['model_weeks_won_pct']}% of weeks with no pick over "
               f"(random picks {bt['random_weeks_won_pct']}%); per game {bt['model_leg_hit_pct']}% "
-              f"vs {bt['other_games_hit_pct']}% for the other games; exactly 11 corners in {bt['model_leg_push_pct']}% of picks")
+              f"vs {bt['other_games_hit_pct']}% for the other games")
     return 0
 
 

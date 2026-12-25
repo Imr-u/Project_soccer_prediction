@@ -41,7 +41,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from odds_lookup import BETS
+from odds_lookup import BETS, bet_for
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKFILL = Path("enrichment") / "odds_api" / "backfill"
@@ -81,10 +81,10 @@ def load_prices(odds_dir, book):
 
 
 def price_book(market, week):
-    """Where a round's prices come from: Pinnacle for the 11.0 corners line, otherwise 1xbet."""
-    if market == "corners" and week.get("line") == PROXY_LINE:
-        return PROXY_BOOK
-    return REFERENCE
+    """Where a round's prices come from: its odds_lookup book; old 11.5 corners rounds use the 1xbet backfill."""
+    if market == "corners" and week.get("line") not in (PROXY_LINE, 10.5):
+        return REFERENCE
+    return bet_for(market, week.get("announced_at"), week.get("line"))["book"]
 
 
 def derive_status(results):
@@ -191,7 +191,7 @@ def summarize(legs, weeks):
 
 def build_output(legs, weeks, warnings, now):
     """The docs/pnl.json content. Pinnacle-priced weeks go under "proxy", never into the 1xbet "markets" totals."""
-    is_ref = lambda x: x["book"] == REFERENCE
+    is_ref = lambda x: x["book"] != PROXY_BOOK
     markets = {"goals": summarize([l for l in legs if l["market"] == "goals"],
                                   [w for w in weeks if w["market"] == "goals"]),
                "corners": summarize([l for l in legs if l["market"] == "corners" and is_ref(l)],

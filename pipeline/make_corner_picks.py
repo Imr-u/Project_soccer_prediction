@@ -88,7 +88,7 @@ def announce(now, fixtures_path=FIXTURES, log_path=LOG):
                         "rank": g.get("rank", ""), "picked": g.get("picked", 0)})
 
     print(f"Announced corner round {batch_id} ({MODEL_NAME}): {len(games)} games, {LEGS} picks "
-          f"(under {UNDER_LINE:g} corners: exactly 11 is a refund, 12 or more loses)")
+          f"(under {UNDER_LINE:g} corners)")
     for g in ranked[:LEGS]:
         print(f"  {g['rank']}. {g['home']} v {g['away']} ({g['date']:%d %b} {g['time']}): "
               f"market chance of 3+ goals {100 * g['p']:.1f}%")

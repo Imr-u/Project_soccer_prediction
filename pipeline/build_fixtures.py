@@ -29,7 +29,7 @@ OUT_NAME = "fixtures_all.csv"
 H2H = ("H", "D", "A")
 OU = (">2.5", "<2.5")
 FIELDS = (["Div", "Date", "Time", "HomeTeam", "AwayTeam"] + [b + s for b in ("Avg", "B365") for s in H2H + OU]
-          + ["src_1x2", "src_ou25"])
+          + ["src_1x2", "src_ou25", "event_id", "odds_u45", "odds_o45"])
 BOOK = "unibet"
 
 
@@ -92,7 +92,9 @@ def build_league(lg, key, now, data_dir, previous, get):
         local = kickoff.astimezone(LONDON)
         row = dict.fromkeys(FIELDS, "")
         row.update(Div=lg.div, Date=local.strftime("%d/%m/%Y"), Time=local.strftime("%H:%M"),
-                   HomeTeam=home, AwayTeam=away)
+                   HomeTeam=home, AwayTeam=away, event_id=ev["id"])
+        saved = previous.get((lg.div, home, away), {})
+        row.update(odds_u45=saved.get("odds_u45") or "", odds_o45=saved.get("odds_o45") or "")
         sources = (listed.get((home, away), {}), previous.get((lg.div, home, away), {}))
         for suffixes, src in ((H2H, "src_1x2"), (OU, "src_ou25")):
             fd, old = sources
@@ -124,6 +126,10 @@ def build_league(lg, key, now, data_dir, previous, get):
                                     markets="alternate_totals", bookmakers=BOOK, oddsFormat="decimal")
                 remaining = int(float(headers.get("x-requests-remaining") or remaining - 1))
                 fill(row, *unibet_prices(data))
+                for o in (o for bk in data.get("bookmakers", []) if bk.get("key") == BOOK
+                          for m in bk.get("markets", []) for o in m.get("outcomes", [])):
+                    if o.get("point") == 4.5 and o["name"] in ("Under", "Over"):
+                        row["odds_u45" if o["name"] == "Under" else "odds_o45"] = o["price"]   # already paid for
     return [r for _, r in games], remaining
 
 

@@ -134,7 +134,7 @@ def evaluate(log, results, now, odds=None):
                       "short": rows[0]["short"] == "1", "status": outcome if played else "skipped",
                       "outcome": outcome, "games_total": len(rows), "picks": picks,
                       "stale": any(p["age_hours"] is not None and abs(p["age_hours"]) > STALE_HOURS for p in picks),
-                      "odds": round_odds("twelve", [p["odds"] for p in picks], covered(odds, "twelve", rows)),
+                      "odds": round_odds("twelve", [p["odds"] for p in picks], covered(odds, "twelve", rows), announced),
                       "games": games})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks

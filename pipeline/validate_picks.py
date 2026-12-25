@@ -118,7 +118,7 @@ def evaluate(log, results, now, odds=None):
         weeks.append({"id": bid, "model": model, "announced_at": announced,
                       "status": status, "games_total": len(rows), "picks": picks,
                       "stale": any(p["age_hours"] is not None and abs(p["age_hours"]) > STALE_HOURS for p in picks),
-                      "odds": round_odds("goals", [p["odds"] for p in picks], covered(odds, "goals", rows)),
+                      "odds": round_odds("goals", [p["odds"] for p in picks], covered(odds, "goals", rows), announced),
                       "games": [game_row(r, res, price_of(r)) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks
