@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safe Picks · weekly Premier League picks</title>
-<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<title>Safe Five · weekly Premier League picks</title>
+<link rel="icon" type="image/png" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -16,11 +16,11 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 "Plus Jak
 a{color:inherit;text-decoration:none}
 .side{position:fixed;inset:0 auto 0 0;width:210px;background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:6px;z-index:5}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;letter-spacing:-.02em;padding:0 10px 18px}.logo b{color:var(--g)}
-.logo img{width:48px;height:48px;flex:none;display:block;object-fit:contain;border-radius:8px}
-.mlogo{display:none;flex:none}.mlogo img{width:38px;height:38px;display:block;object-fit:contain;border-radius:8px}
+.logo img{width:36px;height:36px;flex:none;display:block;object-fit:contain;border-radius:8px}
+.mlogo{display:none;flex:none}.mlogo img{width:32px;height:32px;display:block;object-fit:contain;border-radius:8px}
 .nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:var(--mut);font-weight:600;transition:background .2s,color .2s}
 .nav a:hover{color:var(--text);background:var(--chip)}.nav a.on{color:var(--g);background:var(--chip);box-shadow:inset 3px 0 var(--g)}
-.wrap{margin-left:210px;padding:0 28px 40px;max-width:1800px}
+.wrap{margin-left:210px;padding:0 28px 40px;max-width:1280px}
 .top{display:flex;gap:12px;align-items:center;padding:18px 0}
 .top input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:11px 18px;font:inherit}
 .top button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 14px;cursor:pointer;font:inherit}
@@ -31,58 +31,43 @@ a{color:inherit;text-decoration:none}
 .hero.has-img{background:linear-gradient(90deg,rgba(6,12,24,.94) 32%,rgba(6,12,24,.45) 75%,rgba(6,12,24,.15)),url(img/hero.png) center/cover}
 .hero.has-img .ball,.hero.has-img:after{display:none}.hero.has-img h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}.hero.has-img h1 em{color:var(--g)}.hero.has-img p{color:#dbe4f5}
 .btn{display:inline-block;background:var(--g);color:#04281b;font-weight:800;padding:11px 22px;border-radius:999px;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
-button.btn{border:0;cursor:pointer;font:inherit;font-weight:800}
 .ball{position:absolute;right:28px;bottom:-20px;width:150px;opacity:.95}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .card h2{margin:0 0 12px;font-size:1.05rem;font-weight:800}
 .fx{padding:14px 0;border-top:1px solid var(--line);transition:background .2s}.fx:first-of-type{border-top:0}
-.fx .when{font-size:.8rem;color:var(--mut);margin-bottom:10px}
+.fx .when{font-size:.8rem;color:var(--mut);margin-bottom:8px}
 .teams{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;font-weight:600}
 .teams .t{display:flex;align-items:center;gap:12px;min-width:0}.teams .t:last-child{justify-content:flex-end;text-align:right}
-.badge{--b:52px;--z:2.1;flex:none;width:var(--b);height:var(--b);border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff;background:hsl(var(--h) 55% 38%)}
+.badge{--b:44px;--z:2.5;flex:none;width:var(--b);height:var(--b);border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff;background:hsl(var(--h) 55% 38%)}
 .badge.logo{background:transparent;border-radius:0;display:block}.badge img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(var(--z,1))}
 .vs{font-size:.75rem;color:var(--mut)}
 .pct{display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:10px}
 .pct b{font-size:1.5rem;font-weight:800;color:var(--g);letter-spacing:-.02em}.pct span{font-size:.82rem;color:var(--mut)}
-.odds{text-align:center;margin-top:4px;font-size:.85rem;color:var(--mut)}.odds b{color:var(--text);font-weight:800}
 .pill{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--g);color:#04281b}
-.pill.skip{background:var(--red);color:#fff}.pill.none{background:var(--chip);color:var(--mut);border:1px solid var(--line)}
-.res{font-weight:800}.res.under{color:var(--g)}.res.over{color:var(--red)}.res.push{color:var(--mut)}
+.res{font-weight:800}.res.under{color:var(--g)}.res.over{color:var(--red)}
 .fx.dim .pct b{color:var(--mut)}
-.muted{opacity:.55}
-.pl .big{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}.pl .big.pos{color:var(--g)}.pl .big.neg{color:var(--red)}.pl p{margin:4px 0}
 .ring{display:flex;gap:16px;align-items:center}.ring svg{width:110px;flex:none}
 .ring .n{font-size:1.9rem;font-weight:800;line-height:1}.ring p{margin:2px 0;color:var(--mut);font-size:.9rem}
 .strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chip{padding:5px 9px;border-radius:8px;font-size:.78rem;font-weight:600;background:var(--mut);color:#fff}
-.chip.won{background:var(--gd);color:#fff}.chip.lost{background:var(--red)}.chip.practice,.chip.skipped{background:transparent;color:var(--mut);border:1.5px dashed var(--mut)}
+.chip.won{background:var(--gd);color:#fff}.chip.lost{background:var(--red)}.chip.practice{background:transparent;color:var(--mut);border:1.5px dashed var(--mut)}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;display:flex;justify-content:space-between;font-weight:600}
-.row{display:flex;justify-content:space-between;gap:12px;padding-top:6px;color:var(--mut);font-size:.9rem}
-.sub{font-size:.72rem;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px}.sub.second{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
-.note{color:var(--mut);font-size:.9rem}.note b{color:var(--text)}.step{display:flex;gap:10px;margin:8px 0;color:var(--mut)}.step b{color:var(--g)}
-/* combos */
-.cb-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0 4px}
-.cb-row label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--mut);flex:0 1 150px}
-.cb-row input{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font:inherit;width:100%}
-.cbc{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
-.cbc h3{margin:0 0 6px;font-size:1rem;font-weight:800}.cbc .row{border-top:1px solid var(--line);margin-top:8px}.cbc .row:first-of-type{border-top:0}
-.cbc .row>div:last-child{text-align:right;flex:none}.cbc p{margin:6px 0}
-.warn{color:var(--red);font-weight:600;font-size:.8rem}
+.row{display:flex;justify-content:space-between;padding-top:6px;color:var(--mut);font-size:.9rem}
+.note{color:var(--mut);font-size:.9rem}.step{display:flex;gap:10px;margin:8px 0;color:var(--mut)}.step b{color:var(--g)}
 footer{color:var(--mut);font-size:.8rem;margin-top:24px}
 [hidden]{display:none!important}
 /* shorter laptop screens (e.g. 14") */
 @media(min-width:900px) and (max-height:820px){
   .top{padding:12px 0}.hero{padding:24px 28px;margin-bottom:14px}.hero p{margin-bottom:14px}
-  .fx{padding:10px 0}.pct{margin-top:6px}.badge{--b:48px}
+  .fx{padding:10px 0}.pct{margin-top:6px}.badge{--b:40px}
 }
 @media(max-width:899px){
   .side{inset:auto 0 0 0;width:auto;flex-direction:row;justify-content:space-around;padding:6px;border-right:0;border-top:1px solid var(--line)}
-  .logo{display:none}.mlogo{display:block}.nav{display:flex;width:100%;justify-content:space-around}.nav a{flex-direction:column;gap:2px;font-size:.72rem;padding:8px 10px;box-shadow:none!important}
+  .logo{display:none}.mlogo{display:block}.nav{display:flex;width:100%;justify-content:space-around}.nav a{flex-direction:column;gap:2px;font-size:.75rem;padding:8px 18px;box-shadow:none!important}
   .wrap{margin-left:0;padding:0 14px 90px}.grid{grid-template-columns:minmax(0,1fr)}.ball{width:100px;right:10px}
-  .badge{--b:40px}.teams{gap:8px}.teams .t{gap:8px}
-  .cb-row label{flex:1 1 120px}.cb-row .btn{width:100%;text-align:center}
+  .badge{--b:36px}.teams{gap:8px}.teams .t{gap:8px}
   /* phone hero: full-bleed photo with a dark overlay for contrast */
   .hero{padding:26px 18px;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end}
   .hero.has-img{background:linear-gradient(180deg,rgba(6,12,24,.10) 0%,rgba(6,12,24,.55) 42%,rgba(6,12,24,.96) 100%),url(img/hero.png) 72% center/cover}
@@ -95,11 +80,11 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
 </head>
 <body>
 <aside class="side">
-  <a class="logo" href="#home"><img src="img/logo.svg" alt=""><span>Safe<b>Picks</b></span></a>
-  <nav class="nav"><a href="#home" data-p="home">Home</a><a href="#picks" data-p="picks">Goals</a><a href="#corners" data-p="corners">Corners</a><a href="#twelve" data-p="twelve">12</a><a href="#combos" data-p="combos">Combos</a></nav>
+  <a class="logo" href="#home"><img src="img/logo.png" alt=""><span>Safe<b>Five</b></span></a>
+  <nav class="nav"><a href="#home" data-p="home">Home</a><a href="#picks" data-p="picks">Picks</a><a href="#corners" data-p="corners">Corners</a></nav>
 </aside>
 <div class="wrap">
-  <div class="top"><a class="mlogo" href="#home" aria-label="Safe Picks home"><img src="img/logo.svg" alt="Safe Picks"></a><input id="q" type="search" placeholder="Search for a team…" aria-label="Search for a team"><button id="theme" aria-label="Switch light or dark">◐</button></div>
+  <div class="top"><a class="mlogo" href="#home" aria-label="Safe Five home"><img src="img/logo.png" alt="Safe Five"></a><input id="q" type="search" placeholder="Search for a team…" aria-label="Search for a team"><button id="theme" aria-label="Switch light or dark">◐</button></div>
 
   <section id="home">
     <div class="hero">
@@ -110,7 +95,7 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
     </div>
     <div class="grid">
       <div class="card"><h2 id="up-title">This week's matches</h2><div id="upcoming"><p class="note">Loading…</p></div></div>
-      <div><div class="card"><h2>Model record</h2><div class="sub">Goals</div><div id="record"></div><p class="note" id="pl-home-g"></p><div class="sub second">Corners</div><div id="record-c"><p class="note">Loading…</p></div><p class="note" id="pl-home-c"></p><p class="note" id="pl-home-cp"></p></div>
+      <div><div class="card"><h2>Model record</h2><div id="record"></div></div>
       <div class="card"><h2>How it works</h2>
         <div class="step"><b>1</b><span>The model rates each team's goals scored and conceded.</span></div>
         <div class="step"><b>2</b><span>It ranks every game by chance of finishing under 4.5 goals.</span></div>
@@ -119,36 +104,14 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
   </section>
 
   <section id="picks" hidden>
-    <div class="card" id="pnl-g" hidden></div>
     <div class="card"><h2>Week by week</h2><div id="strip" class="strip"></div><div id="rounds" style="margin-top:12px"></div><p class="note" id="bt"></p></div>
   </section>
   <section id="corners" hidden>
     <div class="card"><h2 id="c-title">This week's corner picks</h2>
-      <p class="note">Three games, each picked for under 11 corners. In the newer rounds the line is 11.0: 10 or fewer wins, exactly 11 refunds that pick, and 12 or more loses. Earlier rounds used 11.5, where 11 or fewer won. The week is lost as soon as one pick goes over. The safest picks are the games where the betting market expects the fewest goals.</p>
+      <p class="note">Three games, each picked for under 11.5 corners. The week is won only if all three finish under 11.5. The safest picks are the games where the betting market expects the fewest goals.</p>
       <div id="c-now" style="margin-top:8px"><p class="note">Loading…</p></div></div>
     <div class="card"><h2>Corners record</h2><div id="c-record"></div></div>
-    <div class="card" id="pnl-c" hidden></div>
-    <div class="card" id="pnl-cp" hidden></div>
     <div class="card"><h2>Week by week</h2><div id="c-strip" class="strip"></div><div id="c-rounds" style="margin-top:12px"></div><p class="note" id="c-bt"></p></div>
-  </section>
-  <section id="twelve" hidden>
-    <div class="card"><h2 id="t-title">This week’s 12 picks</h2>
-      <p class="note"><b>Market ranking from bookmaker odds. No edge is claimed.</b></p>
-      <p class="note" id="t-rule"></p>
-      <div id="t-now" style="margin-top:8px"><p class="note">Loading…</p></div></div>
-    <div class="card" id="pnl-t" hidden></div>
-    <div class="card"><h2>12 record</h2><div id="t-record"></div></div>
-    <div class="card"><h2>Week by week</h2><div id="t-strip" class="strip"></div><div id="t-rounds" style="margin-top:12px"></div></div>
-  </section>
-  <section id="combos" hidden>
-    <div class="card"><h2>Combos</h2>
-      <p class="note">Set a target for the total odds and press the button. It looks for combinations with one bet per game (under 4.5 goals, “12” or under 11.0 corners), up to 6 bets, and shows the five closest to your target. Prices are stored snapshots, not live odds.</p>
-      <div class="cb-row">
-        <label>Target odds<input id="cb-t" type="number" step="0.1" min="1.1" value="5.0" inputmode="decimal"></label>
-        <label>Tolerance %<input id="cb-tol" type="number" step="1" min="0" max="100" value="10" inputmode="decimal"></label>
-        <button class="btn" id="cb-go" type="button">Find combos</button>
-      </div>
-      <div id="cb-out"></div></div>
   </section>
   <footer>A learning project, not betting advice. Picks are announced before kickoff and never changed.</footer>
 </div>
@@ -156,46 +119,27 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const day=(i,o)=>new Date(i+"T12:00:00Z").toLocaleDateString("en-GB",{timeZone:"UTC",...o}),pc=p=>Math.round(p*100);
 const LABEL={won:"Won, +1",lost:"Lost",pending:"In progress",void:"Void"},counted=w=>w.counted!==false,fs=s=>s.replace("-","–");
-const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 let DATA=null;
 const LOGO={"Man United":"Manchester_United","Man City":"Manchester_City","Nott'm Forest":"Nottingham_Forest","Newcastle":"Newcastle_United","Liverpool":"Liverpool_FC","Wolves":"Wolverhampton_Wanderers","Leeds":"Leeds_United","Norwich":"Norwich_City","Hull":"Hull_City","Coventry":"Coventry_City","West Brom":"West_Bromwich_Albion","Luton":"Luton_Town"};
 
 function badge(n){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;const w=n.split(" ");
   const b=el("span","badge",(w.length>1?w.map(x=>x[0]).join(""):n.slice(0,3)).toUpperCase().slice(0,3));b.style.setProperty("--h",h);const im=new Image();im.alt="";im.onload=()=>{b.classList.add("logo");b.replaceChildren(im)};im.src="img/teams/"+encodeURIComponent((LOGO[n]||n.replace(/ /g,"_"))+".svg");return b}
 function team(n,right){const t=el("div","t");right?t.append(el("span",null,n),badge(n)):t.append(badge(n),el("span",null,n));return t}
-
-/* the price under a game's percentage; ob is the round's odds block (label, book), showBook names the bookmaker */
-function oddsLine(price,ob,fallback,showBook){
-  if(price==null)return null;
-  const o=el("div","odds");o.append((ob?ob.label:fallback)+" @ ",el("b",null,price.toFixed(2)));
-  if(showBook&&ob)o.append(" ("+cap(ob.book)+")");
-  return o}
-/* the combined odds of a round's picks; nothing at all for rounds without stored prices */
-function combo(w){
-  const o=w.odds;if(!o)return null;
-  const p=el("p","note");
-  if(o.combined!=null)p.append("Combined odds ",el("b",null,o.combined.toFixed(2))," · "+w.picks.length+" picks, "+o.label+" each, "+cap(o.book)+" prices");
-  else p.textContent="Combined odds unavailable: "+o.reason;
-  return p}
-
-function fixture(g,ob){
+function fixture(g){
   const f=el("div","fx"+(g.picked?"":" dim"));f.dataset.t=(g.home+" "+g.away).toLowerCase();
   const wh=el("div","when",day(g.date,{weekday:"short",day:"numeric",month:"short"})+" · "+g.time);
   if(g.picked)wh.append(" ",el("span","pill","PICK"));
   const t=el("div","teams");t.append(team(g.home),el("span","vs","vs"),team(g.away,true));
   const p=el("div","pct");p.append(el("b",null,pc(g.p_under)+"%"),el("span",null,"chance of under 4.5 goals"));
   if(g.result==="under"||g.result==="over")p.append(el("span","res "+g.result,(g.result==="under"?"✓ ":"✗ ")+fs(g.score)));
-  f.append(wh,t,p);
-  const od=oddsLine(g.odds,ob,"Under 4.5",false);if(od)f.append(od);
-  return f}
+  f.append(wh,t,p);return f}
 
 function renderHome(d){
   const w=d.weeks[0],box=$("#upcoming");box.replaceChildren();
   if(!w){box.append(el("p","note","The first picks appear after the next Tuesday or Friday update."));return}
   $("#up-title").textContent=w.status==="pending"?"This week's matches":"Latest round";
-  const cb=combo(w);if(cb)box.append(cb);
   const games=(w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  games.forEach(g=>box.append(fixture(g,w.odds)));
+  games.forEach(g=>box.append(fixture(g)));
   if(!counted(w))box.append(el("p","note","Practice round: only these games were left when the picks went out, so it isn't counted."));
 }
 
@@ -215,16 +159,14 @@ function renderPicks(d){
     const c=el("span","chip "+(counted(w)?w.status:"practice"),w.status==="won"&&counted(w)?l+" +1":l);c.title=LABEL[w.status];strip.append(c)});
   d.weeks.forEach(w=>{const dt=el("details"),sm=el("summary");
     sm.append(el("span",null,"Round of "+day(w.picks[0].date,{day:"numeric",month:"long"})),el("span",null,LABEL[w.status]+(counted(w)?"":" (practice)")));dt.append(sm);
-    const cb=combo(w);if(cb)dt.append(cb);
     w.picks.forEach(p=>{const r=el("div","row");r.append(el("span",null,p.home+" v "+p.away),
       p.result==="under"||p.result==="over"?el("span","res "+p.result,(p.result==="under"?"✓ ":"✗ ")+fs(p.score)):el("span",null,p.result==="void"?"postponed":pc(p.p_under)+"% under"));dt.append(r)});
     rounds.append(dt)});
   const bt=d.backtest;if(bt)$("#bt").textContent=`Replaying the method over ${bt.weeks} past weeks since ${bt.since}: the five safest games all stayed under 4.5 in ${bt.model_weeks_won_pct}% of weeks; five random games would manage ${bt.random_weeks_won_pct}%. The settings were tuned on these same seasons, which flatters it a little. It is only slightly ahead of chance.`;
 }
 
-const PAGES=["home","picks","corners","twelve","combos"];
-function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:"home";
-  PAGES.forEach(id=>{$("#"+id).hidden=id!==p});
+function route(){const h=location.hash.slice(1),p=["picks","corners"].includes(h)?h:"home";
+  $("#home").hidden=p!=="home";$("#picks").hidden=p!=="picks";$("#corners").hidden=p!=="corners";
   document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 
@@ -239,20 +181,16 @@ $("#theme").addEventListener("click",()=>{const n=root.dataset.theme==="dark"?"l
   if(!DATA.weeks.length)throw 0;renderHome(DATA);renderRecord(DATA);renderPicks(DATA)}
  catch(e){$("#upcoming").replaceChildren(el("p","note","No picks yet, or the data couldn't load. Check back after the next update."))}})();
 
-const CRES=["under","over","push"];
-const cres=(r,c)=>el("span","res "+r,(r==="under"?"✓ ":r==="push"?"= ":"✗ ")+c+" corners"+(r==="push"?" (refund)":""));
-function cfix(g,ob){
+function cfix(g){
   const f=el("div","fx"+(g.picked?"":" dim"));f.dataset.t=(g.home+" "+g.away).toLowerCase();
   const wh=el("div","when",day(g.date,{weekday:"short",day:"numeric",month:"short"})+" · "+g.time);
   if(g.picked)wh.append(" ",el("span","pill","PICK"));
   const t=el("div","teams");t.append(team(g.home),el("span","vs","vs"),team(g.away,true));
   const p=el("div","pct");
   if(g.p_over25!=null)p.append(el("b",null,pc(g.p_over25)+"%"),el("span",null,"market chance of 3+ goals"));
-  if(CRES.includes(g.result))p.append(cres(g.result,g.corners));
-  f.append(wh,t,p);
-  const od=oddsLine(g.odds,ob,"Under 11.0",true);if(od)f.append(od);
-  return f}
-const cmark=p=>CRES.includes(p.result)?cres(p.result,p.corners):el("span",null,p.result==="void"?"postponed":"pending");
+  if(g.result==="under"||g.result==="over")p.append(el("span","res "+g.result,(g.result==="under"?"✓ ":"✗ ")+g.corners+" corners"));
+  f.append(wh,t,p);return f}
+const cmark=p=>p.result==="under"||p.result==="over"?el("span","res "+p.result,(p.result==="under"?"✓ ":"✗ ")+p.corners+" corners"):el("span",null,p.result==="void"?"postponed":"pending");
 
 function renderCorners(d){
   const now=$("#c-now"),rec=$("#c-record"),strip=$("#c-strip"),rounds=$("#c-rounds");
@@ -260,185 +198,21 @@ function renderCorners(d){
   if(!d.weeks.length){now.append(el("p","note","The first corner picks appear after the next Tuesday or Friday update."));return}
   const w=d.weeks[0];
   $("#c-title").textContent=w.status==="pending"?"This week's corner picks":"Latest corner picks";
-  const st=el("span","chip "+w.status,LABEL[w.status]+(w.line!=null?" · under "+w.line.toFixed(1):""));st.style.display="inline-block";st.style.margin="4px 0 10px";now.append(st);
-  const cb=combo(w);if(cb)now.append(cb);
-  (w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(g=>now.append(cfix(g,w.odds)));
+  const st=el("span","chip "+w.status,LABEL[w.status]);st.style.display="inline-block";st.style.margin="4px 0 10px";now.append(st);
+  (w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(g=>now.append(cfix(g)));
 
   const won=d.summary.weeks_won,lost=d.summary.weeks_lost,wait=d.summary.weeks_pending;
   const n=el("div","note",`${won} won, ${lost} lost, ${wait} in progress`);n.style.fontSize="1.1rem";n.style.fontWeight="800";rec.append(n);
-  if(won+lost)rec.append(el("p","note",`${pc(won/(won+lost))}% of finished weeks won. A week is lost as soon as one pick goes over its line.`));
+  if(won+lost)rec.append(el("p","note",`${pc(won/(won+lost))}% of finished weeks won. A week is won only if all ${d.legs} picks finish under ${d.line} corners.`));
   d.weeks.slice().reverse().forEach(x=>{const c=el("span","chip "+x.status,day(x.picks[0].date,{day:"numeric",month:"short"})+(x.status==="won"?" +1":""));c.title=LABEL[x.status];strip.append(c)});
   d.weeks.forEach(x=>{const dt=el("details"),sm=el("summary");
-    sm.append(el("span",null,"Round of "+day(x.picks[0].date,{day:"numeric",month:"long"})+(x.line!=null?" · under "+x.line.toFixed(1):"")),el("span",null,LABEL[x.status]));dt.append(sm);
-    const xb=combo(x);if(xb)dt.append(xb);
+    sm.append(el("span",null,"Round of "+day(x.picks[0].date,{day:"numeric",month:"long"})),el("span",null,LABEL[x.status]));dt.append(sm);
     x.picks.forEach(p=>{const r=el("div","row");r.append(el("span",null,p.home+" v "+p.away),cmark(p));dt.append(r)});rounds.append(dt)});
   const bt=d.backtest;
-  if(bt)$("#c-bt").textContent=`Replaying this rule over ${bt.weeks} past weeks since ${bt.since}: no pick went over 11 corners in ${bt.model_weeks_won_pct}% of weeks; ${d.legs} random games would manage ${bt.random_weeks_won_pct}%. Per game, the picks stayed at 11 or fewer ${bt.model_leg_hit_pct}% of the time against ${bt.other_games_hit_pct}% for the other games.`+(bt.model_leg_push_pct!=null?` Exactly 11 corners, a refund on the 11.0 line, happened in ${bt.model_leg_push_pct}% of picks.`:"")+` The rule was found on this same data, so this flatters it a little.`;
+  if(bt)$("#c-bt").textContent=`Replaying this rule over ${bt.weeks} past weeks since ${bt.since}: all ${d.legs} picks finished under ${d.line} corners in ${bt.model_weeks_won_pct}% of weeks; ${d.legs} random games would manage ${bt.random_weeks_won_pct}%. Per game, the picks hit ${bt.model_leg_hit_pct}% against ${bt.other_games_hit_pct}% for the other games. The rule was found on this same data, so this flatters it a little.`;
 }
-function renderCornerRecord(d){
-  const box=$("#record-c"),won=d.summary.weeks_won,lost=d.summary.weeks_lost,wait=d.summary.weeks_pending,fin=won+lost,r=fin?won/fin:0,C=2*Math.PI*40;box.replaceChildren();
-  const wrap=el("div","ring");
-  wrap.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*r} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="currentColor" font-size="20" font-weight="800">${fin?pc(r)+"%":"–"}</text></svg>`;
-  const info=el("div");info.append(el("div","n",`${won} won`),el("p",null,`${lost} lost · ${wait} in progress`),el("p",null,"Weeks where no pick went over its corners line"));
-  wrap.append(info);box.append(wrap);
-}
-(async()=>{try{const r=await fetch("corners.json",{cache:"no-store"});if(!r.ok)throw 0;const cd=await r.json();renderCorners(cd);renderCornerRecord(cd)}
- catch(e){$("#c-now").replaceChildren(el("p","note","No corner picks yet, or the data couldn't load. Check back after the next update."));$("#record-c").replaceChildren(el("p","note","No corner record yet."))}})();
-
-/* ---- the "12" market (picks12.json): a market ranking, not a model ---- */
-const TLABEL={won:"Won, +1",lost:"Lost",pending:"In progress",void:"Void",skipped:"Skipped"};
-const TRES={win:"under",loss:"over"};
-function verdictPill(w){
-  if(w.verdict==="PLAY")return el("span","pill","PLAY");
-  if(w.verdict==="SKIP")return el("span","pill skip","SKIP");
-  const p=el("span","pill none","no verdict yet");p.title="Fewer than 20 earlier rounds";return p}
-function tcombo(w){return combo(w)||el("p","note","Combined odds: no price stored.")}
-function tfix(p,w,d){
-  const f=el("div","fx"+(p.picked?"":" dim"));f.dataset.t=(p.home+" "+p.away).toLowerCase();
-  const wh=el("div","when",day(p.date,{weekday:"short",day:"numeric",month:"short"})+" · "+p.time);
-  if(p.picked)wh.append(" ",el("span","pill","PICK"));
-  const t=el("div","teams");t.append(team(p.home),el("span","vs","vs"),team(p.away,true));
-  const c=el("div","pct");c.append(el("b",null,pc(p.p_no_draw)+"%"),el("span",null,"market chance of no draw"));
-  if(p.picked){
-    if(TRES[p.result])c.append(el("span","res "+TRES[p.result],(p.result==="win"?"✓ ":"✗ ")+(p.score?fs(p.score):"")));
-    else if(p.result==="void")c.append(el("span",null,"postponed"))}
-  f.append(wh,t,c);
-  const od=oddsLine(p.odds,w.odds,"12",false);f.append(od||el("div","odds","no price"));
-  if(p.odds!=null&&p.age_hours!=null&&p.age_hours>d.stale_hours)f.append(el("div","odds","price fetched "+Math.round(p.age_hours)+"h before the announcement"));
-  return f}
-function tround(w,d){
-  const b=el("div",w.status==="skipped"?"muted":"");
-  const h=el("div","when");
-  h.append(verdictPill(w)," Round win chance "+pc(w.p_week)+"%"+(w.cutoff!=null?" · cutoff "+pc(w.cutoff)+"%":" · no cutoff yet"));
-  b.append(h);
-  if(w.verdict==="NONE")b.append(el("p","note","No verdict yet: fewer than 20 earlier rounds."));
-  if(w.short)b.append(el("p","note","Short round: only "+w.games_total+" games, fewer than 10."));
-  b.append(tcombo(w));
-  const games=(w.games||w.picks.map(p=>({...p,picked:true}))).map(g=>g.picked?{...g,...(w.picks.find(p=>p.home===g.home&&p.away===g.away&&p.date===g.date)||{}),picked:true}:g)
-    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  games.forEach(g=>b.append(tfix(g,w,d)));
-  if(w.status==="skipped")b.append(el("p","note","Not played, so it costs nothing. It would have been: "+w.outcome+"."));
-  return b}
-function tdetail(w){
-  const b=el("div",w.status==="skipped"?"muted":"");
-  const h=el("p","note");h.append(verdictPill(w)," Round win chance "+pc(w.p_week)+"%");b.append(h,tcombo(w));
-  w.picks.forEach(p=>{const r=el("div","row"),rt=el("span");
-    rt.append(TRES[p.result]?el("span","res "+TRES[p.result],(p.result==="win"?"✓ ":"✗ ")+(p.score?fs(p.score):"")):el("span",null,p.result==="void"?"postponed":"pending"),p.odds!=null?" · @ "+p.odds.toFixed(2):" · no price");
-    r.append(el("span",null,p.home+" v "+p.away),rt);b.append(r)});
-  if(w.status==="skipped")b.append(el("p","note","Not played, so it costs nothing. It would have been: "+w.outcome+"."));
-  return b}
-function renderTwelve(d){
-  const now=$("#t-now"),rec=$("#t-record"),strip=$("#t-strip"),rounds=$("#t-rounds");
-  [now,rec,strip,rounds].forEach(b=>b.replaceChildren());
-  $("#t-rule").textContent="“12” wins when either team wins, so a draw loses. A round is won only if all "+d.legs+" picks avoid a draw. Rule: "+d.rule+".";
-  if(!d.weeks.length){now.append(el("p","note","The first 12 picks appear after the next update."));return}
-  const w=d.weeks[0];
-  $("#t-title").textContent=w.status==="pending"?"This week’s 12 picks":"Latest 12 round";
-  const st=el("span","chip "+w.status,TLABEL[w.status]);st.style.display="inline-block";st.style.margin="4px 0 10px";now.append(st,tround(w,d));
-  const s=d.summary,n=el("div","note",`${s.weeks_won} won, ${s.weeks_lost} lost, ${s.weeks_pending} in progress, ${s.weeks_skipped} skipped`);n.style.fontSize="1.1rem";n.style.fontWeight="800";rec.append(n);
-  if(s.win_rate!=null)rec.append(el("p","note",`${pc(s.win_rate)}% of the rounds played and finished were won.`));
-  if(s.skipped_win_rate!=null)rec.append(el("p","note",`The skipped rounds would have won ${pc(s.skipped_win_rate)}%.`));
-  d.weeks.slice().reverse().forEach(x=>{const l=day(x.id,{day:"numeric",month:"short"});const c=el("span","chip "+x.status,x.status==="won"?l+" +1":l);c.title=TLABEL[x.status];strip.append(c)});
-  d.weeks.forEach(x=>{const dt=el("details"),sm=el("summary");
-    sm.append(el("span",null,"Round of "+day(x.id,{day:"numeric",month:"long"})),el("span",null,TLABEL[x.status]+(x.status==="skipped"?" (would have been "+x.outcome+")":"")));dt.append(sm);
-    dt.append(tdetail(x));rounds.append(dt)});
-}
-(async()=>{try{const r=await fetch("picks12.json",{cache:"no-store"});if(!r.ok)throw 0;renderTwelve(await r.json())}
- catch(e){$("#t-now").replaceChildren(el("p","note","No 12 picks yet, or the data couldn’t load. Check back after the next update."));$("#t-record").replaceChildren(el("p","note","No 12 record yet."))}})();
-
-/* ---- combos (combos.json): runs only when the button is pressed ---- */
-let CB=null;
-async function loadCombos(){if(CB)return CB;const r=await fetch("combos.json",{cache:"no-store"});if(!r.ok)throw 0;CB=await r.json();return CB}
-const LEGS=[["u45","Under 4.5 goals","1xbet","p_u45","Under 4.5"],["o12","“12” (no draw)","1xbet","p_o12","“12”"],["corners","Under 11.0 corners","Pinnacle","p_corners","corners"]];
-function findCombos(games,target,tol){
-  const lo=target*(1-tol)-1e-9,hi=target*(1+tol)+1e-9;
-  const opts=games.map(g=>LEGS.filter(l=>g[l[0]]!=null&&g[l[0]]>1.0).map(l=>({g,k:l[0],lab:l[1],book:l[2],short:l[4],price:g[l[0]],p:g[l[3]]})));
-  const res=[],cur=[];
-  (function go(i,tot){
-    if(tot>hi)return;
-    if(cur.length&&tot>=lo)res.push(cur.slice());
-    if(cur.length===6)return;
-    for(let j=i;j<opts.length;j++)for(const o of opts[j]){cur.push(o);go(j+1,tot*o.price);cur.pop()}
-  })(0,1);
-  const sc=res.map(c=>({c,
-    total:c.reduce((a,o)=>a*o.price,1),
-    refund:c.reduce((a,o)=>a*(o.k==="corners"?1:o.price),1),
-    ph:c.reduce((a,o)=>a*(o.p!=null?o.p:1/o.price),1),
-    cor:c.some(o=>o.k==="corners")?1:0}));
-  sc.forEach(x=>x.dist=Math.round(Math.abs(x.total-target)/target*1000)/1000);
-  sc.sort((a,b)=>a.dist-b.dist||a.cor-b.cor||b.ph-a.ph||a.c.length-b.c.length);
-  return sc}
-const kd=iso=>new Date(iso).toLocaleString("en-GB",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" UTC";
-function renderCombos(d,target,tol){
-  const out=$("#cb-out");out.replaceChildren();
-  const all=findCombos(d.games,target,tol),top=all.slice(0,5);
-  const gen=new Date(d.generated).toLocaleString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" UTC";
-  out.append(el("p","note","Prices generated "+gen+". Range searched: "+(target*(1-tol)).toFixed(2)+" to "+(target*(1+tol)).toFixed(2)+"."));
-  if(!top.length){out.append(el("p","note","No combination fits that target. Try a wider tolerance or a different target."));return}
-  out.append(el("p","note","Top "+top.length+" of "+all.length+" combinations that fit."));
-  top.forEach((x,i)=>{
-    const card=el("div","cbc");
-    card.append(el("h3",null,"#"+(i+1)+" · total odds "+x.total.toFixed(2)+" · "+x.c.length+" leg"+(x.c.length>1?"s":"")));
-    x.c.forEach(o=>{
-      const r=el("div","row"),l=el("div"),rt=el("div");
-      l.append(el("div",null,o.g.home+" v "+o.g.away),el("div",null,kd(o.g.kickoff)));
-      if(o.g.stale)l.append(el("div","warn","⚠ price older than "+d.stale_hours+"h"));
-      rt.append(el("div",null,o.lab),el("div",null,"@ "+o.price.toFixed(2)+" ("+o.book+")"));
-      r.append(l,rt);card.append(r)});
-    if(x.cor){
-      const e=el("p","note");e.append(el("b",null,"ESTIMATE:")," corners price is Pinnacle’s; 1xbet has no corners market.");card.append(e);
-      card.append(el("p","note","Total odds "+x.total.toFixed(2)+" · if corners land on exactly 11 (refund): "+x.refund.toFixed(2)))}
-    if(x.c.every(o=>o.p!=null)){
-      const ch=x.c.reduce((a,o)=>a*o.p,1),ev=ch*x.total-1;
-      card.append(el("p","note","Chance "+(ch*100).toFixed(1)+"% · EV "+sgn(ev)+" per unit"))}
-    else{
-      const miss=[...new Set(x.c.filter(o=>o.p==null).map(o=>o.short))].join(", ");
-      card.append(el("p","note","chance / EV: n/a (no model yet for: "+miss+")"))}
-    out.append(card)})}
-async function runCombos(){
-  const out=$("#cb-out"),target=parseFloat($("#cb-t").value),tp=parseFloat($("#cb-tol").value);
-  if(!isFinite(target)||target<=1){out.replaceChildren(el("p","note","Enter a target above 1.0."));return}
-  const tol=(isFinite(tp)&&tp>=0?tp:10)/100;
-  try{renderCombos(await loadCombos(),target,tol)}
-  catch(e){out.replaceChildren(el("p","note","The combos data couldn’t load. Check back after the next update."))}}
-$("#cb-go").addEventListener("click",runCombos);
-["#cb-t","#cb-tol"].forEach(s=>$(s).addEventListener("keydown",e=>{if(e.key==="Enter")runCombos()}));
-
-/* profit per unit, from pnl.json (a card stays hidden if its data is missing).
-   Goals and the 11.5 corners rounds are priced at 1xbet. Corners on the 11.0 line are priced at Pinnacle
-   (a proxy: 1xbet has no corners market in the live source), so they get their own card and label.
-   The 12 card stays hidden while no leg has a price. */
-const sgn=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2),pct1=v=>(v*100).toFixed(1)+"%";
-function pnlChart(ws){
-  const pts=[];let s=0;ws.forEach(w=>{s+=w.profit;pts.push(s)});
-  const lo=Math.min(0,...pts),hi=Math.max(0,...pts),span=(hi-lo)||1,W=300,H=84,px=10;
-  const x=i=>pts.length===1?W/2:px+i*(W-2*px)/(pts.length-1),y=v=>H-px-(v-lo)/span*(H-2*px);
-  const c=el("div");
-  c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running profit in units, one dot per finished week" style="width:100%;max-width:520px;display:block;margin-top:10px"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--mut)" stroke-width="2" stroke-linejoin="round" points="${pts.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${ws[i].profit>=0?"var(--g)":"var(--red)"}"/>`).join("")}</svg>`;
-  return c}
-function renderPnl(d){
-  const P=d.proxy&&d.proxy.corners;
-  [{s:d.markets&&d.markets.goals,m:"goals",book:"1xbet",box:"pnl-g",home:"pl-home-g",title:"Profit per unit",homeLabel:"Profit"},
-   {s:d.markets&&d.markets.corners,m:"corners",book:"1xbet",box:"pnl-c",home:"pl-home-c",title:P?"Profit per unit, earlier rounds (under 11.5)":"Profit per unit",homeLabel:P?"Profit, under 11.5":"Profit"},
-   {s:P,m:"corners",book:"pinnacle",box:"pnl-cp",home:"pl-home-cp",title:"Profit per unit, under 11.0 corners",homeLabel:"Profit, under 11.0",tag:"Priced at Pinnacle's odds, not 1xbet's, so treat this as an estimate.",suffix:" (Pinnacle prices)"},
-   {s:d.markets&&d.markets.twelve,m:"twelve",book:"1xbet",box:"pnl-t",home:null,title:"Profit per unit, “12” market"}
-  ].forEach(c=>{
-    const s=c.s;if(!s||(c.m==="twelve"?!s.legs.priced:!s.accumulators.counted))return;
-    const A=s.accumulators,L=s.legs,box=$("#"+c.box),pr=A.profit;
-    box.replaceChildren(el("h2",null,c.title));
-    const w=el("div","pl");
-    w.append(el("div","big "+(pr>=0?"pos":"neg"),sgn(pr)+" units"),
-      el("p","note",`over ${A.counted} finished weeks (${A.won} won, ${A.lost} lost), staking 1 unit on each week's combined bet`));
-    if(c.tag)w.append(el("p","note",c.tag));
-    if(L.priced&&L.roi!=null)w.append(el("p","note",`Per leg: ${sgn(L.roi*100)}% return on ${L.priced} legs. They won ${L.hit_rate==null?"–":pct1(L.hit_rate)}${L.pushed?" (refunds left out)":""}; breaking even needs ${L.break_even_rate==null?"–":pct1(L.break_even_rate)}.`));
-    if(A.unpriced)w.append(el("p","note",`${A.unpriced} won week${A.unpriced>1?"s have":" has"} no price yet and ${A.unpriced>1?"are":"is"} not counted.`));
-    const ws=d.weeks.filter(x=>x.market===c.m&&(x.book||"1xbet")===c.book&&x.profit!=null).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
-    if(ws.length)w.append(pnlChart(ws),el("p","note","Each dot is a finished week and the line is the running total."));
-    w.append(el("p","note",`${L.priced} legs over ${A.counted} weeks is too few to say whether there is an edge.`));
-    box.append(w);box.hidden=false;
-    if(c.home)$("#"+c.home).textContent=`${c.homeLabel}: ${sgn(pr)} units over ${A.counted} weeks${c.suffix||""}`;
-  })}
-(async()=>{try{const r=await fetch("pnl.json",{cache:"no-store"});if(!r.ok)throw 0;renderPnl(await r.json())}catch(e){}})();
+(async()=>{try{const r=await fetch("corners.json",{cache:"no-store"});if(!r.ok)throw 0;renderCorners(await r.json())}
+ catch(e){$("#c-now").replaceChildren(el("p","note","No corner picks yet, or the data couldn't load. Check back after the next update."))}})();
 </script>
 </body>
 </html>
