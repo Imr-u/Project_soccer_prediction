@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-26T12:34:29Z",
+  "generated": "2026-12-26T18:17:45Z",
   "model": "corners-v2",
   "line": 11.0,
   "legs": 3,
   "stale_hours": 24,
   "summary": {
     "weeks_won": 4,
-    "weeks_lost": 2,
-    "weeks_pending": 1,
+    "weeks_lost": 3,
+    "weeks_pending": 0,
     "weeks_void": 0,
-    "win_rate": 0.667
+    "win_rate": 0.571
   },
   "backtest": {
     "since": "2019-2020",
@@ -26,7 +26,7 @@
       "model": "corners-v2",
       "line": 11.0,
       "announced_at": "2026-12-24T23:39:27Z",
-      "status": "pending",
+      "status": "lost",
       "games_total": 10,
       "picks": [
         {
@@ -37,9 +37,9 @@
           "p_over25": 0.4483,
           "odds": null,
           "age_hours": null,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "over",
+          "corners": 15,
+          "provisional": true
         },
         {
           "date": "2026-12-26",
@@ -49,9 +49,9 @@
           "p_over25": 0.5121,
           "odds": null,
           "age_hours": null,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "under",
+          "corners": 10,
+          "provisional": true
         },
         {
           "date": "2026-12-26",
@@ -61,9 +61,9 @@
           "p_over25": 0.5307,
           "odds": 1.48,
           "age_hours": 0.0,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "over",
+          "corners": 15,
+          "provisional": true
         }
       ],
       "stale": false,
@@ -82,8 +82,8 @@
           "p_over25": 0.5121,
           "picked": true,
           "odds": null,
-          "result": "pending",
-          "corners": null
+          "result": "under",
+          "corners": 10
         },
         {
           "date": "2026-12-26",
@@ -93,8 +93,8 @@
           "p_over25": 0.4483,
           "picked": true,
           "odds": null,
-          "result": "pending",
-          "corners": null
+          "result": "over",
+          "corners": 15
         },
         {
           "date": "2026-12-26",
@@ -104,8 +104,8 @@
           "p_over25": 0.5307,
           "picked": true,
           "odds": 1.48,
-          "result": "pending",
-          "corners": null
+          "result": "over",
+          "corners": 15
         },
         {
           "date": "2026-12-26",

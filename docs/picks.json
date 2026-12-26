@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T12:34:29Z",
+  "generated": "2026-12-26T18:17:44Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -38,9 +38,9 @@
           "p_under": 0.886,
           "odds": 1.14,
           "age_hours": 0.0,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "0-4",
+          "provisional": true
         },
         {
           "date": "2026-12-26",
@@ -51,9 +51,9 @@
           "p_under": 0.8798,
           "odds": 1.15,
           "age_hours": 0.0,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "1-0",
+          "provisional": true
         },
         {
           "date": "2026-12-26",
@@ -77,9 +77,9 @@
           "p_under": 0.8687,
           "odds": 1.06,
           "age_hours": 0.0,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "0-2",
+          "provisional": true
         },
         {
           "date": "2026-12-26",
@@ -90,9 +90,9 @@
           "p_under": 0.8452,
           "odds": 1.11,
           "age_hours": 0.0,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "2-0",
+          "provisional": true
         }
       ],
       "stale": false,
@@ -111,8 +111,8 @@
           "p_under": 0.8452,
           "picked": true,
           "odds": 1.11,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "2-0"
         },
         {
           "date": "2026-12-26",
@@ -122,8 +122,8 @@
           "p_under": 0.8687,
           "picked": true,
           "odds": 1.06,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-2"
         },
         {
           "date": "2026-12-26",
@@ -133,8 +133,8 @@
           "p_under": 0.886,
           "picked": true,
           "odds": 1.14,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-4"
         },
         {
           "date": "2026-12-26",
@@ -155,8 +155,8 @@
           "p_under": 0.8798,
           "picked": true,
           "odds": 1.15,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "1-0"
         },
         {
           "date": "2026-12-26",

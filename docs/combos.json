@@ -1,97 +1,7 @@
 {
- "generated": "2026-12-26T12:34:29+00:00",
+ "generated": "2026-12-26T18:17:43+00:00",
  "stale_hours": 24,
  "games": [
-  {
-   "home": "Everton",
-   "away": "Sunderland",
-   "season": "2026-2027",
-   "kickoff": "2026-12-26T15:00:00+00:00",
-   "u45": 1.06,
-   "o12": 1.34,
-   "corners": null,
-   "p_u45": 0.8687,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.7262,
-   "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
-   },
-   "stale": true
-  },
-  {
-   "home": "Fulham",
-   "away": "Brighton",
-   "season": "2026-2027",
-   "kickoff": "2026-12-26T15:00:00+00:00",
-   "u45": 1.14,
-   "o12": 1.31,
-   "corners": 1.48,
-   "p_u45": 0.886,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.7408,
-   "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
-   },
-   "stale": true
-  },
-  {
-   "home": "Ipswich",
-   "away": "Brentford",
-   "season": "2026-2027",
-   "kickoff": "2026-12-26T15:00:00+00:00",
-   "u45": 1.2,
-   "o12": 1.26,
-   "corners": 1.48,
-   "p_u45": 0.8157,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.7697,
-   "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
-   },
-   "stale": true
-  },
-  {
-   "home": "Tottenham",
-   "away": "Bournemouth",
-   "season": "2026-2027",
-   "kickoff": "2026-12-26T15:00:00+00:00",
-   "u45": 1.15,
-   "o12": 1.33,
-   "corners": 1.64,
-   "p_u45": 0.8798,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.7323,
-   "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
-   },
-   "stale": true
-  },
-  {
-   "home": "Hull",
-   "away": "Liverpool",
-   "season": "2026-2027",
-   "kickoff": "2026-12-26T17:30:00+00:00",
-   "u45": 1.21,
-   "o12": 1.23,
-   "corners": 1.79,
-   "p_u45": 0.8736,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.7882,
-   "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
-   },
-   "stale": true
-  },
   {
    "home": "Newcastle",
    "away": "Man City",
@@ -105,8 +15,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.7619,
    "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
+    "1xbet": 42.6,
+    "pinnacle": 42.6
    },
    "stale": true
   },
@@ -123,8 +33,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.7799,
    "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
+    "1xbet": 42.6,
+    "pinnacle": 42.6
    },
    "stale": true
   },
@@ -141,8 +51,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.7455,
    "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
+    "1xbet": 42.6,
+    "pinnacle": 42.6
    },
    "stale": true
   },
@@ -159,8 +69,8 @@
    "p_corners": null,
    "p_no_draw_market": 0.8034,
    "age_hours": {
-    "1xbet": 36.9,
-    "pinnacle": 36.9
+    "1xbet": 42.6,
+    "pinnacle": 42.6
    },
    "stale": true
   }
