@@ -1,25 +1,5 @@
 {
- "generated": "2026-12-27T18:34:07+00:00",
+ "generated": "2026-12-27T23:10:16+00:00",
  "stale_hours": 24,
- "games": [
-  {
-   "home": "Crystal Palace",
-   "away": "Arsenal",
-   "season": "2026-2027",
-   "kickoff": "2026-12-27T19:00:00+00:00",
-   "u45": 1.22,
-   "o12": 1.16,
-   "corners": 1.56,
-   "corners_line": 10.5,
-   "book": "unibet",
-   "p_u45": 0.8044,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.8034,
-   "age_hours": {
-    "unibet": 11.6
-   },
-   "stale": false
-  }
- ]
+ "games": []
 }

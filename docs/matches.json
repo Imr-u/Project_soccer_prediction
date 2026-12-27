@@ -1,41 +1,4 @@
 {
- "generated": "2026-12-27T18:34:09Z",
- "matches": [
-  {
-   "league": "E0",
-   "kickoff": "2026-12-27T19:00:00Z",
-   "home": "Crystal Palace",
-   "away": "Arsenal",
-   "u45": {
-    "chance": 0.8044,
-    "chance_source": "model",
-    "price": 1.19,
-    "book": "unibet",
-    "price_age": 66.9,
-    "pick": false,
-    "result": null
-   },
-   "twelve": {
-    "chance": 0.8034,
-    "chance_source": "market",
-    "price": 1.22,
-    "book": "unibet",
-    "price_age": 66.9,
-    "pick": false,
-    "result": null
-   },
-   "corners": {
-    "chance": null,
-    "chance_source": "market",
-    "price": 1.56,
-    "book": "unibet",
-    "price_age": 11.6,
-    "pick": false,
-    "result": null,
-    "p_over25": 0.6015,
-    "reference": true,
-    "line": 10.5
-   }
-  }
- ]
+ "generated": "2026-12-27T23:10:17Z",
+ "matches": []
 }
