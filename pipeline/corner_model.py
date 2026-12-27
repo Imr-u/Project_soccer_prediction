@@ -7,6 +7,7 @@ Two models, same picks and same ranking, different settlement:
   corners-v1  under 11.5  a leg wins on 11 corners or fewer, loses on 12+
   corners-v2  under 11.0  a leg wins on 10 or fewer, is a PUSH on exactly 11 (stake refunded, odds 1.0),
                           loses on 12+
+  corners-v3  under 10.5  a leg wins on 10 or fewer, loses on 11+ (no push)
 Rounds already announced stay under the model they were announced with. The round's line comes from its model.
 A week is lost as soon as one leg goes over; it is won when nothing went over and at least one leg won;
 it is void when every leg was refunded (all pushes) or a leg was postponed for good.
@@ -18,10 +19,10 @@ from pathlib import Path
 from pick_model import parse_date
 from update_results import ALPHA_SOURCE
 
-MODEL_NAME = "corners-v2"                       # the model new rounds are announced with
-LINES = {"corners-v1": 11.5, "corners-v2": 11.0}
+MODEL_NAME = "corners-v3"                       # the model new rounds are announced with
+LINES = {"corners-v1": 11.5, "corners-v2": 11.0, "corners-v3": 10.5}
 UNDER_LINE = LINES[MODEL_NAME]
-UNDER_MAX = 11            # a pick is NOT lost on 11 corners or fewer, under either line (used by the backtest)
+UNDER_MAX = int(UNDER_LINE)          # most corners a pick can have without losing (used by the backtest)
 LEGS = 3                  # games picked per round; the round is won only if none of them goes over
 MIN_GAMES = 8             # rounds with fewer games (that have odds) than this are not used
 OVER_COLS = ["Avg>2.5", "B365>2.5"]     # the first column with a value is used
@@ -104,7 +105,7 @@ def backtest(results):
         n_weeks += 1
         won += all(hits)
         pick_hits += sum(hits)
-        pick_pushes += sum(m["corners"] == UNDER_MAX for m in picks)
+        pick_pushes += sum(m["corners"] == UNDER_LINE for m in picks)
         pick_n += LEGS
         rest_hits += sum(m["corners"] <= UNDER_MAX for m in rest)
         rest_n += len(rest)

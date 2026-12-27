@@ -23,6 +23,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from live_results import read_live
+from pooled import all_results
 from odds_lookup import (STALE_HOURS, covered, leg_price, load_odds, price_age_hours, price_warnings,
                          round_odds, stale_warnings)
 from pick_model import MODEL_NAME, PICKS, UNDER_MAX, backtest, kickoff_utc, load_results
@@ -68,7 +69,7 @@ def check_log(log):
 def game_row(r, res, price=None):
     """One game of a round (picked or not) for the site, with its score once played and its price if it has one."""
     got = res.get((r["season"], r["home"], r["away"]))
-    return {"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
+    return {"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"], "league": r.get("league") or "E0",
             "p_under": float(r["p_under"]), "picked": r["picked"] == "1", "odds": price,
             "result": ("under" if sum(got) <= UNDER_MAX else "over") if got else "pending",
             "score": f"{got[0]}-{got[1]}" if got else None}
@@ -107,7 +108,7 @@ def evaluate(log, results, now, odds=None):
                 status, score = "pending", None
             price = price_of(r)
             age = price_age_hours(odds, "goals", r["season"], r["home"], r["away"], announced)
-            picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
+            picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"], "league": r.get("league") or "E0",
                           "exp_goals": float(r["exp_goals"]), "p_under": float(r["p_under"]),
                           "odds": price, "age_hours": age if price is not None else None,
                           "result": status, "score": score,
@@ -118,7 +119,7 @@ def evaluate(log, results, now, odds=None):
         weeks.append({"id": bid, "model": model, "announced_at": announced,
                       "status": status, "games_total": len(rows), "picks": picks,
                       "stale": any(p["age_hours"] is not None and abs(p["age_hours"]) > STALE_HOURS for p in picks),
-                      "odds": round_odds("goals", [p["odds"] for p in picks], covered(odds, "goals", rows)),
+                      "odds": round_odds("goals", [p["odds"] for p in picks], covered(odds, "goals", rows), announced),
                       "games": [game_row(r, res, price_of(r)) for r in sorted(rows, key=lambda r: (r["date"], r["time"]))]})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks
@@ -138,7 +139,7 @@ def main():
     now = (datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now
            else datetime.now(timezone.utc))
 
-    log, results = read_log(LOG), load_results()
+    log, results = read_log(LOG), all_results()
     problems = check_log(log)
     if problems:
         for p in problems:
@@ -147,7 +148,7 @@ def main():
 
     weeks = evaluate(log, results, now, load_odds())
     out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "model": MODEL_NAME, "line": 4.5, "picks_per_week": PICKS,
-           "stale_hours": STALE_HOURS, "summary": summarize(weeks), "backtest": backtest(results), "weeks": weeks}
+           "stale_hours": STALE_HOURS, "summary": summarize(weeks), "backtest": backtest(load_results()), "weeks": weeks}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

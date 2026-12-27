@@ -23,7 +23,8 @@ from pathlib import Path
 from odds_lookup import (STALE_HOURS, covered, leg_price, load_odds, price_age_hours, price_warnings,
                          round_odds, stale_warnings)
 from pick_12 import LEGS
-from pick_model import kickoff_utc, load_results
+from pick_model import kickoff_utc
+from pooled import all_results
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "data" / "picks12_log.csv"
@@ -113,7 +114,7 @@ def evaluate(log, results, now, odds=None):
             else:
                 status = "pending"
             price, age = price_and_age(odds, r, announced)
-            picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
+            picks.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"], "league": r.get("league") or "E0",
                           "p_no_draw": _float(r["p_no_draw"]), "result": status,
                           "score": None if score is None else f"{score[0]}-{score[1]}",
                           "odds": price, "age_hours": age})
@@ -124,7 +125,7 @@ def evaluate(log, results, now, odds=None):
         for r in sorted(rows, key=lambda r: (r["date"], r["time"])):
             score = res.get((r["season"], r["home"], r["away"]))
             price, age = price_and_age(odds, r, announced)
-            games.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"],
+            games.append({"date": r["date"], "time": r["time"], "home": r["home"], "away": r["away"], "league": r.get("league") or "E0",
                           "p_no_draw": _float(r["p_no_draw"]), "picked": r["picked"] == "1",
                           "result": "pending" if score is None else settle(*score),
                           "score": None if score is None else f"{score[0]}-{score[1]}",
@@ -134,7 +135,7 @@ def evaluate(log, results, now, odds=None):
                       "short": rows[0]["short"] == "1", "status": outcome if played else "skipped",
                       "outcome": outcome, "games_total": len(rows), "picks": picks,
                       "stale": any(p["age_hours"] is not None and abs(p["age_hours"]) > STALE_HOURS for p in picks),
-                      "odds": round_odds("twelve", [p["odds"] for p in picks], covered(odds, "twelve", rows)),
+                      "odds": round_odds("twelve", [p["odds"] for p in picks], covered(odds, "twelve", rows), announced),
                       "games": games})
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks
@@ -168,7 +169,7 @@ def main():
             print(f"ERROR: {p}", file=sys.stderr)
         return 1
 
-    weeks = evaluate(log, load_results(), now, load_odds())
+    weeks = evaluate(log, all_results(), now, load_odds())
     out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "legs": LEGS, "stale_hours": STALE_HOURS,
            "summary": summarize(weeks),
            "rule": "4 games with the highest market chance of no draw; played only when the round's win chance "

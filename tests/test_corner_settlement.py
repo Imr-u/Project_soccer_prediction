@@ -58,8 +58,8 @@ def test_unknown_model_is_a_log_problem():
     assert any("unknown model" in p for p in v.check_log(rows))
 
 
-def test_backtest_counts_pushes():
+def test_backtest_uses_the_current_line():
     games = [{"season": "2026-2027", "date": date(2026, 12, 12), "home": f"H{i}", "away": "X", "corners": c,
-              "p_over25": 0.40 + 0.01 * i} for i, c in enumerate([11, 8, 9, 12, 12, 12, 12, 12])]
+              "p_over25": 0.40 + 0.01 * i} for i, c in enumerate([10, 8, 9, 12, 12, 12, 12, 12])]
     bt = cm.backtest(games)
-    assert bt["model_leg_push_pct"] == 33.3 and bt["model_weeks_won_pct"] == 100.0 and bt["model_leg_hit_pct"] == 100.0
+    assert bt["model_leg_push_pct"] == 0.0 and bt["model_weeks_won_pct"] == 100.0 and bt["model_leg_hit_pct"] == 100.0

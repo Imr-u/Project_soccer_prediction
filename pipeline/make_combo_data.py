@@ -73,12 +73,19 @@ def build_games(fixture_rows, odds, state, now):
         row_1x = odds.get(("1xbet", season, home, away))
         row_pin = odds.get(("pinnacle", season, home, away))
         ages = {"1xbet": _age_hours(row_1x, now), "pinnacle": _age_hours(row_pin, now)}
+        corner_column, corner_line = "odds_u11", 11.0
+        row_uni = odds.get(("unibet", season, home, away))
+        if row_uni:                                     # one book for all three legs once Unibet has the game
+            row_1x = row_pin = row_uni
+            corner_column, corner_line = "odds_u105", 10.5
+            ages = {"unibet": _age_hours(row_uni, now)}
         p_no_draw, _ = market(r)
         games.append({
             "home": home, "away": away, "season": season, "kickoff": kickoff.isoformat(),
             "u45": _num(row_1x.get("odds_u45")) if row_1x else None,
             "o12": _num(row_1x.get("odds_12")) if row_1x else None,
-            "corners": _num(row_pin.get("odds_u11")) if row_pin else None,
+            "corners": _num(row_pin.get(corner_column)) if row_pin else None,
+            "corners_line": corner_line, "book": "unibet" if row_uni else "1xbet/pinnacle",
             "p_u45": round(poisson_cdf(UNDER_MAX, state.expected_goals(home, away, day)), 4),
             "p_o12": None, "p_corners": None,
             "p_no_draw_market": None if p_no_draw is None else round(p_no_draw, 4),

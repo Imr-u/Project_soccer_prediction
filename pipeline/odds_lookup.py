@@ -24,10 +24,22 @@ ROOT = Path(__file__).resolve().parent.parent
 ODDS_DIR = ROOT / "alpha_source" / "odds"
 STALE_HOURS = 24                       # a price fetched more than this far from the announcement is flagged
 ODDS_LIVE_FROM = "2026-12-14"          # rounds announced before this date never had odds, so they never warn
-BOOKS = ("1xbet", "pinnacle")
+BOOKS = ("1xbet", "pinnacle", "unibet")
+SWITCH = "2026-12-28T00:00:00Z"        # goals and 12 rounds announced from here on are priced at Unibet
 BETS = {"goals": {"book": "1xbet", "column": "odds_u45", "label": "Under 4.5"},
         "corners": {"book": "pinnacle", "column": "odds_u11", "label": "Under 11.0", "line": 11.0},
         "twelve": {"book": "1xbet", "column": "odds_12", "label": "12"}}
+UNIBET = {"goals": {"book": "unibet", "column": "odds_u45", "label": "Under 4.5"},
+          "corners": {"book": "unibet", "column": "odds_u105", "label": "Under 10.5 (reference price)", "line": 10.5},
+          "twelve": {"book": "unibet", "column": "odds_12", "label": "12"}}
+CORNER_LINES = (BETS["corners"]["line"], UNIBET["corners"]["line"])      # lines that have a price source
+
+
+def bet_for(market, announced_at=None, line=None):
+    """Which book and column price a round. Corners go by the round's line, goals and 12 by announcement time."""
+    if market == "corners":
+        return UNIBET[market] if line == UNIBET[market]["line"] else BETS[market]
+    return UNIBET[market] if announced_at and announced_at >= SWITCH else BETS[market]
 
 
 def _ts(text):
@@ -52,9 +64,9 @@ def load_odds(odds_dir=ODDS_DIR):
     return out
 
 
-def leg_price(odds, market, season, home, away, announced_at=None):
-    """(price, None) if the game has a stored price, else (None, reason). announced_at is accepted but unused."""
-    bet = BETS[market]
+def leg_price(odds, market, season, home, away, announced_at=None, line=None):
+    """(price, None) if the game has a stored price, else (None, reason)."""
+    bet = bet_for(market, announced_at, line)
     row = odds.get((bet["book"], season, home, away))
     if row is None:
         return None, "no_snapshot"
@@ -64,25 +76,25 @@ def leg_price(odds, market, season, home, away, announced_at=None):
         return None, "not_offered"
 
 
-def price_age_hours(odds, market, season, home, away, announced_at):
+def price_age_hours(odds, market, season, home, away, announced_at, line=None):
     """Hours from the fetch to the announcement (negative = fetched after it), or None without a snapshot."""
-    row = odds.get((BETS[market]["book"], season, home, away))
+    row = odds.get((bet_for(market, announced_at, line)["book"], season, home, away))
     if row is None or not row.get("fetched_at"):
         return None
     return round((_ts(announced_at) - _ts(row["fetched_at"])).total_seconds() / 3600, 1)
 
 
-def covered(odds, market, rows):
+def covered(odds, market, rows, line=None):
     """True if at least one game of the round (log rows with season, home, away) has a stored snapshot."""
-    book = BETS[market]["book"]
+    book = bet_for(market, rows[0].get("announced_at") if rows else None, line)["book"]
     return any((book, r["season"], r["home"], r["away"]) in odds for r in rows)
 
 
-def round_odds(market, prices, is_covered):
+def round_odds(market, prices, is_covered, announced_at=None, line=None):
     """The 'odds' block for a round, or None if none of its games has a snapshot."""
     if not is_covered:
         return None
-    bet = BETS[market]
+    bet = bet_for(market, announced_at, line)
     missing = sum(1 for p in prices if p is None)
     combined = None if (missing or not prices) else round(math.prod(prices), 2)
     return {"label": bet["label"], "book": bet["book"], "combined": combined,
@@ -98,7 +110,7 @@ def price_warnings(weeks, market):
     for w in weeks:
         if w["announced_at"][:10] < ODDS_LIVE_FROM:
             continue
-        if market == "corners" and abs(w.get("line", 0) - BETS["corners"]["line"]) > 1e-9:
+        if market == "corners" and w.get("line", 0) not in CORNER_LINES:
             continue
         block = w.get("odds")
         label = f"{market} round {w['id']} ({w['model']})"
