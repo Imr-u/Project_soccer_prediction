@@ -129,6 +129,7 @@ jobs:
           [ -f docs/picks12.json ] && git add docs/picks12.json || true
           [ -f docs/combos.json ] && git add docs/combos.json || true
           [ -f docs/pnl.json ] && git add docs/pnl.json || true
+          [ -f docs/matches.json ] && git add docs/matches.json || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
