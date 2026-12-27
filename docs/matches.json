@@ -1,0 +1,113 @@
+{
+ "generated": "2026-12-27T12:46:38Z",
+ "matches": [
+  {
+   "league": "E0",
+   "kickoff": "2026-12-27T14:00:00Z",
+   "home": "Coventry",
+   "away": "Chelsea",
+   "u45": {
+    "chance": 0.7761,
+    "chance_source": "model",
+    "price": 1.26,
+    "book": "unibet",
+    "price_age": 61.1,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7799,
+    "chance_source": "market",
+    "price": 1.25,
+    "book": "unibet",
+    "price_age": 61.1,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.53,
+    "book": "unibet",
+    "price_age": 5.8,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6231,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-27T16:30:00Z",
+   "home": "Man United",
+   "away": "Nott'm Forest",
+   "u45": {
+    "chance": 0.8202,
+    "chance_source": "model",
+    "price": 1.18,
+    "book": "unibet",
+    "price_age": 61.1,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7455,
+    "chance_source": "market",
+    "price": 1.3,
+    "book": "unibet",
+    "price_age": 61.1,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.56,
+    "book": "unibet",
+    "price_age": 5.8,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5807,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-27T19:00:00Z",
+   "home": "Crystal Palace",
+   "away": "Arsenal",
+   "u45": {
+    "chance": 0.8044,
+    "chance_source": "model",
+    "price": 1.19,
+    "book": "unibet",
+    "price_age": 61.1,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.8034,
+    "chance_source": "market",
+    "price": 1.22,
+    "book": "unibet",
+    "price_age": 61.1,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.56,
+    "book": "unibet",
+    "price_age": 5.8,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6015,
+    "reference": true,
+    "line": 10.5
+   }
+  }
+ ]
+}
