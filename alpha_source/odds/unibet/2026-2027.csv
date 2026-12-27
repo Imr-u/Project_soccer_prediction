@@ -1,0 +1,4 @@
+season,league,event_id,kickoff,home,away,fetched_at,odds_12,odds_u45,odds_o45,odds_u105,odds_o105,filled_at,retried_at
+2026-2027,E0,35e5fdddd98872b3c4efe4a58ce46563,2026-12-27T14:00:00Z,Coventry,Chelsea,2026-12-27T06:57:25Z,1.23,1.16,5.1,1.53,2.3,,2026-12-27T06:57:25Z
+2026-2027,E0,5b74cd66d034e40568553b0e702b69f1,2026-12-27T16:30:00Z,Man United,Nott'm Forest,2026-12-27T06:57:25Z,1.27,1.18,4.7,1.56,2.23,,2026-12-27T06:57:25Z
+2026-2027,E0,66cb0f1b125af7ca4659af3183762b24,2026-12-27T19:00:00Z,Crystal Palace,Arsenal,2026-12-27T06:57:25Z,1.16,1.22,4.2,1.56,2.23,,2026-12-27T06:57:25Z
