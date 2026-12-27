@@ -1,45 +1,7 @@
 {
- "generated": "2026-12-27T12:46:36+00:00",
+ "generated": "2026-12-27T18:34:07+00:00",
  "stale_hours": 24,
  "games": [
-  {
-   "home": "Coventry",
-   "away": "Chelsea",
-   "season": "2026-2027",
-   "kickoff": "2026-12-27T14:00:00+00:00",
-   "u45": 1.16,
-   "o12": 1.23,
-   "corners": 1.53,
-   "corners_line": 10.5,
-   "book": "unibet",
-   "p_u45": 0.7761,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.7799,
-   "age_hours": {
-    "unibet": 5.8
-   },
-   "stale": false
-  },
-  {
-   "home": "Man United",
-   "away": "Nott'm Forest",
-   "season": "2026-2027",
-   "kickoff": "2026-12-27T16:30:00+00:00",
-   "u45": 1.18,
-   "o12": 1.27,
-   "corners": 1.56,
-   "corners_line": 10.5,
-   "book": "unibet",
-   "p_u45": 0.8202,
-   "p_o12": null,
-   "p_corners": null,
-   "p_no_draw_market": 0.7455,
-   "age_hours": {
-    "unibet": 5.8
-   },
-   "stale": false
-  },
   {
    "home": "Crystal Palace",
    "away": "Arsenal",
@@ -55,7 +17,7 @@
    "p_corners": null,
    "p_no_draw_market": 0.8034,
    "age_hours": {
-    "unibet": 5.8
+    "unibet": 11.6
    },
    "stale": false
   }

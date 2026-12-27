@@ -1,4 +1,2 @@
 Div,Date,Time,HomeTeam,AwayTeam,AvgH,AvgD,AvgA,Avg>2.5,Avg<2.5,B365H,B365D,B365A,B365>2.5,B365<2.5,src_1x2,src_ou25,event_id,odds_u45,odds_o45
-E0,27/12/2026,14:00,Coventry,Chelsea,4.62,4.27,1.63,1.5,2.48,4.5,4.5,1.65,1.53,2.5,football-data,football-data,35e5fdddd98872b3c4efe4a58ce46563,,
-E0,27/12/2026,16:30,Man United,Nott'm Forest,2,3.68,3.38,1.61,2.23,1.95,3.8,3.6,1.62,2.3,football-data,football-data,5b74cd66d034e40568553b0e702b69f1,,
 E0,27/12/2026,19:00,Crystal Palace,Arsenal,6.69,4.76,1.41,1.55,2.34,7,4.75,1.44,1.57,2.38,football-data,football-data,66cb0f1b125af7ca4659af3183762b24,,
