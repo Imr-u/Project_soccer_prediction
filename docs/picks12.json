@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T15:46:26Z",
+  "generated": "2026-12-28T23:29:18Z",
   "legs": 4,
   "stale_hours": 24,
   "summary": {
@@ -9,7 +9,7 @@
     "weeks_void": 0,
     "weeks_skipped": 1,
     "win_rate": 0.0,
-    "skipped_win_rate": null
+    "skipped_win_rate": 0.0
   },
   "rule": "4 games with the highest market chance of no draw; played only when the round's win chance is at or above the median of earlier rounds",
   "weeks": [
@@ -23,7 +23,7 @@
       "cutoff": 0.4152,
       "short": false,
       "status": "skipped",
-      "outcome": "pending",
+      "outcome": "lost",
       "games_total": 10,
       "picks": [
         {
@@ -33,8 +33,8 @@
           "away": "Arsenal",
           "league": "E0",
           "p_no_draw": 0.8034,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "1-1",
           "odds": 1.22,
           "age_hours": 0.0
         },
@@ -45,8 +45,8 @@
           "away": "Liverpool",
           "league": "E0",
           "p_no_draw": 0.7882,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "1-1",
           "odds": 1.23,
           "age_hours": 0.0
         },
@@ -57,8 +57,8 @@
           "away": "Chelsea",
           "league": "E0",
           "p_no_draw": 0.7799,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "1-3",
           "odds": 1.25,
           "age_hours": 0.0
         },
@@ -69,8 +69,8 @@
           "away": "Brentford",
           "league": "E0",
           "p_no_draw": 0.7697,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "0-0",
           "odds": 1.26,
           "age_hours": 0.0
         }
@@ -91,8 +91,8 @@
           "league": "E0",
           "p_no_draw": 0.7279,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "2-0",
           "odds": 1.34,
           "age_hours": 0.0
         },
@@ -104,8 +104,8 @@
           "league": "E0",
           "p_no_draw": 0.7262,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "0-2",
           "odds": 1.34,
           "age_hours": 0.0
         },
@@ -117,8 +117,8 @@
           "league": "E0",
           "p_no_draw": 0.7408,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "0-4",
           "odds": 1.31,
           "age_hours": 0.0
         },
@@ -130,8 +130,8 @@
           "league": "E0",
           "p_no_draw": 0.7697,
           "picked": true,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "0-0",
           "odds": 1.26,
           "age_hours": 0.0
         },
@@ -143,8 +143,8 @@
           "league": "E0",
           "p_no_draw": 0.7323,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "1-0",
           "odds": 1.33,
           "age_hours": 0.0
         },
@@ -156,8 +156,8 @@
           "league": "E0",
           "p_no_draw": 0.7882,
           "picked": true,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "1-1",
           "odds": 1.23,
           "age_hours": 0.0
         },
@@ -169,8 +169,8 @@
           "league": "E0",
           "p_no_draw": 0.7619,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "1-2",
           "odds": 1.27,
           "age_hours": 0.0
         },
@@ -182,8 +182,8 @@
           "league": "E0",
           "p_no_draw": 0.7799,
           "picked": true,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "1-3",
           "odds": 1.25,
           "age_hours": 0.0
         },
@@ -195,8 +195,8 @@
           "league": "E0",
           "p_no_draw": 0.7455,
           "picked": false,
-          "result": "pending",
-          "score": null,
+          "result": "win",
+          "score": "2-0",
           "odds": 1.3,
           "age_hours": 0.0
         },
@@ -208,8 +208,8 @@
           "league": "E0",
           "p_no_draw": 0.8034,
           "picked": true,
-          "result": "pending",
-          "score": null,
+          "result": "loss",
+          "score": "1-1",
           "odds": 1.22,
           "age_hours": 0.0
         }
