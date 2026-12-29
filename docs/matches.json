@@ -1,4 +1,365 @@
 {
- "generated": "2026-12-28T23:29:18Z",
- "matches": []
+ "generated": "2026-12-29T04:53:29Z",
+ "matches": [
+  {
+   "league": "E0",
+   "kickoff": "2026-12-29T19:30:00Z",
+   "home": "Hull",
+   "away": "Leeds",
+   "u45": {
+    "chance": 0.8937,
+    "chance_source": "model",
+    "price": 1.07,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7327,
+    "chance_source": "market",
+    "price": 1.28,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.55,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.4488,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-29T19:30:00Z",
+   "home": "Tottenham",
+   "away": "Brighton",
+   "u45": {
+    "chance": 0.8909,
+    "chance_source": "model",
+    "price": 1.13,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7155,
+    "chance_source": "market",
+    "price": 1.3,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.67,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5263,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-29T20:15:00Z",
+   "home": "Everton",
+   "away": "Man City",
+   "u45": {
+    "chance": 0.8299,
+    "chance_source": "model",
+    "price": 1.2,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.782,
+    "chance_source": "market",
+    "price": 1.2,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.75,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5995,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-30T19:30:00Z",
+   "home": "Coventry",
+   "away": "Brentford",
+   "u45": {
+    "chance": 0.8192,
+    "chance_source": "model",
+    "price": 1.19,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7667,
+    "chance_source": "market",
+    "price": 1.23,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.6,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5974,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-30T19:30:00Z",
+   "home": "Crystal Palace",
+   "away": "Bournemouth",
+   "u45": {
+    "chance": 0.821,
+    "chance_source": "model",
+    "price": 1.18,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7442,
+    "chance_source": "market",
+    "price": 1.26,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.54,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5762,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-30T19:30:00Z",
+   "home": "Fulham",
+   "away": "Arsenal",
+   "u45": {
+    "chance": 0.869,
+    "chance_source": "model",
+    "price": 1.16,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7853,
+    "chance_source": "market",
+    "price": 1.2,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.56,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5573,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-30T19:30:00Z",
+   "home": "Man United",
+   "away": "Sunderland",
+   "u45": {
+    "chance": 0.8337,
+    "chance_source": "model",
+    "price": 1.17,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7804,
+    "chance_source": "market",
+    "price": 1.2,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.54,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5699,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-30T19:30:00Z",
+   "home": "Newcastle",
+   "away": "Nott'm Forest",
+   "u45": {
+    "chance": 0.8594,
+    "chance_source": "model",
+    "price": 1.12,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7289,
+    "chance_source": "market",
+    "price": 1.29,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.66,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5133,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-30T20:15:00Z",
+   "home": "Aston Villa",
+   "away": "Liverpool",
+   "u45": {
+    "chance": 0.8342,
+    "chance_source": "model",
+    "price": 1.3,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7538,
+    "chance_source": "market",
+    "price": 1.25,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.85,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6744,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2026-12-30T20:15:00Z",
+   "home": "Ipswich",
+   "away": "Chelsea",
+   "u45": {
+    "chance": 0.7951,
+    "chance_source": "model",
+    "price": 1.21,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7794,
+    "chance_source": "market",
+    "price": 1.21,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.54,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6106,
+    "reference": true,
+    "line": 10.5
+   }
+  }
+ ]
 }
