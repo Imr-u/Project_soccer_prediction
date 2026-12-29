@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T08:41:34Z",
+  "generated": "2026-12-29T08:59:24Z",
   "bookmaker": "1xbet",
   "stake": "1 unit per leg and per weekly accumulator; void or pushed leg = odds 1.0",
   "clv_note": "clv = price taken / same bookmaker's last pre-kickoff price - 1 (margin on both sides); clv_novig = price taken x fair closing probability - 1 (margin removed with the closing Over); only for rounds in the OddsPapi backfill",
@@ -167,7 +167,7 @@
       }
     },
     "baseline-v2": {
-      "price_book": "1xbet",
+      "price_book": "unibet",
       "legs": {
         "settled": 35,
         "priced": 35,
@@ -262,6 +262,38 @@
         "avg_odds": null
       }
     },
+    "corners-v3": {
+      "price_book": "unibet",
+      "legs": {
+        "settled": 0,
+        "priced": 0,
+        "unpriced": 0,
+        "priced_from_snapshot": 0,
+        "pushed": 0,
+        "wins": 0,
+        "hit_rate": null,
+        "break_even_rate": null,
+        "profit": 0,
+        "roi": null,
+        "clv_mean": null,
+        "clv_n": 0,
+        "clv_novig_mean": null,
+        "clv_novig_n": 0
+      },
+      "accumulators": {
+        "finished": 0,
+        "counted": 0,
+        "unpriced": 0,
+        "won": 0,
+        "lost": 0,
+        "profit": 0,
+        "roi": null,
+        "priced_weeks": 0,
+        "win_rate_priced": null,
+        "break_even_rate": null,
+        "avg_odds": null
+      }
+    },
     "picks12-v1": {
       "price_book": "1xbet",
       "legs": {
@@ -296,6 +328,16 @@
     }
   },
   "weeks": [
+    {
+      "market": "goals",
+      "model": "baseline-v2",
+      "id": "2026-12-29",
+      "book": "unibet",
+      "status": "pending",
+      "acc_odds": null,
+      "profit": null,
+      "unpriced": false
+    },
     {
       "market": "goals",
       "model": "baseline-v2",
@@ -375,6 +417,17 @@
       "acc_odds": 2.412,
       "profit": -1.0,
       "unpriced": false
+    },
+    {
+      "market": "corners",
+      "model": "corners-v3",
+      "id": "2026-12-29",
+      "book": "unibet",
+      "status": "pending",
+      "acc_odds": null,
+      "profit": null,
+      "unpriced": false,
+      "line": 10.5
     },
     {
       "market": "corners",
