@@ -100,7 +100,7 @@ def main():
     now = (datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now
            else datetime.now(timezone.utc))
     if not (args.force or announce_day(now)):
-        print("Rounds are announced on Tuesdays and Fridays from 09:00 UTC; nothing to announce")
+        print("Rounds are announced on Tuesdays and Fridays; nothing to announce")
         return 0
     try:
         announce(now)

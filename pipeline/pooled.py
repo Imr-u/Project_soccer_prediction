@@ -28,8 +28,8 @@ def all_corner_results():
 
 
 def announce_day(now):
-    """Rounds go out on Tuesdays and Fridays from 09:00 UTC, when the whole window's games are listed."""
-    return now.weekday() in (1, 4) and now.hour >= 9
+    """Rounds go out on the first run of Tuesday and Friday: the Odds API already lists the whole window."""
+    return now.weekday() in (1, 4)
 
 
 def history_rounds(matches):
@@ -47,10 +47,10 @@ def history_rounds(matches):
     return out
 
 
-def pooled_cutoff():
+def pooled_cutoff(divs=None):
     """Median 4-leg win chance over past pooled rounds (None until there is enough history)."""
     matches = []
-    for lg in LEAGUES.values():
+    for lg in [l for d, l in LEAGUES.items() if not divs or d in divs]:
         matches += load_matches(lg.results_dir)
     return history_cutoff(evaluate(history_rounds(matches)))
 

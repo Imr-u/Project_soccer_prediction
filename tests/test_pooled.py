@@ -55,7 +55,7 @@ def test_old_log_gets_new_columns_without_changing_values(tmp_path):
 
 def test_announce_days():
     assert pooled.announce_day(NOW)
-    assert not pooled.announce_day(NOW.replace(hour=6))
+    assert pooled.announce_day(NOW.replace(hour=6))
     assert not pooled.announce_day(NOW.replace(day=2))
 
 
