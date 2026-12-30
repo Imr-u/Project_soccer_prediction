@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T00:53:25+00:00",
+ "generated": "2026-12-30T13:46:56+00:00",
  "stale_hours": 24,
  "games": [
   {
@@ -17,9 +17,9 @@
    "p_corners": null,
    "p_no_draw_market": 0.761,
    "age_hours": {
-    "unibet": 20.0
+    "unibet": 32.9
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Crystal Palace",
@@ -36,9 +36,9 @@
    "p_corners": null,
    "p_no_draw_market": 0.7456,
    "age_hours": {
-    "unibet": 20.0
+    "unibet": 32.9
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Fulham",
@@ -55,9 +55,9 @@
    "p_corners": null,
    "p_no_draw_market": 0.7852,
    "age_hours": {
-    "unibet": 20.0
+    "unibet": 32.9
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Man United",
@@ -74,9 +74,9 @@
    "p_corners": null,
    "p_no_draw_market": 0.7811,
    "age_hours": {
-    "unibet": 20.0
+    "unibet": 32.9
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Newcastle",
@@ -93,9 +93,9 @@
    "p_corners": null,
    "p_no_draw_market": 0.7311,
    "age_hours": {
-    "unibet": 20.0
+    "unibet": 32.9
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Aston Villa",
@@ -112,9 +112,9 @@
    "p_corners": null,
    "p_no_draw_market": 0.7524,
    "age_hours": {
-    "unibet": 20.0
+    "unibet": 32.9
    },
-   "stale": false
+   "stale": true
   },
   {
    "home": "Ipswich",
@@ -131,9 +131,9 @@
    "p_corners": null,
    "p_no_draw_market": 0.7747,
    "age_hours": {
-    "unibet": 20.0
+    "unibet": 32.9
    },
-   "stale": false
+   "stale": true
   }
  ]
 }
