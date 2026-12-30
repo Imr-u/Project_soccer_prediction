@@ -1,7 +1,4 @@
 Div,Date,Time,HomeTeam,AwayTeam,AvgH,AvgD,AvgA,Avg>2.5,Avg<2.5,B365H,B365D,B365A,B365>2.5,B365<2.5,src_1x2,src_ou25,event_id,odds_u45,odds_o45
-E0,29/12/2026,19:30,Hull,Leeds,4.56,3.54,1.79,2.01,1.75,4.75,3.6,1.8,2.1,1.73,football-data,football-data,11f8dde7b5944d106be79aee8c88f4db,1.07,8.0
-E0,29/12/2026,19:30,Tottenham,Brighton,3.14,3.41,2.23,1.75,2.01,3.2,3.4,2.25,1.8,2,football-data,football-data,7b8e9fbe2e01f6d226912da50200056b,1.13,5.8
-E0,29/12/2026,20:15,Everton,Man City,5.04,4.24,1.59,1.55,2.36,5,4.33,1.57,1.57,2.38,football-data,football-data,bcbe960e6a5b39536305f784e72be6c9,1.2,4.5
 E0,30/12/2026,19:30,Coventry,Brentford,4.19,3.93,1.75,1.57,2.3,4.2,4.1,1.75,1.62,2.3,football-data,football-data,59173e89b34c91bdb63264dfe7bc8d44,1.19,4.6
 E0,30/12/2026,19:30,Crystal Palace,Bournemouth,3.46,3.69,1.98,1.63,2.19,3.6,3.75,2,1.67,2.2,football-data,football-data,614e16c3fea8e90c03ccb61f5f66eea7,1.18,4.8
 E0,30/12/2026,19:30,Fulham,Arsenal,6.32,4.36,1.47,1.72,2.04,6.5,4.33,1.5,1.73,2.1,football-data,football-data,dd26c58d8d16d61459d2f466db206ed5,1.16,5.2
