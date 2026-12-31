@@ -205,14 +205,25 @@ function fixture(g,ob){
   const od=oddsLine(g.odds,ob,"Under 4.5",false);if(od)f.append(od);
   return f}
 
+/* rounds still being played, nearest first; with none, the latest one */
+const open=w=>(w.outcome||w.status)==="pending";
+const startOf=w=>(w.games||w.picks).map(g=>g.date+g.time).sort()[0];
+const liveRounds=ws=>{const l=ws.filter(open).sort((a,b)=>startOf(a).localeCompare(startOf(b)));return l.length?l:ws.slice(0,1)};
+const span=w=>{const ds=(w.games||w.picks).map(g=>g.date).sort(),f=d=>day(d,{weekday:"short",day:"numeric",month:"short"});
+  return f(ds[0])+(ds[0]===ds[ds.length-1]?"":" – "+f(ds[ds.length-1]))};
+const roundHead=w=>{const h=el("div","sub second",span(w));return h};
+
 function renderHome(d){
-  const w=d.weeks[0],box=$("#upcoming");box.replaceChildren();
-  if(!w){box.append(el("p","note","The first picks appear after the next Tuesday or Friday update."));return}
-  $("#up-title").textContent=w.status==="pending"?"This week's matches":"Latest round";
+  const box=$("#upcoming");box.replaceChildren();
+  if(!d.weeks.length){box.append(el("p","note","The first picks appear after the next Tuesday or Friday update."));return}
+  const rs=liveRounds(d.weeks);
+  $("#up-title").textContent=open(rs[0])?"Upcoming rounds":"Latest round";
+  rs.forEach(w=>{box.append(roundHead(w));
   const cb=combo(w);if(cb)box.append(cb);
   const games=(w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   games.forEach(g=>box.append(fixture(g,w.odds)));
   if(!counted(w))box.append(el("p","note","Practice round: only these games were left when the picks went out, so it isn't counted."));
+  });
 }
 
 function renderRecord(d){
@@ -276,11 +287,12 @@ function renderCorners(d){
   const now=$("#c-now"),rec=$("#c-record"),strip=$("#c-strip"),rounds=$("#c-rounds");
   [now,rec,strip,rounds].forEach(b=>b.replaceChildren());
   if(!d.weeks.length){now.append(el("p","note","The first corner picks appear after the next Tuesday or Friday update."));return}
-  const w=d.weeks[0];
-  $("#c-title").textContent=w.status==="pending"?"This week's corner picks":"Latest corner picks";
+  $("#c-title").textContent=open(liveRounds(d.weeks)[0])?"Upcoming corner picks":"Latest corner picks";
+  liveRounds(d.weeks).forEach(w=>{now.append(roundHead(w));
   const st=el("span","chip "+w.status,LABEL[w.status]+(w.line!=null?" · under "+w.line.toFixed(1):""));st.style.display="inline-block";st.style.margin="4px 0 10px";now.append(st);
   const cb=combo(w);if(cb)now.append(cb);
   (w.games||w.picks.map(p=>({...p,picked:true}))).slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(g=>now.append(cfix(g,w.odds)));
+  });
 
   const won=d.summary.weeks_won,lost=d.summary.weeks_lost,wait=d.summary.weeks_pending;
   const n=el("div","note",`${won} won, ${lost} lost, ${wait} in progress`);n.style.fontSize="1.1rem";n.style.fontWeight="800";rec.append(n);
@@ -351,9 +363,10 @@ function renderTwelve(d){
   [now,rec,strip,rounds].forEach(b=>b.replaceChildren());
   $("#t-rule").textContent="“12” wins when either team wins, so a draw loses. A round is won only if all "+d.legs+" picks avoid a draw. Rule: "+d.rule+".";
   if(!d.weeks.length){now.append(el("p","note","The first 12 picks appear after the next update."));return}
-  const w=d.weeks[0];
-  $("#t-title").textContent=w.status==="pending"?"This week’s 12 picks":"Latest 12 round";
+  $("#t-title").textContent=open(liveRounds(d.weeks)[0])?"Upcoming 12 picks":"Latest 12 round";
+  liveRounds(d.weeks).forEach(w=>{now.append(roundHead(w));
   const st=el("span","chip "+w.status,TLABEL[w.status]);st.style.display="inline-block";st.style.margin="4px 0 10px";now.append(st,tround(w,d));
+  });
   const s=d.summary,n=el("div","note",`${s.weeks_won} won, ${s.weeks_lost} lost, ${s.weeks_pending} in progress, ${s.weeks_skipped} skipped`);n.style.fontSize="1.1rem";n.style.fontWeight="800";rec.append(n);
   if(s.win_rate!=null)rec.append(el("p","note",`${pc(s.win_rate)}% of the rounds played and finished were won.`));
   if(s.skipped_win_rate!=null)rec.append(el("p","note",`The skipped rounds would have won ${pc(s.skipped_win_rate)}%.`));

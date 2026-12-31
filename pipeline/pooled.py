@@ -3,11 +3,11 @@ import csv
 import math
 from pathlib import Path
 
-from build_fixtures import window_end
+from build_fixtures import H2H, LONDON, OU, block_start, has, read_csv
 from corner_model import load_corner_results
 from leagues import LEAGUES
 from pick_12 import LEGS, evaluate, history_cutoff, load_matches
-from pick_model import load_results
+from pick_model import load_results, parse_date
 
 MIN_GAMES = 8
 
@@ -32,13 +32,30 @@ def announce_day(now):
     return now.weekday() in (1, 4)
 
 
+def due_rounds(now, fixtures_path, force=False):
+    """The blocks of fixtures to announce on this run, as lists of fixture rows.
+
+    The current block goes out on its Tuesday or Friday. The block after it goes out as soon as every game has
+    1X2 and 2.5 goals odds, and at the latest when it becomes the current one. Blocks are never mixed.
+    """
+    blocks = {}
+    for r in read_csv(Path(fixtures_path)):
+        blocks.setdefault(block_start(parse_date(r["Date"])), []).append(r)
+    current = block_start(now.astimezone(LONDON).date())
+    out = []
+    for start, rows in sorted(blocks.items()):
+        if start < current:
+            continue
+        if force or (announce_day(now) if start == current else all(has(r, H2H) and has(r, OU) for r in rows)):
+            out.append(rows)
+    return out
+
+
 def history_rounds(matches):
     """Past pooled rounds: the same Fri-Mon / Tue-Thu windows as live, all leagues together, per season."""
     groups = {}
     for m in matches:
-        d = m["date"]
-        monday = d.toordinal() - d.weekday()
-        groups.setdefault((m["season"], monday, d.weekday() in (1, 2, 3)), []).append(m)
+        groups.setdefault((m["season"], block_start(m["date"])), []).append(m)
     ordered = sorted(groups.values(), key=lambda g: min(x["date"] for x in g))
     out = []
     for i, games in enumerate(ordered):

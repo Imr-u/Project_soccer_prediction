@@ -4,7 +4,8 @@ Games and kickoffs come from The Odds API events list (free), so a game is here 
 listed it. Odds, per game: football-data's (data/fixtures*.csv, Avg else B365, as backtested) when listed,
 otherwise Unibet's. Unibet odds are fetched once and then reused from the previous file.
 
-Window (UK time): Friday to Monday runs take games up to Monday night, Tuesday to Thursday runs up to Thursday night.
+Window (UK time): two blocks, the current one (Fri-Mon or Tue-Thu) and the one after it. A game still missing
+odds is asked again at most once every RETRY_EVERY.
 
 Credits: none while football-data has the odds. Otherwise 2 per league (h2h + totals), plus 1 per game whose
 main totals line is not 2.5. Never goes below RESERVE per key.
@@ -29,15 +30,24 @@ OUT_NAME = "fixtures_all.csv"
 H2H = ("H", "D", "A")
 OU = (">2.5", "<2.5")
 FIELDS = (["Div", "Date", "Time", "HomeTeam", "AwayTeam"] + [b + s for b in ("Avg", "B365") for s in H2H + OU]
-          + ["src_1x2", "src_ou25", "event_id", "odds_u45", "odds_o45"])
+          + ["src_1x2", "src_ou25", "event_id", "odds_u45", "odds_o45", "tried_at"])
 BOOK = "unibet"
+RETRY_EVERY = timedelta(hours=4)
+
+
+def block_start(day):
+    """First day of the block a date belongs to: Tuesday for Tue-Thu, Friday for Fri-Mon."""
+    wd = day.weekday()
+    return day - timedelta(days=wd - 1 if wd in (1, 2, 3) else (wd - 4) % 7)
+
+
+def next_block(start):
+    return start + timedelta(days=3 if start.weekday() == 1 else 4)
 
 
 def window_end(now):
-    """First moment after the current window, UK time."""
-    local = now.astimezone(LONDON)
-    last = 0 if local.weekday() in (4, 5, 6, 0) else 3          # Monday, else Thursday
-    day = local.date() + timedelta(days=(last - local.weekday()) % 7 + 1)
+    """First moment after the block following the current one, UK time."""
+    day = next_block(next_block(block_start(now.astimezone(LONDON).date())))
     return datetime(day.year, day.month, day.day, tzinfo=LONDON)
 
 
@@ -94,7 +104,7 @@ def build_league(lg, key, now, data_dir, previous, get):
         row.update(Div=lg.div, Date=local.strftime("%d/%m/%Y"), Time=local.strftime("%H:%M"),
                    HomeTeam=home, AwayTeam=away, event_id=ev["id"])
         saved = previous.get((lg.div, home, away), {})
-        row.update(odds_u45=saved.get("odds_u45") or "", odds_o45=saved.get("odds_o45") or "")
+        row.update(odds_u45=saved.get("odds_u45") or "", odds_o45=saved.get("odds_o45") or "", tried_at=saved.get("tried_at") or "")
         sources = (listed.get((home, away), {}), previous.get((lg.div, home, away), {}))
         for suffixes, src in ((H2H, "src_1x2"), (OU, "src_ou25")):
             fd, old = sources
@@ -112,13 +122,15 @@ def build_league(lg, key, now, data_dir, previous, get):
                 row.update({"Avg" + s: v for s, v in values.items()})
                 row[src] = BOOK
 
-    wanting = [(i, r) for i, r in games if not (r["src_1x2"] and r["src_ou25"])]
+    wanting = [(i, r) for i, r in games if not (r["src_1x2"] and r["src_ou25"])
+               and (not r["tried_at"] or now - ts(r["tried_at"]) >= RETRY_EVERY)]
     if wanting and remaining - 2 >= RESERVE:
         odds, headers = get(f"/sports/{lg.sport_key}/odds", key, markets="h2h,totals", bookmakers=BOOK,
                             oddsFormat="decimal", dateFormat="iso")
         remaining = int(float(headers.get("x-requests-remaining") or remaining - 2))
         by_id = {e["id"]: e for e in odds}
         for event_id, row in wanting:
+            row["tried_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
             if event_id in by_id:
                 fill(row, *unibet_prices(by_id[event_id]))
             if row["src_1x2"] and not row["src_ou25"] and remaining - 1 >= RESERVE:

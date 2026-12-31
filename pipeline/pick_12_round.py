@@ -21,7 +21,7 @@ from pathlib import Path
 from pick_12 import LEGS, WEEK_SIZE, market
 from pick_model import kickoff_utc, parse_date, season_of
 from leagues import LEAGUES
-from pooled import announce_day, append_log, pooled_cutoff
+from pooled import append_log, due_rounds, pooled_cutoff
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "data" / "fixtures_all.csv"
@@ -45,7 +45,7 @@ def verdict_for(p_week, cutoff):
     return "PLAY" if p_week >= cutoff else "SKIP"
 
 
-def announce(now, cutoff, fixtures_path=FIXTURES, log_path=LOG):
+def announce(now, cutoff, fixtures_path=FIXTURES, log_path=LOG, only=None):
     log = read_log(log_path)
     known = {(r["season"], r["home"], r["away"]) for r in log}
     if not Path(fixtures_path).exists():
@@ -53,6 +53,9 @@ def announce(now, cutoff, fixtures_path=FIXTURES, log_path=LOG):
         return "none"
     with open(fixtures_path, encoding="utf-8", newline="") as f:
         fixture_rows = [r for r in csv.DictReader(f) if (r.get("Div") or "").strip() in LEAGUES]
+    if only is not None:                              # one block at a time
+        keep = {(r["HomeTeam"], r["AwayTeam"]) for r in only}
+        fixture_rows = [r for r in fixture_rows if (r["HomeTeam"], r["AwayTeam"]) in keep]
 
     games = []
     for r in fixture_rows:
@@ -114,16 +117,12 @@ def main():
     args = ap.parse_args()
     now = (datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now
            else datetime.now(timezone.utc))
-    if not (args.force or announce_day(now)):
-        print("Rounds are announced on Tuesdays and Fridays; nothing to announce")
-        return 0
     try:
-        divs = set()                                   # compare with past rounds of the same leagues
-        if FIXTURES.exists():
-            with open(FIXTURES, encoding="utf-8", newline="") as fh:
-                divs = {r["Div"] for r in csv.DictReader(fh)}
-        cutoff = pooled_cutoff(divs)
-        announce(now, cutoff)
+        rounds = due_rounds(now, FIXTURES, args.force)
+        if not rounds:
+            print("No round is due")
+        for rows in rounds:
+            announce(now, pooled_cutoff({r["Div"] for r in rows}), only=rows)
     except (ValueError, KeyError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

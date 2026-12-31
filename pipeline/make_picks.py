@@ -15,7 +15,7 @@ from pathlib import Path
 from pick_model import (MIN_GAMES, MODEL_NAME, PICKS, UNDER_MAX, RatingState, kickoff_utc,
                         parse_date, poisson_cdf, season_of)
 from leagues import LEAGUES
-from pooled import all_results, announce_day, append_log
+from pooled import all_results, append_log, due_rounds
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "data" / "fixtures_all.csv"
@@ -31,7 +31,7 @@ def read_log(log_path):
         return list(csv.DictReader(f))
 
 
-def announce(now, fixtures_path=FIXTURES, log_path=LOG, results=None):
+def announce(now, fixtures_path=FIXTURES, log_path=LOG, results=None, only=None):
     results = all_results() if results is None else results
     log = read_log(log_path)
     known = {(r["season"], r["home"], r["away"]) for r in log}
@@ -41,6 +41,9 @@ def announce(now, fixtures_path=FIXTURES, log_path=LOG, results=None):
         return "none"
     with open(fixtures_path, encoding="utf-8", newline="") as f:
         fixture_rows = [r for r in csv.DictReader(f) if (r.get("Div") or "").strip() in LEAGUES]
+    if only is not None:                              # one block at a time
+        keep = {(r["HomeTeam"], r["AwayTeam"]) for r in only}
+        fixture_rows = [r for r in fixture_rows if (r["HomeTeam"], r["AwayTeam"]) in keep]
 
     games = []
     for r in fixture_rows:
@@ -101,11 +104,12 @@ def main():
     args = ap.parse_args()
     now = (datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now
            else datetime.now(timezone.utc))
-    if not (args.force or announce_day(now)):
-        print("Rounds are announced on Tuesdays and Fridays; nothing to announce")
-        return 0
     try:
-        announce(now)
+        rounds = due_rounds(now, FIXTURES, args.force)
+        if not rounds:
+            print("No round is due")
+        for rows in rounds:
+            announce(now, only=rows)
     except (ValueError, KeyError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

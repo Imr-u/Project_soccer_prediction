@@ -39,8 +39,8 @@ def rows(tmp_path):
 
 
 def test_window():
-    assert window_end(NOW).strftime("%a %d") == "Tue 05"
-    assert window_end(datetime(2027, 1, 5, 14, tzinfo=timezone.utc)).strftime("%a %d") == "Fri 08"
+    assert window_end(NOW).strftime("%a %d") == "Fri 08"
+    assert window_end(datetime(2027, 1, 5, 14, tzinfo=timezone.utc)).strftime("%a %d") == "Tue 12"
 
 
 def test_football_data_first_then_unibet_once(tmp_path):
