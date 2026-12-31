@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T07:54:29Z",
+ "generated": "2026-12-31T13:59:04Z",
  "matches": [
   {
    "league": "E0",
@@ -13,7 +13,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "over"
    },
    "twelve": {
     "chance": 0.7327,
@@ -22,7 +22,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "win"
    },
    "corners": {
     "chance": null,
@@ -31,7 +31,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null,
+    "result": "under",
     "p_over25": 0.4488,
     "reference": true,
     "line": 10.5
@@ -49,7 +49,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "under"
    },
    "twelve": {
     "chance": 0.7155,
@@ -58,7 +58,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "loss"
    },
    "corners": {
     "chance": null,
@@ -67,7 +67,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null,
+    "result": "under",
     "p_over25": 0.5263,
     "reference": true,
     "line": 10.5
@@ -85,7 +85,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "under"
    },
    "twelve": {
     "chance": 0.782,
@@ -94,7 +94,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "loss"
    },
    "corners": {
     "chance": null,
@@ -103,7 +103,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null,
+    "result": "under",
     "p_over25": 0.5995,
     "reference": true,
     "line": 10.5
@@ -121,7 +121,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "under"
    },
    "twelve": {
     "chance": 0.7667,
@@ -130,7 +130,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "win"
    },
    "corners": {
     "chance": null,
@@ -139,7 +139,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null,
+    "result": "over",
     "p_over25": 0.5974,
     "reference": true,
     "line": 10.5
@@ -157,7 +157,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "under"
    },
    "twelve": {
     "chance": 0.7442,
@@ -166,7 +166,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "win"
    },
    "corners": {
     "chance": null,
@@ -175,7 +175,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null,
+    "result": "under",
     "p_over25": 0.5762,
     "reference": true,
     "line": 10.5
@@ -193,7 +193,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "under"
    },
    "twelve": {
     "chance": 0.7853,
@@ -202,7 +202,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "win"
    },
    "corners": {
     "chance": null,
@@ -211,7 +211,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null,
+    "result": "under",
     "p_over25": 0.5573,
     "reference": true,
     "line": 10.5
@@ -229,7 +229,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "under"
    },
    "twelve": {
     "chance": 0.7804,
@@ -238,7 +238,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "win"
    },
    "corners": {
     "chance": null,
@@ -247,7 +247,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null,
+    "result": "under",
     "p_over25": 0.5699,
     "reference": true,
     "line": 10.5
@@ -265,7 +265,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "under"
    },
    "twelve": {
     "chance": 0.7289,
@@ -274,7 +274,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "loss"
    },
    "corners": {
     "chance": null,
@@ -283,7 +283,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null,
+    "result": "over",
     "p_over25": 0.5133,
     "reference": true,
     "line": 10.5
@@ -301,7 +301,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "over"
    },
    "twelve": {
     "chance": 0.7538,
@@ -310,7 +310,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "win"
    },
    "corners": {
     "chance": null,
@@ -319,7 +319,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null,
+    "result": "over",
     "p_over25": 0.6744,
     "reference": true,
     "line": 10.5
@@ -337,7 +337,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null
+    "result": "under"
    },
    "twelve": {
     "chance": 0.7794,
@@ -346,7 +346,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": true,
-    "result": null
+    "result": "win"
    },
    "corners": {
     "chance": null,
@@ -355,7 +355,7 @@
     "book": "unibet",
     "price_age": 4.1,
     "pick": false,
-    "result": null,
+    "result": "under",
     "p_over25": 0.6106,
     "reference": true,
     "line": 10.5
