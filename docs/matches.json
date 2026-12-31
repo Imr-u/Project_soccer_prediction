@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T00:33:25Z",
+ "generated": "2026-12-31T07:54:29Z",
  "matches": [
   {
    "league": "E0",
@@ -357,6 +357,1410 @@
     "pick": false,
     "result": null,
     "p_over25": 0.6106,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-01T20:00:00Z",
+   "home": "Leeds",
+   "away": "Everton",
+   "u45": {
+    "chance": 0.8819,
+    "chance_source": "model",
+    "price": 1.09,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7405,
+    "chance_source": "market",
+    "price": 1.27,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.6,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.4801,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-02T11:30:00Z",
+   "home": "Cagliari",
+   "away": "Genoa",
+   "u45": {
+    "chance": 0.8961,
+    "chance_source": "model",
+    "price": 1.05,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.6882,
+    "chance_source": "market",
+    "price": 1.36,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.49,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null,
+    "p_over25": 0.3879,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-02T12:30:00Z",
+   "home": "Brighton",
+   "away": "Man United",
+   "u45": {
+    "chance": 0.8253,
+    "chance_source": "model",
+    "price": 1.21,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7574,
+    "chance_source": "market",
+    "price": 1.24,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.65,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6041,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-02T13:00:00Z",
+   "home": "Vallecano",
+   "away": "Ath Madrid",
+   "u45": {
+    "chance": 0.8198,
+    "chance_source": "model",
+    "price": 1.16,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7575,
+    "chance_source": "market",
+    "price": 1.24,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.67,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5654,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-02T14:00:00Z",
+   "home": "Fiorentina",
+   "away": "Lazio",
+   "u45": {
+    "chance": 0.8029,
+    "chance_source": "model",
+    "price": 1.17,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7375,
+    "chance_source": "market",
+    "price": 1.27,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.67,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5677,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-02T14:00:00Z",
+   "home": "Torino",
+   "away": "Venezia",
+   "u45": {
+    "chance": 0.8699,
+    "chance_source": "model",
+    "price": 1.1,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7134,
+    "chance_source": "market",
+    "price": 1.32,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.5,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.4867,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-02T15:00:00Z",
+   "home": "Arsenal",
+   "away": "Ipswich",
+   "u45": {
+    "chance": 0.8431,
+    "chance_source": "model",
+    "price": 1.3,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.8673,
+    "chance_source": "market",
+    "price": 1.09,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.61,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6729,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-02T15:00:00Z",
+   "home": "Brentford",
+   "away": "Crystal Palace",
+   "u45": {
+    "chance": 0.8143,
+    "chance_source": "model",
+    "price": 1.19,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7691,
+    "chance_source": "market",
+    "price": 1.22,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.75,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5964,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-02T15:00:00Z",
+   "home": "Liverpool",
+   "away": "Coventry",
+   "u45": {
+    "chance": 0.8267,
+    "chance_source": "model",
+    "price": 1.4,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.8525,
+    "chance_source": "market",
+    "price": 1.1,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.85,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.7112,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-02T15:00:00Z",
+   "home": "Nott'm Forest",
+   "away": "Fulham",
+   "u45": {
+    "chance": 0.878,
+    "chance_source": "model",
+    "price": 1.09,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7273,
+    "chance_source": "market",
+    "price": 1.29,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.43,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.4775,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-02T15:00:00Z",
+   "home": "Sunderland",
+   "away": "Hull",
+   "u45": {
+    "chance": 0.885,
+    "chance_source": "model",
+    "price": 1.07,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7195,
+    "chance_source": "market",
+    "price": 1.3,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.49,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null,
+    "p_over25": 0.4286,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-02T15:15:00Z",
+   "home": "Levante",
+   "away": "Valencia",
+   "u45": {
+    "chance": 0.8613,
+    "chance_source": "model",
+    "price": 1.1,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7125,
+    "chance_source": "market",
+    "price": 1.32,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.47,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-02T16:00:00Z",
+   "home": "Brest",
+   "away": "Marseille",
+   "u45": {
+    "chance": 0.8213,
+    "chance_source": "model",
+    "price": 1.16,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7329,
+    "chance_source": "market",
+    "price": 1.28,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.4,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5692,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-02T17:00:00Z",
+   "home": "Roma",
+   "away": "Frosinone",
+   "u45": {
+    "chance": 0.7062,
+    "chance_source": "model",
+    "price": 1.57,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.8162,
+    "chance_source": "market",
+    "price": 1.15,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.97,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.7663,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-02T17:30:00Z",
+   "home": "Bournemouth",
+   "away": "Aston Villa",
+   "u45": {
+    "chance": 0.8336,
+    "chance_source": "model",
+    "price": 1.19,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7357,
+    "chance_source": "market",
+    "price": 1.28,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.63,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5861,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-02T17:30:00Z",
+   "home": "Sociedad",
+   "away": "Osasuna",
+   "u45": {
+    "chance": 0.806,
+    "chance_source": "model",
+    "price": 1.16,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7659,
+    "chance_source": "market",
+    "price": 1.23,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.73,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5666,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-02T19:45:00Z",
+   "home": "Monza",
+   "away": "Milan",
+   "u45": {
+    "chance": 0.8205,
+    "chance_source": "model",
+    "price": 1.14,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7576,
+    "chance_source": "market",
+    "price": 1.24,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.35,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5474,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-02T20:00:00Z",
+   "home": "Lorient",
+   "away": "Auxerre",
+   "u45": {
+    "chance": 0.8819,
+    "chance_source": "model",
+    "price": 1.08,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7453,
+    "chance_source": "market",
+    "price": 1.26,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.43,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.4695,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-02T20:00:00Z",
+   "home": "Monaco",
+   "away": "Nice",
+   "u45": {
+    "chance": 0.8194,
+    "chance_source": "model",
+    "price": 1.16,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7415,
+    "chance_source": "market",
+    "price": 1.27,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.53,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5654,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-02T20:00:00Z",
+   "home": "Toulouse",
+   "away": "Angers",
+   "u45": {
+    "chance": 0.8386,
+    "chance_source": "model",
+    "price": 1.19,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7831,
+    "chance_source": "market",
+    "price": 1.2,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.56,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5949,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-02T20:00:00Z",
+   "home": "Troyes",
+   "away": "Rennes",
+   "u45": {
+    "chance": 0.7684,
+    "chance_source": "model",
+    "price": 1.18,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7472,
+    "chance_source": "market",
+    "price": 1.26,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.51,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5829,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-02T20:00:00Z",
+   "home": "Espanol",
+   "away": "Barcelona",
+   "u45": {
+    "chance": 0.7953,
+    "chance_source": "model",
+    "price": 1.53,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.8836,
+    "chance_source": "market",
+    "price": 1.07,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.66,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.7625,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-03T11:30:00Z",
+   "home": "Inter",
+   "away": "Sassuolo",
+   "u45": {
+    "chance": 0.7275,
+    "chance_source": "model",
+    "price": 1.38,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.8579,
+    "chance_source": "market",
+    "price": 1.1,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.7,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.7112,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-03T13:00:00Z",
+   "home": "Villarreal",
+   "away": "Sevilla",
+   "u45": {
+    "chance": 0.8235,
+    "chance_source": "model",
+    "price": 1.18,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7491,
+    "chance_source": "market",
+    "price": 1.26,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.6,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5876,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-03T14:00:00Z",
+   "home": "Chelsea",
+   "away": "Newcastle",
+   "u45": {
+    "chance": 0.8026,
+    "chance_source": "model",
+    "price": 1.21,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7598,
+    "chance_source": "market",
+    "price": 1.24,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.81,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6041,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-03T14:00:00Z",
+   "home": "Le Mans",
+   "away": "Lyon",
+   "u45": {
+    "chance": 0.8563,
+    "chance_source": "model",
+    "price": 1.1,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7337,
+    "chance_source": "market",
+    "price": 1.28,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.5,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-03T14:00:00Z",
+   "home": "Como",
+   "away": "Lecce",
+   "u45": {
+    "chance": 0.8702,
+    "chance_source": "model",
+    "price": 1.25,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.8463,
+    "chance_source": "market",
+    "price": 1.11,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.72,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6463,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-03T14:00:00Z",
+   "home": "Udinese",
+   "away": "Atalanta",
+   "u45": {
+    "chance": 0.8059,
+    "chance_source": "model",
+    "price": 1.17,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7382,
+    "chance_source": "market",
+    "price": 1.27,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.63,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5777,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-03T15:15:00Z",
+   "home": "Real Madrid",
+   "away": "Getafe",
+   "u45": {
+    "chance": 0.874,
+    "chance_source": "model",
+    "price": 1.42,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.9184,
+    "chance_source": "market",
+    "price": null,
+    "book": null,
+    "price_age": null,
+    "pick": true,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.75,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.7307,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-03T16:15:00Z",
+   "home": "Lille",
+   "away": "Strasbourg",
+   "u45": {
+    "chance": 0.8597,
+    "chance_source": "model",
+    "price": 1.12,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7368,
+    "chance_source": "market",
+    "price": 1.28,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.38,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5213,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-03T16:15:00Z",
+   "home": "Paris FC",
+   "away": "Le Havre",
+   "u45": {
+    "chance": 0.8586,
+    "chance_source": "model",
+    "price": 1.21,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.8202,
+    "chance_source": "market",
+    "price": 1.15,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.49,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6156,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "E0",
+   "kickoff": "2027-01-03T16:30:00Z",
+   "home": "Man City",
+   "away": "Tottenham",
+   "u45": {
+    "chance": 0.8577,
+    "chance_source": "model",
+    "price": 1.23,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7687,
+    "chance_source": "market",
+    "price": 1.22,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.81,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6187,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-03T17:00:00Z",
+   "home": "Parma",
+   "away": "Napoli",
+   "u45": {
+    "chance": 0.8845,
+    "chance_source": "model",
+    "price": 1.18,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7998,
+    "chance_source": "market",
+    "price": 1.18,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.7,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5777,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-03T17:30:00Z",
+   "home": "Malaga",
+   "away": "Elche",
+   "u45": {
+    "chance": 0.8204,
+    "chance_source": "model",
+    "price": 1.12,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7258,
+    "chance_source": "market",
+    "price": 1.3,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.51,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5305,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-03T17:30:00Z",
+   "home": "Santander",
+   "away": "Ath Bilbao",
+   "u45": {
+    "chance": 0.8093,
+    "chance_source": "model",
+    "price": 1.24,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7665,
+    "chance_source": "market",
+    "price": 1.23,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 2.0,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6312,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "F1",
+   "kickoff": "2027-01-03T19:45:00Z",
+   "home": "Lens",
+   "away": "Paris SG",
+   "u45": {
+    "chance": 0.8162,
+    "chance_source": "model",
+    "price": 1.27,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7796,
+    "chance_source": "market",
+    "price": 1.21,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.48,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.6538,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "I1",
+   "kickoff": "2027-01-03T19:45:00Z",
+   "home": "Bologna",
+   "away": "Juventus",
+   "u45": {
+    "chance": 0.8669,
+    "chance_source": "model",
+    "price": 1.07,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7131,
+    "chance_source": "market",
+    "price": 1.32,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.57,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": true,
+    "result": null,
+    "p_over25": 0.4372,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-03T20:00:00Z",
+   "home": "Celta",
+   "away": "La Coruna",
+   "u45": {
+    "chance": 0.8803,
+    "chance_source": "model",
+    "price": 1.08,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.733,
+    "chance_source": "market",
+    "price": 1.28,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.51,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.4642,
+    "reference": true,
+    "line": 10.5
+   }
+  },
+  {
+   "league": "SP1",
+   "kickoff": "2027-01-04T20:00:00Z",
+   "home": "Betis",
+   "away": "Alaves",
+   "u45": {
+    "chance": 0.8154,
+    "chance_source": "model",
+    "price": 1.15,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "twelve": {
+    "chance": 0.7538,
+    "chance_source": "market",
+    "price": 1.25,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null
+   },
+   "corners": {
+    "chance": null,
+    "chance_source": "market",
+    "price": 1.63,
+    "book": "unibet",
+    "price_age": 0.0,
+    "pick": false,
+    "result": null,
+    "p_over25": 0.5654,
     "reference": true,
     "line": 10.5
    }

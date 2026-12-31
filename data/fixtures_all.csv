@@ -1,1 +1,40 @@
-Div,Date,Time,HomeTeam,AwayTeam,AvgH,AvgD,AvgA,Avg>2.5,Avg<2.5,B365H,B365D,B365A,B365>2.5,B365<2.5,src_1x2,src_ou25,event_id,odds_u45,odds_o45
+Div,Date,Time,HomeTeam,AwayTeam,AvgH,AvgD,AvgA,Avg>2.5,Avg<2.5,B365H,B365D,B365A,B365>2.5,B365<2.5,src_1x2,src_ou25,event_id,odds_u45,odds_o45,tried_at
+E0,01/01/2027,20:00,Leeds,Everton,1.72,3.55,4.5,1.96,1.81,,,,,,unibet,unibet,13207f9928ae7f8b9c7649a7cd22d9db,1.09,6.75,2026-12-31T07:54:20Z
+I1,02/01/2027,11:30,Cagliari,Genoa,2.75,2.95,2.6,2.43,1.54,,,,,,unibet,unibet,af77ba575e7ab544baf7f063b89d1d3c,1.05,9.0,2026-12-31T07:54:20Z
+E0,02/01/2027,12:30,Brighton,Man United,1.77,3.8,3.9,1.56,2.38,,,,,,unibet,unibet,463e4b62d1ce56e5db8c960ad4543782,1.21,4.2,2026-12-31T07:54:20Z
+SP1,02/01/2027,13:00,Vallecano,Ath Madrid,4.7,3.85,1.67,1.66,2.16,,,,,,unibet,unibet,ff08e916069f446df13d7d0f27d89022,,,2026-12-31T07:54:20Z
+I1,02/01/2027,14:00,Fiorentina,Lazio,3.25,3.5,2.02,1.66,2.18,,,,,,unibet,unibet,19cd4e77eb4b0ccc0a46af26273d2cc6,1.17,4.75,2026-12-31T07:54:20Z
+I1,02/01/2027,14:00,Torino,Venezia,2.25,3.2,3.0,1.93,1.83,,,,,,unibet,unibet,cfbcaad691a9bb0dd489b71b3e36af54,1.1,6.5,2026-12-31T07:54:20Z
+E0,02/01/2027,15:00,Arsenal,Ipswich,1.16,7.0,14.0,1.4,2.88,,,,,,unibet,unibet,b8a1f873d3951ef7d81eac51e422e5e3,1.3,3.35,2026-12-31T07:54:20Z
+E0,02/01/2027,15:00,Brentford,Crystal Palace,1.58,4.0,5.0,1.57,2.32,,,,,,unibet,unibet,65fb374c9824e5fc73c075002d5bf2d9,1.19,4.4,2026-12-31T07:54:20Z
+E0,02/01/2027,15:00,Liverpool,Coventry,1.22,6.25,9.5,1.32,3.25,,,,,,unibet,unibet,0adfaae378e6b3c226a470a9b771409e,1.4,2.9,2026-12-31T07:54:20Z
+E0,02/01/2027,15:00,Nott'm Forest,Fulham,1.85,3.4,4.1,1.97,1.8,,,,,,unibet,unibet,cada5c8a52a62c6c13d3afe23ca1b4c5,1.09,6.75,2026-12-31T07:54:20Z
+E0,02/01/2027,15:00,Sunderland,Hull,1.92,3.3,3.9,2.2,1.65,,,,,,unibet,unibet,ffc65ae8ead9100f9beb4b2f1733b70f,1.07,8.0,2026-12-31T07:54:20Z
+SP1,02/01/2027,15:15,Levante,Valencia,2.55,3.25,2.7,1.88,1.88,,,,,,unibet,unibet,c2478bdbc2c0590f4acf60d1cc4c0f04,,,2026-12-31T07:54:20Z
+F1,02/01/2027,16:00,Brest,Marseille,2.55,3.45,2.48,1.65,2.18,,,,,,unibet,unibet,c44277ff0597923c6275930c59af3302,,,2026-12-31T07:54:20Z
+I1,02/01/2027,17:00,Roma,Frosinone,1.4,5.0,5.75,1.22,4.0,,,,,,unibet,unibet,548e3a827dcbe0ca258fc8b87c6cf651,1.57,2.33,2026-12-31T07:54:20Z
+E0,02/01/2027,17:30,Bournemouth,Aston Villa,2.25,3.5,2.85,1.61,2.28,,,,,,unibet,unibet,abc1f8407d11fdad443f46c5e26ae3ed,1.19,4.4,2026-12-31T07:54:20Z
+SP1,02/01/2027,17:30,Sociedad,Osasuna,1.64,4.0,4.8,1.66,2.17,,,,,,unibet,unibet,34def6f4750119856258d02831d6c9ea,,,2026-12-31T07:54:20Z
+I1,02/01/2027,19:45,Monza,Milan,4.7,3.8,1.64,1.72,2.08,,,,,,unibet,unibet,c56867f3f674ea9250a42bfb53903091,1.14,5.3,2026-12-31T07:54:20Z
+F1,02/01/2027,20:00,Lorient,Auxerre,1.68,3.6,4.6,2.0,1.77,,,,,,unibet,unibet,8f6ffa84b862696e58ac925c172d29dc,,,2026-12-31T07:54:20Z
+F1,02/01/2027,20:00,Monaco,Nice,1.86,3.55,3.7,1.66,2.16,,,,,,unibet,unibet,21f498137d04d93d35bf418f2a99467a,,,2026-12-31T07:54:20Z
+F1,02/01/2027,20:00,Toulouse,Angers,1.48,4.25,5.75,1.58,2.32,,,,,,unibet,unibet,4090dc4cb10ca182aaeceebaf1ec4eea,,,2026-12-31T07:54:20Z
+F1,02/01/2027,20:00,Troyes,Rennes,3.4,3.65,1.94,1.61,2.25,,,,,,unibet,unibet,906346f7b6b9a79b8e1995cdcbfc8120,,,2026-12-31T07:54:20Z
+SP1,02/01/2027,20:00,Espanol,Barcelona,14.0,8.0,1.14,1.23,3.95,,,,,,unibet,unibet,4702c08839779282168d2aa43c5574e3,1.53,2.43,2026-12-31T07:54:20Z
+I1,03/01/2027,11:30,Inter,Sassuolo,1.2,6.5,10.5,1.32,3.25,,,,,,unibet,unibet,4a44ba4af189b53114dec27d2732e98e,1.38,2.95,2026-12-31T07:54:20Z
+SP1,03/01/2027,13:00,Villarreal,Sevilla,1.89,3.7,3.6,1.6,2.28,,,,,,unibet,unibet,53155e04237a95a51fdf43b877839d10,,,2026-12-31T07:54:20Z
+E0,03/01/2027,14:00,Chelsea,Newcastle,1.75,3.85,4.0,1.56,2.38,,,,,,unibet,unibet,6776264263d5e568f589adf3611aea7b,1.21,4.2,2026-12-31T07:54:20Z
+F1,03/01/2027,14:00,Le Mans,Lyon,3.75,3.45,1.88,1.88,1.88,,,,,,unibet,unibet,16d4202a7f755779fa815ff5d73699b1,,,2026-12-31T07:54:20Z
+I1,03/01/2027,14:00,Como,Lecce,1.24,6.0,9.0,1.45,2.65,,,,,,unibet,unibet,e38c9cf0c412a729c225fa2b844f4ee4,1.25,3.75,2026-12-31T07:54:20Z
+I1,03/01/2027,14:00,Udinese,Atalanta,3.1,3.5,2.07,1.63,2.23,,,,,,unibet,unibet,59cacc326bd8d731bcd2319bd9a58cd2,1.17,4.7,2026-12-31T07:54:20Z
+SP1,03/01/2027,15:15,Real Madrid,Getafe,1.07,11.5,23.0,1.29,3.5,,,,,,unibet,unibet,fc024ad509a94c943ee4a8f95afbd47a,1.42,2.8,2026-12-31T07:54:20Z
+F1,03/01/2027,16:15,Lille,Strasbourg,1.84,3.5,3.9,1.8,1.96,,,,,,unibet,unibet,98c1ced08a0ac8a0b3456f9d863eaae4,,,2026-12-31T07:54:20Z
+F1,03/01/2027,16:15,Paris FC,Le Havre,1.3,5.1,8.0,1.53,2.45,,,,,,unibet,unibet,21a1e2ea6ee3772f08e760905c541ce9,,,2026-12-31T07:54:20Z
+E0,03/01/2027,16:30,Man City,Tottenham,1.63,4.0,4.6,1.51,2.45,,,,,,unibet,unibet,71ae98755d91051c7f0644ef3f811520,1.23,4.0,2026-12-31T07:54:20Z
+I1,03/01/2027,17:00,Parma,Napoli,7.5,4.6,1.36,1.63,2.23,,,,,,unibet,unibet,a4b6f876d00cf267fe28f4bca33b3f4e,1.18,4.6,2026-12-31T07:54:20Z
+SP1,03/01/2027,17:30,Malaga,Elche,2.45,3.4,2.7,1.77,2.0,,,,,,unibet,unibet,b8be5d6fc3274b3e4ab7f0d8b405a186,,,2026-12-31T07:54:20Z
+SP1,03/01/2027,17:30,Santander,Ath Bilbao,4.3,4.0,1.7,1.49,2.55,,,,,,unibet,unibet,b5903f892ee330960d3215c42390d6af,1.24,3.9,2026-12-31T07:54:20Z
+F1,03/01/2027,19:45,Lens,Paris SG,4.6,4.2,1.6,1.43,2.7,,,,,,unibet,unibet,38cfbed2cdabbe641819359c89c516a3,1.27,3.65,2026-12-31T07:54:20Z
+I1,03/01/2027,19:45,Bologna,Juventus,3.75,3.2,1.96,2.15,1.67,,,,,,unibet,unibet,b55726d50de69aed81b7f557d280e5fe,1.07,7.5,2026-12-31T07:54:20Z
+SP1,03/01/2027,20:00,Celta,La Coruna,1.83,3.5,4.2,2.02,1.75,,,,,,unibet,unibet,6c6e37e9f543534624f7d133c221021f,,,2026-12-31T07:54:20Z
+SP1,04/01/2027,20:00,Betis,Alaves,1.7,3.8,4.6,1.66,2.16,,,,,,unibet,unibet,efabfbb5bd7d70d3ca419c19f0080f97,,,2026-12-31T07:54:20Z
