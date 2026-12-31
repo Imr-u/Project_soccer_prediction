@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-30T13:46:57Z",
+  "generated": "2026-12-31T00:33:24Z",
   "model": "corners-v3",
   "line": 10.5,
   "legs": 3,
   "stale_hours": 24,
   "summary": {
     "weeks_won": 4,
-    "weeks_lost": 3,
-    "weeks_pending": 1,
+    "weeks_lost": 4,
+    "weeks_pending": 0,
     "weeks_void": 0,
-    "win_rate": 0.571
+    "win_rate": 0.5
   },
   "backtest": {
     "since": "2019-2020",
@@ -26,7 +26,7 @@
       "model": "corners-v3",
       "line": 10.5,
       "announced_at": "2026-12-29T08:59:23Z",
-      "status": "pending",
+      "status": "lost",
       "games_total": 10,
       "picks": [
         {
@@ -51,9 +51,9 @@
           "p_over25": 0.5133,
           "odds": 1.66,
           "age_hours": 4.1,
-          "result": "pending",
-          "corners": null,
-          "provisional": false
+          "result": "over",
+          "corners": 19,
+          "provisional": true
         },
         {
           "date": "2026-12-29",
@@ -170,8 +170,8 @@
           "p_over25": 0.5133,
           "picked": true,
           "odds": 1.66,
-          "result": "pending",
-          "corners": null
+          "result": "over",
+          "corners": 19
         },
         {
           "date": "2026-12-30",
