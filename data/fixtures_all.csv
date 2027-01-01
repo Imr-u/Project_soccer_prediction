@@ -1,5 +1,4 @@
 Div,Date,Time,HomeTeam,AwayTeam,AvgH,AvgD,AvgA,Avg>2.5,Avg<2.5,B365H,B365D,B365A,B365>2.5,B365<2.5,src_1x2,src_ou25,event_id,odds_u45,odds_o45,tried_at
-E0,01/01/2027,20:00,Leeds,Everton,1.79,3.5,4.5,2.01,1.75,1.8,3.5,4.75,2,1.8,football-data,football-data,13207f9928ae7f8b9c7649a7cd22d9db,1.09,6.75,2026-12-31T07:54:20Z
 I1,02/01/2027,11:30,Cagliari,Genoa,2.68,2.95,2.83,2.48,1.51,2.7,3,2.88,2.5,1.53,football-data,football-data,af77ba575e7ab544baf7f063b89d1d3c,1.05,9.0,2026-12-31T07:54:20Z
 E0,02/01/2027,12:30,Brighton,Man United,1.8,3.97,3.87,1.5,2.49,1.83,4,3.9,1.53,2.5,football-data,football-data,463e4b62d1ce56e5db8c960ad4543782,1.21,4.2,2026-12-31T07:54:20Z
 SP1,02/01/2027,13:00,Vallecano,Ath Madrid,4.7,3.93,1.67,1.68,2.1,5,4,1.67,1.73,2.1,football-data,football-data,ff08e916069f446df13d7d0f27d89022,,,2026-12-31T07:54:20Z
