@@ -43,7 +43,7 @@ def read_log(path):
 def check_log(log):
     problems, seen = [], set()
     for r in log:
-        key = (r["season"], r["home"], r["away"])
+        key = (r["model"], r["season"], r["home"], r["away"])
         if key in seen:
             problems.append(f"duplicate game in 12 log: {r['home']} v {r['away']} ({r['season']})")
         seen.add(key)
@@ -137,11 +137,19 @@ def evaluate(log, results, now, odds=None):
                       "stale": any(p["age_hours"] is not None and abs(p["age_hours"]) > STALE_HOURS for p in picks),
                       "odds": round_odds("twelve", [p["odds"] for p in picks], covered(odds, "twelve", rows), announced),
                       "games": games})
+    latest = {}                                  # game -> (announced_at, model) of its newest round
+    for r in sorted(log, key=lambda r: r["announced_at"]):
+        latest[(r["season"], r["home"], r["away"])] = r["model"]
+    for w in weeks:
+        rows = batches[(w["model"], w["id"])]
+        if any(latest[(r["season"], r["home"], r["away"])] != w["model"] for r in rows):
+            w.update(status="replaced", played=False)
     weeks.sort(key=lambda w: (w["picks"][0]["date"] if w["picks"] else "", w["announced_at"]), reverse=True)
     return weeks
 
 
 def summarize(weeks):
+    weeks = [w for w in weeks if w["status"] != "replaced"]
     played = [w for w in weeks if w["played"]]
     skipped = [w for w in weeks if not w["played"]]
     won = sum(w["status"] == "won" for w in played)
@@ -172,7 +180,7 @@ def main():
     weeks = evaluate(log, all_results(), now, load_odds())
     out = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "legs": LEGS, "stale_hours": STALE_HOURS,
            "summary": summarize(weeks),
-           "rule": "4 games with the highest market chance of no draw; played only when the round's win chance "
+           "rule": "4 games with the highest market chance of no draw, priced 1.20 or more; played only when the round's win chance "
                    "is at or above the median of earlier rounds", "weeks": weeks}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

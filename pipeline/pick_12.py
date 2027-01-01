@@ -33,6 +33,7 @@ from update_results import ALPHA_SOURCE
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "data" / "fixtures.csv"
 LEGS = 4
+MIN_PRICE = 1.20           # a 12 leg priced below this (or with no price) is never picked
 WEEK_SIZE = 10
 FULL_SEASON_WEEKS = 38
 WARMUP_WEEKS = 20          # rounds of history needed before the median cutoff exists

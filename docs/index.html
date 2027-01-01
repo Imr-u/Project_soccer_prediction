@@ -56,7 +56,7 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:800}
 .ring .n{font-size:1.9rem;font-weight:800;line-height:1}.ring p{margin:2px 0;color:var(--mut);font-size:.9rem}
 .strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chip{padding:5px 9px;border-radius:8px;font-size:.78rem;font-weight:600;background:var(--mut);color:#fff}
-.chip.won{background:var(--gd);color:#fff}.chip.lost{background:var(--red)}.chip.practice,.chip.skipped{background:transparent;color:var(--mut);border:1.5px dashed var(--mut)}
+.chip.won{background:var(--gd);color:#fff}.chip.lost{background:var(--red)}.chip.replaced,.chip.practice,.chip.skipped{background:transparent;color:var(--mut);border:1.5px dashed var(--mut)}
 details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
 summary{cursor:pointer;display:flex;justify-content:space-between;font-weight:600}
 .row .ltag{align-self:center;flex:none}.row .ltag+span{margin-right:auto}
@@ -209,7 +209,7 @@ function fixture(g,ob){
   return f}
 
 /* rounds still being played, nearest first; with none, the latest one */
-const open=w=>(w.outcome||w.status)==="pending";
+const open=w=>w.status!=="replaced"&&(w.outcome||w.status)==="pending";
 const startOf=w=>(w.games||w.picks).map(g=>g.date+g.time).sort()[0];
 const liveRounds=ws=>{const l=ws.filter(open).sort((a,b)=>startOf(a).localeCompare(startOf(b)));return l.length?l:ws.slice(0,1)};
 const span=w=>{const ds=(w.games||w.picks).map(g=>g.date).sort(),f=d=>day(d,{weekday:"short",day:"numeric",month:"short"});
@@ -329,7 +329,7 @@ function renderCornerRecord(d){
  catch(e){$("#c-now").replaceChildren(el("p","note","No corner picks yet, or the data couldn't load. Check back after the next update."));$("#record-c").replaceChildren(el("p","note","No corner record yet."))}})();
 
 /* ---- the "12" market (picks12.json): a market ranking, not a model ---- */
-const TLABEL={won:"Won, +1",lost:"Lost",pending:"In progress",void:"Void",skipped:"Skipped"};
+const TLABEL={won:"Won, +1",lost:"Lost",pending:"In progress",void:"Void",skipped:"Skipped",replaced:"Replaced"};
 const TRES={win:"under",loss:"over"};
 function verdictPill(w){
   if(w.verdict==="PLAY")return el("span","pill","PLAY");
@@ -362,6 +362,7 @@ function tround(w,d){
     .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   games.forEach(g=>b.append(tfix(g,w,d)));
   if(w.status==="skipped")b.append(el("p","note","Not played, so it costs nothing. It would have been: "+w.outcome+"."));
+  if(w.status==="replaced")b.append(el("p","note","Replaced before kickoff by the 1.20 minimum-price rule. Not counted."));
   return b}
 function tdetail(w){
   const b=el("div",w.status==="skipped"?"muted":"");
@@ -370,6 +371,7 @@ function tdetail(w){
     rt.append(TRES[p.result]?el("span","res "+TRES[p.result],(p.result==="win"?"✓ ":"✗ ")+(p.score?fs(p.score):"")):el("span",null,p.result==="void"?"postponed":"pending"),p.odds!=null?" · @ "+p.odds.toFixed(2):" · no price");
     r.append(ltag(p),el("span",null,p.home+" v "+p.away),rt);mark(r,p);b.append(r)});
   if(w.status==="skipped")b.append(el("p","note","Not played, so it costs nothing. It would have been: "+w.outcome+"."));
+  if(w.status==="replaced")b.append(el("p","note","Replaced before kickoff by the 1.20 minimum-price rule. Not counted."));
   return b}
 function renderTwelve(d){
   const now=$("#t-now"),rec=$("#t-record"),strip=$("#t-strip"),rounds=$("#t-rounds");
@@ -399,7 +401,7 @@ const lineOf=g=>g.corners_line??11,bookOf=(g,k)=>g.book==="unibet"?"Unibet":k===
 const MAX_GAMES=25,MAX_LEGS=4;
 function findCombos(games,target,tol){
   const lo=target*(1-tol)-1e-9,hi=target*(1+tol)+1e-9;
-  const opts=games.map(g=>LEGS.filter(l=>g[l[0]]!=null&&g[l[0]]>1.0).map(l=>({g,k:l[0],lab:l[0]==="corners"?"Under "+lineOf(g).toFixed(1)+" corners":l[1],book:bookOf(g,l[0]),short:l[3],price:g[l[0]],p:g[l[2]]})))
+  const opts=games.map(g=>LEGS.filter(l=>g[l[0]]!=null&&g[l[0]]>1.0&&!(l[0]==="o12"&&g[l[0]]<1.2)).map(l=>({g,k:l[0],lab:l[0]==="corners"?"Under "+lineOf(g).toFixed(1)+" corners":l[1],book:bookOf(g,l[0]),short:l[3],price:g[l[0]],p:g[l[2]]})))
     .filter(o=>o.length).sort((a,b)=>Math.max(...b.map(chanceOf))-Math.max(...a.map(chanceOf))).slice(0,MAX_GAMES);
   const order=(a,b)=>a.dist-b.dist||a.cor-b.cor||b.ph-a.ph||a.c.length-b.c.length;
   let best=[],count=0;const cur=[];

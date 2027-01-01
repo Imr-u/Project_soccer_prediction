@@ -18,7 +18,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pick_12 import LEGS, WEEK_SIZE, market
+from odds_lookup import load_odds
+from pick_12 import LEGS, MIN_PRICE, WEEK_SIZE, market
 from pick_model import kickoff_utc, parse_date, season_of
 from leagues import LEAGUES
 from pooled import append_log, due_rounds, pooled_cutoff
@@ -26,7 +27,7 @@ from pooled import append_log, due_rounds, pooled_cutoff
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "data" / "fixtures_all.csv"
 LOG = ROOT / "data" / "picks12_log.csv"
-MODEL_NAME = "picks12-v1"
+MODEL_NAME = "picks12-v2"        # v2: minimum leg price MIN_PRICE at Unibet
 MIN_GAMES = 8
 LOG_FIELDS = ["batch_id", "model", "announced_at", "season", "date", "time", "home", "away",
               "p_no_draw", "rank", "picked", "p_week", "cutoff", "verdict", "short", "league", "source"]
@@ -45,9 +46,19 @@ def verdict_for(p_week, cutoff):
     return "PLAY" if p_week >= cutoff else "SKIP"
 
 
-def announce(now, cutoff, fixtures_path=FIXTURES, log_path=LOG, only=None):
+def unibet_prices():
+    """{(season, home, away): 12 price} from the stored Unibet table."""
+    out = {}
+    for (book, season, home, away), row in load_odds().items():
+        if book == "unibet" and row.get("odds_12"):
+            out[(season, home, away)] = float(row["odds_12"])
+    return out
+
+
+def announce(now, cutoff, fixtures_path=FIXTURES, log_path=LOG, only=None, prices=None, replace=False):
     log = read_log(log_path)
-    known = {(r["season"], r["home"], r["away"]) for r in log}
+    known = {(r["season"], r["home"], r["away"]) for r in log
+             if not replace or r["model"] == MODEL_NAME}   # replace: games logged under an older model are redone
     if not Path(fixtures_path).exists():
         print("No fixtures file yet, nothing to announce")
         return "none"
@@ -78,14 +89,20 @@ def announce(now, cutoff, fixtures_path=FIXTURES, log_path=LOG, only=None):
         print(f"Only {len(eligible)} games with odds have not kicked off (need {MIN_GAMES}); skipping this round")
         return "skipped"
 
-    ranked = sorted(eligible, key=lambda g: (-g["p"], g["kickoff"], g["home"]))
+    def priced(g):                                     # prices=None means no floor
+        return prices is None or prices.get((g["season"], g["home"], g["away"]), 0) >= MIN_PRICE
+
+    if sum(priced(g) for g in eligible) < LEGS:
+        print(f"Fewer than {LEGS} games priced {MIN_PRICE:.2f} or more; no 12 round")
+        return "skipped"
+    ranked = sorted(eligible, key=lambda g: (not priced(g), -g["p"], g["kickoff"], g["home"]))
     for i, g in enumerate(ranked, start=1):
         g["rank"], g["picked"] = i, int(i <= LEGS)
     p_week = math.prod(g["p"] for g in ranked[:LEGS])
     verdict = verdict_for(p_week, cutoff)
 
     batch_id = min(g["date"] for g in games).isoformat()
-    taken = {r["batch_id"] for r in log if r["model"] == MODEL_NAME}
+    taken = {r["batch_id"] for r in log}
     base, suffix = batch_id, 1
     while batch_id in taken:
         suffix += 1
@@ -110,19 +127,29 @@ def announce(now, cutoff, fixtures_path=FIXTURES, log_path=LOG, only=None):
     return "announced"
 
 
+def parse_date_iso(text):
+    return datetime.strptime(text, "%Y-%m-%d").date()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", help="override the current time for testing, e.g. 2026-12-19T10:00:00Z")
     ap.add_argument("--force", action="store_true", help="announce on a day other than Tuesday or Friday")
+    ap.add_argument("--replace-from", help="one-off: redo rounds logged under an older model, games from this date")
     args = ap.parse_args()
     now = (datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now
            else datetime.now(timezone.utc))
     try:
-        rounds = due_rounds(now, FIXTURES, args.force)
+        rounds = due_rounds(now, FIXTURES, args.force or bool(args.replace_from))
+        if args.replace_from:
+            start = parse_date_iso(args.replace_from)
+            rounds = [[r for r in rows if parse_date(r["Date"]) >= start] for rows in rounds]
+        prices = unibet_prices()
         if not rounds:
             print("No round is due")
         for rows in rounds:
-            announce(now, pooled_cutoff({r["Div"] for r in rows}), only=rows)
+            announce(now, pooled_cutoff({r["Div"] for r in rows}, MIN_PRICE), only=rows, prices=prices,
+                     replace=bool(args.replace_from))
     except (ValueError, KeyError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

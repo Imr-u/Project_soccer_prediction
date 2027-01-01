@@ -64,12 +64,16 @@ def history_rounds(matches):
     return out
 
 
-def pooled_cutoff(divs=None):
+def pooled_cutoff(divs=None, min_price=0):
     """Median 4-leg win chance over past pooled rounds (None until there is enough history)."""
     matches = []
     for lg in [l for d, l in LEAGUES.items() if not divs or d in divs]:
         matches += load_matches(lg.results_dir)
-    return history_cutoff(evaluate(history_rounds(matches)))
+    rounds = history_rounds(matches)
+    if min_price:                          # history prices are estimated from 1X2 odds
+        rounds = [{**w, "games": [g for g in w["games"] if g["price"] >= min_price]} for w in rounds]
+        rounds = [w for w in rounds if len(w["games"]) >= LEGS]
+    return history_cutoff(evaluate(rounds))
 
 
 def append_log(path, fields, rows):

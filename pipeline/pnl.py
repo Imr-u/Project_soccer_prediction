@@ -107,7 +107,7 @@ def build(root, book, now):
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
         for w in data["weeks"]:
-            if w["status"] == "skipped":
+            if w["status"] in ("skipped", "replaced"):
                 continue
             wbook = price_book(market, w)
             wl = []
