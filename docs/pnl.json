@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T13:59:04Z",
+  "generated": "2027-01-01T00:51:09Z",
   "bookmaker": "1xbet",
   "stake": "1 unit per leg and per weekly accumulator; void or pushed leg = odds 1.0",
   "clv_note": "clv = price taken / same bookmaker's last pre-kickoff price - 1 (margin on both sides); clv_novig = price taken x fair closing probability - 1 (margin removed with the closing Over); only for rounds in the OddsPapi backfill",
@@ -331,6 +331,16 @@
     {
       "market": "goals",
       "model": "baseline-v2",
+      "id": "2027-01-05",
+      "book": "unibet",
+      "status": "pending",
+      "acc_odds": null,
+      "profit": null,
+      "unpriced": false
+    },
+    {
+      "market": "goals",
+      "model": "baseline-v2",
       "id": "2027-01-01",
       "book": "unibet",
       "status": "pending",
@@ -427,6 +437,17 @@
       "acc_odds": 2.412,
       "profit": -1.0,
       "unpriced": false
+    },
+    {
+      "market": "corners",
+      "model": "corners-v3",
+      "id": "2027-01-05",
+      "book": "unibet",
+      "status": "pending",
+      "acc_odds": null,
+      "profit": null,
+      "unpriced": false,
+      "line": 10.5
     },
     {
       "market": "corners",
