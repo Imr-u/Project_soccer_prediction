@@ -1,8 +1,9 @@
 {
- "generated": "2027-01-01T00:51:06+00:00",
+ "generated": "2027-01-01T06:57:38+00:00",
  "stale_hours": 24,
  "games": [
   {
+   "league": "E0",
    "home": "Leeds",
    "away": "Everton",
    "season": "2026-2027",
@@ -17,11 +18,32 @@
    "p_corners": null,
    "p_no_draw_market": 0.7321,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "I1",
+   "home": "Cagliari",
+   "away": "Genoa",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T11:30:00+00:00",
+   "u45": 1.05,
+   "o12": 1.36,
+   "corners": 1.49,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8961,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.6818,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
    "home": "Brighton",
    "away": "Man United",
    "season": "2026-2027",
@@ -36,11 +58,72 @@
    "p_corners": null,
    "p_no_draw_market": 0.7637,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "SP1",
+   "home": "Vallecano",
+   "away": "Ath Madrid",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T13:00:00+00:00",
+   "u45": 1.16,
+   "o12": 1.24,
+   "corners": 1.67,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8198,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7613,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Fiorentina",
+   "away": "Lazio",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T14:00:00+00:00",
+   "u45": 1.17,
+   "o12": 1.27,
+   "corners": 1.67,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8029,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7556,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Torino",
+   "away": "Venezia",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T14:00:00+00:00",
+   "u45": 1.1,
+   "o12": 1.32,
+   "corners": 1.5,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8699,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7107,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
    "home": "Arsenal",
    "away": "Ipswich",
    "season": "2026-2027",
@@ -55,11 +138,12 @@
    "p_corners": null,
    "p_no_draw_market": 0.8765,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "E0",
    "home": "Brentford",
    "away": "Crystal Palace",
    "season": "2026-2027",
@@ -74,11 +158,12 @@
    "p_corners": null,
    "p_no_draw_market": 0.7808,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "E0",
    "home": "Liverpool",
    "away": "Coventry",
    "season": "2026-2027",
@@ -93,11 +178,12 @@
    "p_corners": null,
    "p_no_draw_market": 0.8583,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "E0",
    "home": "Nott'm Forest",
    "away": "Fulham",
    "season": "2026-2027",
@@ -112,11 +198,12 @@
    "p_corners": null,
    "p_no_draw_market": 0.7309,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "E0",
    "home": "Sunderland",
    "away": "Hull",
    "season": "2026-2027",
@@ -131,11 +218,72 @@
    "p_corners": null,
    "p_no_draw_market": 0.7145,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "SP1",
+   "home": "Levante",
+   "away": "Valencia",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T15:15:00+00:00",
+   "u45": 1.1,
+   "o12": 1.32,
+   "corners": 1.47,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8613,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7139,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "F1",
+   "home": "Brest",
+   "away": "Marseille",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T16:00:00+00:00",
+   "u45": 1.16,
+   "o12": 1.28,
+   "corners": 1.4,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8213,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7353,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Roma",
+   "away": "Frosinone",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T17:00:00+00:00",
+   "u45": 1.57,
+   "o12": 1.15,
+   "corners": 1.97,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.7062,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.8235,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
    "home": "Bournemouth",
    "away": "Aston Villa",
    "season": "2026-2027",
@@ -150,11 +298,192 @@
    "p_corners": null,
    "p_no_draw_market": 0.7414,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "SP1",
+   "home": "Sociedad",
+   "away": "Osasuna",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T17:30:00+00:00",
+   "u45": 1.16,
+   "o12": 1.23,
+   "corners": 1.73,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.806,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7726,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Monza",
+   "away": "Milan",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T19:45:00+00:00",
+   "u45": 1.14,
+   "o12": 1.24,
+   "corners": 1.35,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8205,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7507,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "F1",
+   "home": "Lorient",
+   "away": "Auxerre",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T20:00:00+00:00",
+   "u45": 1.08,
+   "o12": 1.26,
+   "corners": 1.43,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8819,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7426,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "F1",
+   "home": "Monaco",
+   "away": "Nice",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T20:00:00+00:00",
+   "u45": 1.16,
+   "o12": 1.27,
+   "corners": 1.53,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8194,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7473,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "F1",
+   "home": "Toulouse",
+   "away": "Angers",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T20:00:00+00:00",
+   "u45": 1.19,
+   "o12": 1.2,
+   "corners": 1.56,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8386,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7899,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "F1",
+   "home": "Troyes",
+   "away": "Rennes",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T20:00:00+00:00",
+   "u45": 1.18,
+   "o12": 1.26,
+   "corners": 1.51,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.7684,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7504,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "SP1",
+   "home": "Espanol",
+   "away": "Barcelona",
+   "season": "2026-2027",
+   "kickoff": "2027-01-02T20:00:00+00:00",
+   "u45": 1.53,
+   "o12": 1.07,
+   "corners": 1.66,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.7953,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.8819,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Inter",
+   "away": "Sassuolo",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T11:30:00+00:00",
+   "u45": 1.38,
+   "o12": 1.1,
+   "corners": 1.7,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.7275,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.8614,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "SP1",
+   "home": "Villarreal",
+   "away": "Sevilla",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T13:00:00+00:00",
+   "u45": 1.18,
+   "o12": 1.26,
+   "corners": 1.6,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8235,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7519,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
    "home": "Chelsea",
    "away": "Newcastle",
    "season": "2026-2027",
@@ -169,11 +498,132 @@
    "p_corners": null,
    "p_no_draw_market": 0.7627,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
    },
    "stale": false
   },
   {
+   "league": "F1",
+   "home": "Le Mans",
+   "away": "Lyon",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T14:00:00+00:00",
+   "u45": 1.1,
+   "o12": 1.28,
+   "corners": 1.5,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8563,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7298,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Como",
+   "away": "Lecce",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T14:00:00+00:00",
+   "u45": 1.25,
+   "o12": 1.11,
+   "corners": 1.72,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8702,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.8459,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Udinese",
+   "away": "Atalanta",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T14:00:00+00:00",
+   "u45": 1.17,
+   "o12": 1.27,
+   "corners": 1.63,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8059,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7413,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "SP1",
+   "home": "Real Madrid",
+   "away": "Getafe",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T15:15:00+00:00",
+   "u45": 1.42,
+   "o12": null,
+   "corners": 1.75,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.874,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.9164,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "F1",
+   "home": "Lille",
+   "away": "Strasbourg",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T16:15:00+00:00",
+   "u45": 1.12,
+   "o12": 1.28,
+   "corners": 1.38,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8597,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7323,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "F1",
+   "home": "Paris FC",
+   "away": "Le Havre",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T16:15:00+00:00",
+   "u45": 1.21,
+   "o12": 1.15,
+   "corners": 1.49,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8586,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.8204,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
    "home": "Man City",
    "away": "Tottenham",
    "season": "2026-2027",
@@ -188,7 +638,547 @@
    "p_corners": null,
    "p_no_draw_market": 0.7733,
    "age_hours": {
-    "unibet": 16.9
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Parma",
+   "away": "Napoli",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T17:00:00+00:00",
+   "u45": 1.18,
+   "o12": 1.18,
+   "corners": 1.7,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8845,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.8046,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "SP1",
+   "home": "Malaga",
+   "away": "Elche",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T17:30:00+00:00",
+   "u45": 1.12,
+   "o12": 1.3,
+   "corners": 1.51,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8204,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7313,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "SP1",
+   "home": "Santander",
+   "away": "Ath Bilbao",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T17:30:00+00:00",
+   "u45": 1.24,
+   "o12": 1.23,
+   "corners": 2.0,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8093,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7771,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "F1",
+   "home": "Lens",
+   "away": "Paris SG",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T19:45:00+00:00",
+   "u45": 1.27,
+   "o12": 1.21,
+   "corners": 1.48,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8162,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7877,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Bologna",
+   "away": "Juventus",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T19:45:00+00:00",
+   "u45": 1.07,
+   "o12": 1.32,
+   "corners": 1.57,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8669,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7217,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "SP1",
+   "home": "Celta",
+   "away": "La Coruna",
+   "season": "2026-2027",
+   "kickoff": "2027-01-03T20:00:00+00:00",
+   "u45": 1.08,
+   "o12": 1.28,
+   "corners": 1.51,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8803,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7282,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "SP1",
+   "home": "Betis",
+   "away": "Alaves",
+   "season": "2026-2027",
+   "kickoff": "2027-01-04T20:00:00+00:00",
+   "u45": 1.15,
+   "o12": 1.25,
+   "corners": 1.63,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8154,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7665,
+   "age_hours": {
+    "unibet": 23.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Genoa",
+   "away": "Monza",
+   "season": "2026-2027",
+   "kickoff": "2027-01-05T17:30:00+00:00",
+   "u45": 1.08,
+   "o12": 1.3,
+   "corners": 1.38,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8336,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7165,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Venezia",
+   "away": "Roma",
+   "season": "2026-2027",
+   "kickoff": "2027-01-05T17:30:00+00:00",
+   "u45": 1.21,
+   "o12": 1.2,
+   "corners": 1.47,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.845,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7837,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Arsenal",
+   "away": "Brentford",
+   "season": "2026-2027",
+   "kickoff": "2027-01-05T19:30:00+00:00",
+   "u45": 1.2,
+   "o12": 1.2,
+   "corners": 1.68,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8527,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7849,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Brighton",
+   "away": "Bournemouth",
+   "season": "2026-2027",
+   "kickoff": "2027-01-05T19:30:00+00:00",
+   "u45": 1.19,
+   "o12": 1.23,
+   "corners": 1.65,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8755,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7606,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Everton",
+   "away": "Aston Villa",
+   "season": "2026-2027",
+   "kickoff": "2027-01-05T19:30:00+00:00",
+   "u45": 1.15,
+   "o12": 1.29,
+   "corners": 1.63,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8227,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7285,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Nott'm Forest",
+   "away": "Hull",
+   "season": "2026-2027",
+   "kickoff": "2027-01-05T19:30:00+00:00",
+   "u45": 1.13,
+   "o12": 1.23,
+   "corners": 1.65,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8653,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7634,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Milan",
+   "away": "Fiorentina",
+   "season": "2026-2027",
+   "kickoff": "2027-01-05T19:45:00+00:00",
+   "u45": 1.14,
+   "o12": 1.27,
+   "corners": 1.38,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8368,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7451,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Sunderland",
+   "away": "Liverpool",
+   "season": "2026-2027",
+   "kickoff": "2027-01-05T20:15:00+00:00",
+   "u45": 1.16,
+   "o12": 1.24,
+   "corners": 1.57,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8652,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7573,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Juventus",
+   "away": "Torino",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T11:30:00+00:00",
+   "u45": 1.11,
+   "o12": 1.22,
+   "corners": 1.53,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.846,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7707,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Frosinone",
+   "away": "Bologna",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T14:00:00+00:00",
+   "u45": 1.22,
+   "o12": 1.27,
+   "corners": 1.82,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.7642,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7401,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Lecce",
+   "away": "Parma",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T14:00:00+00:00",
+   "u45": 1.07,
+   "o12": 1.3,
+   "corners": 1.49,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8665,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7219,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Atalanta",
+   "away": "Como",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T17:00:00+00:00",
+   "u45": 1.28,
+   "o12": 1.25,
+   "corners": 1.5,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8322,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7516,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Crystal Palace",
+   "away": "Chelsea",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T19:30:00+00:00",
+   "u45": 1.17,
+   "o12": 1.26,
+   "corners": 1.64,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.7669,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7469,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Fulham",
+   "away": "Tottenham",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T19:30:00+00:00",
+   "u45": 1.14,
+   "o12": 1.28,
+   "corners": 1.78,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8933,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7324,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Ipswich",
+   "away": "Coventry",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T19:30:00+00:00",
+   "u45": 1.15,
+   "o12": 1.28,
+   "corners": 1.47,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.7932,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7324,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Lazio",
+   "away": "Inter",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T19:45:00+00:00",
+   "u45": 1.2,
+   "o12": 1.27,
+   "corners": 1.49,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.7167,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7372,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Leeds",
+   "away": "Man City",
+   "season": "2026-2027",
+   "kickoff": "2027-01-06T20:15:00+00:00",
+   "u45": 1.15,
+   "o12": 1.27,
+   "corners": 1.55,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8557,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7406,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Sassuolo",
+   "away": "Udinese",
+   "season": "2026-2027",
+   "kickoff": "2027-01-07T17:30:00+00:00",
+   "u45": 1.11,
+   "o12": 1.3,
+   "corners": 1.45,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8237,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.726,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "I1",
+   "home": "Napoli",
+   "away": "Cagliari",
+   "season": "2026-2027",
+   "kickoff": "2027-01-07T19:45:00+00:00",
+   "u45": 1.15,
+   "o12": 1.19,
+   "corners": 1.61,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.9026,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7885,
+   "age_hours": {
+    "unibet": 6.1
+   },
+   "stale": false
+  },
+  {
+   "league": "E0",
+   "home": "Man United",
+   "away": "Newcastle",
+   "season": "2026-2027",
+   "kickoff": "2027-01-07T20:00:00+00:00",
+   "u45": 1.24,
+   "o12": 1.25,
+   "corners": 1.75,
+   "corners_line": 10.5,
+   "book": "unibet",
+   "p_u45": 0.8087,
+   "p_o12": null,
+   "p_corners": null,
+   "p_no_draw_market": 0.7506,
+   "age_hours": {
+    "unibet": 6.1
    },
    "stale": false
   }
