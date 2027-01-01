@@ -20,10 +20,11 @@ from pathlib import Path
 
 from odds_lookup import ODDS_DIR, _ts, load_odds
 from pick_12 import market
-from pick_model import UNDER_MAX, RatingState, kickoff_utc, load_results, parse_date, poisson_cdf, season_of
+from pooled import all_results
+from pick_model import UNDER_MAX, RatingState, kickoff_utc, parse_date, poisson_cdf, season_of
 
 ROOT = Path(__file__).resolve().parent.parent
-FIXTURES = ROOT / "data" / "fixtures.csv"
+FIXTURES = ROOT / "data" / "fixtures_all.csv"
 OUT = ROOT / "docs" / "combos.json"
 STALE_HOURS = 24
 ALIASES = {"home": ("HomeTeam", "home", "Home"), "away": ("AwayTeam", "away", "Away"),
@@ -80,13 +81,15 @@ def build_games(fixture_rows, odds, state, now):
             corner_column, corner_line = "odds_u105", 10.5
             ages = {"unibet": _age_hours(row_uni, now)}
         p_no_draw, _ = market(r)
+        league = _pick(r, ("Div",)) or "E0"
+        rating = state.setdefault(league, RatingState()) if isinstance(state, dict) else state
         games.append({
-            "home": home, "away": away, "season": season, "kickoff": kickoff.isoformat(),
+            "league": league, "home": home, "away": away, "season": season, "kickoff": kickoff.isoformat(),
             "u45": _num(row_1x.get("odds_u45")) if row_1x else None,
             "o12": _num(row_1x.get("odds_12")) if row_1x else None,
             "corners": _num(row_pin.get(corner_column)) if row_pin else None,
             "corners_line": corner_line, "book": "unibet" if row_uni else "1xbet/pinnacle",
-            "p_u45": round(poisson_cdf(UNDER_MAX, state.expected_goals(home, away, day)), 4),
+            "p_u45": round(poisson_cdf(UNDER_MAX, rating.expected_goals(home, away, day)), 4),
             "p_o12": None, "p_corners": None,
             "p_no_draw_market": None if p_no_draw is None else round(p_no_draw, 4),
             "age_hours": ages,
@@ -97,10 +100,10 @@ def build_games(fixture_rows, odds, state, now):
 
 
 def rating_state():
-    state = RatingState()
-    for m in load_results():
-        state.add(m)
-    return state
+    states = {}                                  # each league has its own goal average
+    for m in all_results():
+        states.setdefault(m["league"], RatingState()).add(m)
+    return states
 
 
 def main(argv=None):

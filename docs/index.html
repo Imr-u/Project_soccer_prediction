@@ -107,6 +107,7 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
   <div class="top"><a class="mlogo" href="#home" aria-label="Safe Picks home"><img src="img/logo.svg" alt="Safe Picks"></a><input id="q" type="search" placeholder="Search for a team…" aria-label="Search for a team"><button id="theme" aria-label="Switch light or dark">◐</button></div>
 
   <div class="lg" id="lg" role="group" aria-label="Filter games by league"></div>
+  <p class="note" id="lg-note" hidden></p>
 
   <section id="home">
     <div class="hero">
@@ -126,6 +127,7 @@ footer{color:var(--mut);font-size:.8rem;margin-top:24px}
   </section>
 
   <section id="picks" hidden>
+    <div class="card"><h2 id="g-title">Goal picks</h2><div id="g-now"></div></div>
     <div class="card" id="pnl-g" hidden></div>
     <div class="card"><h2>Week by week</h2><div id="strip" class="strip"></div><div id="rounds" style="margin-top:12px"></div><p class="note" id="bt"></p></div>
   </section>
@@ -171,6 +173,7 @@ const LGS={E0:"EPL",SP1:"La Liga",I1:"Serie A",D1:"Bundesliga",F1:"Ligue 1"};
 let LG="";
 const ltag=g=>el("span","ltag",LGS[g.league||"E0"]||g.league);
 function applyFilter(){const q=$("#q").value.trim().toLowerCase();
+  $("#lg-note").hidden=!LG;$("#lg-note").textContent=LG?"Showing "+LGS[LG]+" only. Picks from other leagues are hidden, so a round can look incomplete.":"";
   document.querySelectorAll("[data-t]").forEach(f=>f.hidden=(!!q&&!f.dataset.t.includes(q))||(!!LG&&f.dataset.l!==LG))}
 function mark(e,g){e.dataset.t=(g.home+" "+g.away).toLowerCase();e.dataset.l=g.league||"E0"}
 const LOGO={"Man United":"Manchester_United","Man City":"Manchester_City","Nott'm Forest":"Nottingham_Forest","Newcastle":"Newcastle_United","Liverpool":"Liverpool_FC","Wolves":"Wolverhampton_Wanderers","Leeds":"Leeds_United","Norwich":"Norwich_City","Hull":"Hull_City","Coventry":"Coventry_City","West Brom":"West_Bromwich_Albion","Luton":"Luton_Town"};
@@ -226,6 +229,16 @@ function renderHome(d){
   });
 }
 
+function renderGoalPicks(d){
+  const box=$("#g-now");box.replaceChildren();
+  if(!d.weeks.length){box.append(el("p","note","The first picks appear after the next Tuesday or Friday update."));return}
+  const rs=liveRounds(d.weeks);
+  $("#g-title").textContent=open(rs[0])?"Upcoming goal picks":"Latest goal picks";
+  rs.forEach(w=>{box.append(roundHead(w));const cb=combo(w);if(cb)box.append(cb);
+    (w.games||w.picks.map(p=>({...p,picked:true}))).filter(g=>g.picked).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+      .forEach(g=>box.append(fixture(g,w.odds)))});
+}
+
 function renderRecord(d){
   const ws=d.weeks.filter(counted),won=ws.filter(w=>w.status==="won").length,lost=ws.filter(w=>w.status==="lost").length,wait=ws.filter(w=>w.status==="pending").length,fin=won+lost;
   const r=fin?won/fin:0,C=2*Math.PI*40,box=$("#record");box.replaceChildren();
@@ -252,7 +265,7 @@ function renderPicks(d){
 const PAGES=["home","picks","corners","twelve","combos"];
 function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:"home";
   PAGES.forEach(id=>{$("#"+id).hidden=id!==p});
-  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));$("#lg").hidden=p==="combos";scrollTo(0,0)}
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));$("#lg").hidden=p==="combos";$("#lg-note").hidden=p==="combos"||!LG;scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 
 $("#q").addEventListener("input",applyFilter);
@@ -264,7 +277,7 @@ try{const s=localStorage.getItem("theme");if(s)root.dataset.theme=s}catch(e){}
 $("#theme").addEventListener("click",()=>{const n=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}});
 
 (async()=>{try{const r=await fetch("picks.json",{cache:"no-store"});if(!r.ok)throw 0;DATA=await r.json();
-  if(!DATA.weeks.length)throw 0;renderHome(DATA);renderRecord(DATA);renderPicks(DATA);applyFilter()}
+  if(!DATA.weeks.length)throw 0;renderHome(DATA);renderGoalPicks(DATA);renderRecord(DATA);renderPicks(DATA);applyFilter()}
  catch(e){$("#upcoming").replaceChildren(el("p","note","No picks yet, or the data couldn't load. Check back after the next update."))}})();
 
 const CRES=["under","over","push"];
@@ -383,38 +396,42 @@ let CB=null;
 async function loadCombos(){if(CB)return CB;const r=await fetch("combos.json",{cache:"no-store"});if(!r.ok)throw 0;CB=await r.json();return CB}
 const LEGS=[["u45","Under 4.5 goals","p_u45","Under 4.5"],["o12","“12” (no draw)","p_o12","“12”"],["corners","corners","p_corners","corners"]];
 const lineOf=g=>g.corners_line??11,bookOf=(g,k)=>g.book==="unibet"?"Unibet":k==="corners"?"Pinnacle":"1xbet";
+const MAX_GAMES=25,MAX_LEGS=4;
 function findCombos(games,target,tol){
   const lo=target*(1-tol)-1e-9,hi=target*(1+tol)+1e-9;
-  const opts=games.map(g=>LEGS.filter(l=>g[l[0]]!=null&&g[l[0]]>1.0).map(l=>({g,k:l[0],lab:l[0]==="corners"?"Under "+lineOf(g).toFixed(1)+" corners":l[1],book:bookOf(g,l[0]),short:l[3],price:g[l[0]],p:g[l[2]]})));
-  const res=[],cur=[];
+  const opts=games.map(g=>LEGS.filter(l=>g[l[0]]!=null&&g[l[0]]>1.0).map(l=>({g,k:l[0],lab:l[0]==="corners"?"Under "+lineOf(g).toFixed(1)+" corners":l[1],book:bookOf(g,l[0]),short:l[3],price:g[l[0]],p:g[l[2]]})))
+    .filter(o=>o.length).sort((a,b)=>Math.max(...b.map(chanceOf))-Math.max(...a.map(chanceOf))).slice(0,MAX_GAMES);
+  const order=(a,b)=>a.dist-b.dist||a.cor-b.cor||b.ph-a.ph||a.c.length-b.c.length;
+  let best=[],count=0;const cur=[];
+  const keep=total=>{count++;
+    const x={c:cur.slice(),total,dist:Math.round(Math.abs(total-target)/target*1000)/1000,
+      ph:cur.reduce((a,o)=>a*chanceOf(o),1),cor:cur.some(o=>o.k==="corners")?1:0,
+      refund:cur.reduce((a,o)=>a*(o.k==="corners"&&lineOf(o.g)%1===0?1:o.price),1)};
+    best.push(x);if(best.length>500)best=best.sort(order).slice(0,5)};
   (function go(i,tot){
     if(tot>hi)return;
-    if(cur.length&&tot>=lo)res.push(cur.slice());
-    if(cur.length===6)return;
+    if(cur.length&&tot>=lo)keep(tot);
+    if(cur.length===MAX_LEGS)return;
     for(let j=i;j<opts.length;j++)for(const o of opts[j]){cur.push(o);go(j+1,tot*o.price);cur.pop()}
   })(0,1);
-  const sc=res.map(c=>({c,
-    total:c.reduce((a,o)=>a*o.price,1),
-    refund:c.reduce((a,o)=>a*(o.k==="corners"&&lineOf(o.g)%1===0?1:o.price),1),
-    ph:c.reduce((a,o)=>a*(o.p!=null?o.p:1/o.price),1),
-    cor:c.some(o=>o.k==="corners")?1:0}));
-  sc.forEach(x=>x.dist=Math.round(Math.abs(x.total-target)/target*1000)/1000);
-  sc.sort((a,b)=>a.dist-b.dist||a.cor-b.cor||b.ph-a.ph||a.c.length-b.c.length);
-  return sc}
+  return {top:best.sort(order).slice(0,5),count}}
+const chanceOf=o=>o.p!=null?o.p:1/o.price;
 const kd=iso=>new Date(iso).toLocaleString("en-GB",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" UTC";
 function renderCombos(d,target,tol){
   const out=$("#cb-out");out.replaceChildren();
-  const all=findCombos(d.games,target,tol),top=all.slice(0,5);
+  const games=d.games.filter(g=>new Date(g.kickoff)>new Date(d.generated));
+  if(!games.length){out.append(el("p","note","No upcoming games right now. Check back after the next update."));return}
+  const {top,count}=findCombos(games,target,tol);
   const gen=new Date(d.generated).toLocaleString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" UTC";
   out.append(el("p","note","Prices generated "+gen+". Range searched: "+(target*(1-tol)).toFixed(2)+" to "+(target*(1+tol)).toFixed(2)+"."));
   if(!top.length){out.append(el("p","note","No combination fits that target. Try a wider tolerance or a different target."));return}
-  out.append(el("p","note","Top "+top.length+" of "+all.length+" combinations that fit."));
+  out.append(el("p","note","Top "+top.length+" of "+count+" combinations that fit (up to "+MAX_LEGS+" legs, from the "+MAX_GAMES+" likeliest games)."));
   top.forEach((x,i)=>{
     const card=el("div","cbc");
     card.append(el("h3",null,"#"+(i+1)+" · total odds "+x.total.toFixed(2)+" · "+x.c.length+" leg"+(x.c.length>1?"s":"")));
     x.c.forEach(o=>{
       const r=el("div","row"),l=el("div"),rt=el("div");
-      l.append(el("div",null,o.g.home+" v "+o.g.away),el("div",null,kd(o.g.kickoff)));
+      const n=el("div");n.append(ltag(o.g),o.g.home+" v "+o.g.away);l.append(n,el("div",null,kd(o.g.kickoff)));
       if(o.g.stale)l.append(el("div","warn","⚠ price older than "+d.stale_hours+"h"));
       rt.append(el("div",null,o.lab),el("div",null,"@ "+o.price.toFixed(2)+" ("+o.book+")"));
       r.append(l,rt);card.append(r)});
