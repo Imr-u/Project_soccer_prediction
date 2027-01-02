@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T13:10:23Z",
+  "generated": "2027-01-02T19:03:22Z",
   "model": "baseline-v2",
   "line": 4.5,
   "picks_per_week": 5,
@@ -381,9 +381,9 @@
           "p_under": 0.885,
           "odds": 1.07,
           "age_hours": 0.0,
-          "result": "pending",
-          "score": null,
-          "provisional": false
+          "result": "under",
+          "score": "0-1",
+          "provisional": true
         },
         {
           "date": "2027-01-03",
@@ -565,8 +565,8 @@
           "p_under": 0.885,
           "picked": true,
           "odds": 1.07,
-          "result": "pending",
-          "score": null
+          "result": "under",
+          "score": "0-1"
         },
         {
           "date": "2027-01-02",
