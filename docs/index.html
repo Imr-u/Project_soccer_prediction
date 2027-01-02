@@ -399,35 +399,45 @@ async function loadCombos(){if(CB)return CB;const r=await fetch("combos.json",{c
 const LEGS=[["u45","Under 4.5 goals","p_u45","Under 4.5"],["o12","“12” (no draw)","p_o12","“12”"],["corners","corners","p_corners","corners"]];
 const lineOf=g=>g.corners_line??11,bookOf=(g,k)=>g.book==="unibet"?"Unibet":k==="corners"?"Pinnacle":"1xbet";
 const MAX_GAMES=25,MAX_LEGS=4;
-function findCombos(games,target,tol){
+function bestCombo(games,target,tol){
   const lo=target*(1-tol)-1e-9,hi=target*(1+tol)+1e-9;
   const opts=games.map(g=>LEGS.filter(l=>g[l[0]]!=null&&g[l[0]]>1.0&&!(l[0]==="o12"&&g[l[0]]<1.2)).map(l=>({g,k:l[0],lab:l[0]==="corners"?"Under "+lineOf(g).toFixed(1)+" corners":l[1],book:bookOf(g,l[0]),short:l[3],price:g[l[0]],p:g[l[2]]})))
     .filter(o=>o.length).sort((a,b)=>Math.max(...b.map(chanceOf))-Math.max(...a.map(chanceOf))).slice(0,MAX_GAMES);
   const order=(a,b)=>a.dist-b.dist||a.cor-b.cor||b.ph-a.ph||a.c.length-b.c.length;
-  let best=[],count=0;const cur=[];
-  const keep=total=>{count++;
+  let best=null;const cur=[];
+  const keep=total=>{
     const x={c:cur.slice(),total,dist:Math.round(Math.abs(total-target)/target*1000)/1000,
       ph:cur.reduce((a,o)=>a*chanceOf(o),1),cor:cur.some(o=>o.k==="corners")?1:0,
       refund:cur.reduce((a,o)=>a*(o.k==="corners"&&lineOf(o.g)%1===0?1:o.price),1)};
-    best.push(x);if(best.length>500)best=best.sort(order).slice(0,5)};
+    if(!best||order(x,best)<0)best=x};
   (function go(i,tot){
     if(tot>hi)return;
     if(cur.length&&tot>=lo)keep(tot);
     if(cur.length===MAX_LEGS)return;
     for(let j=i;j<opts.length;j++)for(const o of opts[j]){cur.push(o);go(j+1,tot*o.price);cur.pop()}
   })(0,1);
-  return {top:best.sort(order).slice(0,5),count}}
+  return best}
+/* up to 5 combos with no match in common: take the best, drop its matches, search again */
+function findCombos(games,target,tol){
+  const top=[];let left=games;
+  while(top.length<5){
+    const best=bestCombo(left,target,tol);
+    if(!best)break;
+    top.push(best);
+    const used=new Set(best.c.map(o=>o.g));left=left.filter(g=>!used.has(g));
+  }
+  return top}
 const chanceOf=o=>o.p!=null?o.p:1/o.price;
 const kd=iso=>new Date(iso).toLocaleString("en-GB",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" UTC";
 function renderCombos(d,target,tol){
   const out=$("#cb-out");out.replaceChildren();
   const games=d.games.filter(g=>new Date(g.kickoff)>new Date(d.generated));
   if(!games.length){out.append(el("p","note","No upcoming games right now. Check back after the next update."));return}
-  const {top,count}=findCombos(games,target,tol);
+  const top=findCombos(games,target,tol);
   const gen=new Date(d.generated).toLocaleString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" UTC";
   out.append(el("p","note","Prices generated "+gen+". Range searched: "+(target*(1-tol)).toFixed(2)+" to "+(target*(1+tol)).toFixed(2)+"."));
   if(!top.length){out.append(el("p","note","No combination fits that target. Try a wider tolerance or a different target."));return}
-  out.append(el("p","note","Top "+top.length+" of "+count+" combinations that fit (up to "+MAX_LEGS+" legs, from the "+MAX_GAMES+" likeliest games)."));
+  out.append(el("p","note",top.length+(top.length===1?" combination":" combinations")+" with no match used twice (up to "+MAX_LEGS+" legs each)."+(top.length<5?" No more fit without repeating a match.":"")));
   top.forEach((x,i)=>{
     const card=el("div","cbc");
     card.append(el("h3",null,"#"+(i+1)+" · total odds "+x.total.toFixed(2)+" · "+x.c.length+" leg"+(x.c.length>1?"s":"")));
